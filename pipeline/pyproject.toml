@@ -1,0 +1,41 @@
+[project]
+name = "maplift"
+version = "0.1.0"
+description = "Local computer vision compiler turning 2D floorplan images into searchable 3D indoor navigation bundles."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26,<3",
+    "opencv-python-headless>=4.10",
+    "scikit-image>=0.24",
+    "shapely>=2.0",
+    "sknw>=0.14",
+    "networkx>=3.3",
+    "rapidocr-onnxruntime>=1.3",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.scripts]
+maplift = "maplift.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maplift"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
