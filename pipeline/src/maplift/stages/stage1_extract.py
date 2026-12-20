@@ -10,7 +10,7 @@ import numpy as np
 
 from maplift.adapters import create_adapter, load_image_bgr, validate_stage1_output
 from maplift.config import DEFAULT_DATA_DIR, REPO_ROOT, load_venue_config
-from maplift.models import Stage1Output
+from maplift.models import MarkerCandidate, Stage1Output, UnitInstanceMeta
 
 
 def compute_stage1_metrics(output: Stage1Output) -> dict[str, int]:
@@ -63,6 +63,53 @@ def save_stage1_interim(
     }
     meta_path.write_text(json.dumps(meta_payload, indent=2) + "\n", encoding="utf-8")
     return npz_path, meta_path
+
+
+def load_stage1_interim(
+    venue_id: str,
+    level_id: str,
+    *,
+    data_dir: Path = DEFAULT_DATA_DIR,
+) -> Stage1Output:
+    """Load persisted Stage 1 arrays and metadata from ``data/interim/<venue>/``."""
+    in_dir = data_dir / "interim" / venue_id
+    npz_path = in_dir / f"{level_id}_stage1.npz"
+    meta_path = in_dir / f"{level_id}_stage1_meta.json"
+    if not npz_path.is_file() or not meta_path.is_file():
+        raise FileNotFoundError(
+            f"Stage 1 interim outputs not found for '{venue_id}/{level_id}' in {in_dir}. "
+            f"Run 'uv run maplift stage1 {venue_id}' first."
+        )
+
+    meta_payload = json.loads(meta_path.read_text(encoding="utf-8"))
+    with np.load(npz_path) as data:
+        unit_instances = data["unit_instances"].astype(np.int32, copy=True)
+        corridor_mask = data["corridor_mask"].astype(np.uint8, copy=True)
+        debug_layers = {
+            key.removeprefix("debug_"): data[key].copy()
+            for key in data.files
+            if key.startswith("debug_")
+        }
+
+    unit_metadata = {
+        int(uid): UnitInstanceMeta(**fields)
+        for uid, fields in meta_payload["unit_metadata"].items()
+    }
+    entrances = [MarkerCandidate(**item) for item in meta_payload.get("entrances", [])]
+    pois = [MarkerCandidate(**item) for item in meta_payload.get("pois", [])]
+    shape = (int(meta_payload["source_image_shape"][0]), int(meta_payload["source_image_shape"][1]))
+
+    output = Stage1Output(
+        source_image_shape=shape,
+        unit_instances=unit_instances,
+        unit_metadata=unit_metadata,
+        corridor_mask=corridor_mask,
+        entrances=entrances,
+        pois=pois,
+        debug_layers=debug_layers,
+    )
+    validate_stage1_output(output)
+    return output
 
 
 def run_stage1(
