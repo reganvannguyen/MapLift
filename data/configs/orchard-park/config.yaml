@@ -1,0 +1,47 @@
+schema_version: "1.0.0"
+venue_id: "orchard-park"
+name: "Orchard Park Mall"
+adapter: "colored_directory"
+
+# Pixel-to-meter calibration (1 unit in exported GeoJSON = 1 meter)
+meters_per_pixel: 0.35
+
+# Optional real-world reference frame for future GPS / WebXR / AR alignment
+geo_anchor:
+  lat: 49.8806
+  lon: -119.4437
+  bearing_deg: 0.0
+
+levels:
+  - level_id: "orchard-park-l1"
+    name: "Main Floor"
+    short_name: "L1"
+    ordinal: 0
+    elevation_m: 0.0
+    ceiling_height_m: 4.5
+    image: "data/raw/orchard_park.png"
+    alignment_anchors: []
+
+stage1:
+  palette_clusters: 6
+  min_unit_area_px: 120
+  entrance_gap_max_px: 52
+  seal_lines: []
+
+stage2:
+  simplify_epsilon_px: 1.5
+  angle_snap_axes_deg: [0, 45, 90, 135]
+  angle_snap_tolerance_deg: 6.0
+  min_polygon_area_m2: 2.0
+
+stage3:
+  ocr_engine: "rapidocr"
+  min_crop_scale: 3.0
+  ocr_crop_pad_px: 4
+  confident_threshold: 0.80
+  review_threshold: 0.45
+
+stage4:
+  min_spur_length_m: 2.5
+  max_door_snap_dist_m: 8.0
+  walking_speed_mps: 1.35
