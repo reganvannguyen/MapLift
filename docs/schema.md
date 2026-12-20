@@ -361,6 +361,48 @@ Pre-computed weighted graph consumed directly by client-side A* in the web viewe
 - **Edge `kind`:** `"corridor" | "door_connector" | "vertical_transition"` (Phase 2)
 - **Edge `accessible`:** `boolean` (`false` for stairs/escalators in Phase 2)
 
+### 3.4 `metrics.json`
+
+Auto-logged pipeline statistics written at the end of a run (and summarized in the terminal) to track quality improvements and real benchmark numbers.
+
+```json
+{
+  "schema_version": "1.0.0",
+  "venue_id": "orchard-park",
+  "stage1": {
+    "units_extracted": 108,
+    "anchors": 10,
+    "inline_units": 90,
+    "kiosks": 8,
+    "entrance_candidates": 5,
+    "poi_candidates": 7,
+    "corridor_area_px": 182400
+  },
+  "stage2": {
+    "raw_vertices": 9420,
+    "simplified_vertices": 1130,
+    "vertex_reduction_pct": 88.0
+  },
+  "stage3": {
+    "auto_labeled_pct": 74.1,
+    "needs_review_pct": 14.8,
+    "missing_pct": 11.1,
+    "hitl_override_count": 28,
+    "ignored_count": 2,
+    "merged_count": 1
+  },
+  "stage4": {
+    "skeleton_nodes": 240,
+    "skeleton_edges": 268,
+    "spurs_pruned": 39,
+    "connected_unit_coverage_pct": 98.1
+  },
+  "stage5": {
+    "bundle_size_kb": 214.6
+  }
+}
+```
+
 ---
 
 ## 4. Validation Invariants (`maplift validate`)
