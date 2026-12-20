@@ -1,0 +1,31 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+pipeline/dist/
+pipeline/build/
+
+# Node / Vite
+node_modules/
+viewer/dist/
+.vite/
+*.local
+npm-debug.log*
+
+# MapLift CV build artifacts (track data/raw/, data/configs/, and data/processed/)
+data/interim/
+data/debug/
+*.tmp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
