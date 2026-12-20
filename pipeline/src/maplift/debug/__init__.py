@@ -10,6 +10,7 @@ from maplift.debug.overlays import (
     draw_polygonal_px,
     render_stage1_debug,
     render_stage2_debug,
+    render_stage3_debug,
 )
 
 __all__ = [
@@ -22,4 +23,5 @@ __all__ = [
     "draw_polygonal_px",
     "render_stage1_debug",
     "render_stage2_debug",
+    "render_stage3_debug",
 ]

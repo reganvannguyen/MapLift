@@ -18,6 +18,7 @@ from maplift.models import MarkerCandidate, Stage1Output
 
 if TYPE_CHECKING:
     from maplift.stages.stage2_vectorize import PixelMetricTransform, Stage2Output
+    from maplift.stages.stage3_labels import Stage3Output
 
 HEADER_HEIGHT = 76
 CORRIDOR_TINT_BGR = (235, 215, 180)
@@ -29,6 +30,14 @@ UNIT_KIND_STYLES: dict[str, tuple[tuple[int, int, int], tuple[int, int, int]]] =
     "inline": ((85, 135, 35), (145, 190, 95)),
     "kiosk": ((20, 125, 220), (85, 175, 240)),
     "room": ((150, 80, 120), (195, 145, 175)),
+}
+
+REVIEW_STATUS_STYLES: dict[str, tuple[tuple[int, int, int], tuple[int, int, int]]] = {
+    # review_status -> (stroke_bgr, fill_bgr)
+    "confident": ((45, 145, 55), (90, 195, 100)),
+    "needs_review": ((20, 140, 225), (80, 185, 245)),
+    "missing": ((50, 55, 205), (95, 105, 235)),
+    "verified": ((195, 110, 30), (225, 165, 90)),
 }
 
 
@@ -330,6 +339,86 @@ def render_stage2_debug(
     out_path = out_dir / debug_filename(
         stage2_output.level_id,
         "02_vector_polygons.png",
+        multi_level=multi_level,
+    )
+    cv2.imwrite(str(out_path), out_img)
+    return out_path
+
+
+def render_stage3_debug(
+    stage3_output: Stage3Output,
+    source_image_bgr: np.ndarray,
+    *,
+    data_dir: Path = DEFAULT_DATA_DIR,
+    multi_level: bool = False,
+) -> Path:
+    """Render Stage 3 OCR review-status overlay into ``data/debug/<venue>/``."""
+    from maplift.stages.stage2_vectorize import PixelMetricTransform
+    from maplift.stages.stage3_labels import compute_stage3_metrics
+
+    out_dir = data_dir / "debug" / stage3_output.venue_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    height, width = stage3_output.source_image_shape
+    tf = PixelMetricTransform(
+        image_height=height,
+        image_width=width,
+        meters_per_pixel=stage3_output.meters_per_pixel,
+    )
+    canvas = np.clip(
+        source_image_bgr.astype(np.float32) * 0.25 + 255.0 * 0.75,
+        0,
+        255,
+    ).astype(np.uint8)
+
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    for unit in stage3_output.units:
+        if unit.ignored:
+            continue
+        stroke_bgr, fill_bgr = REVIEW_STATUS_STYLES.get(
+            unit.review_status,
+            REVIEW_STATUS_STYLES["missing"],
+        )
+        draw_polygonal_px(
+            canvas,
+            unit.geometry_m,
+            tf,
+            stroke_bgr=stroke_bgr,
+            fill_bgr=fill_bgr,
+            fill_alpha=0.22,
+            thickness=2,
+        )
+        if unit.name:
+            label = unit.name if len(unit.name) <= 16 else f"{unit.name[:14]}.."
+            font_scale = 0.36 if unit.area_m2 >= 250 else 0.28
+            (tw, th), _ = cv2.getTextSize(label, font, font_scale, 1)
+            lx = max(2, min(width - tw - 2, round(unit.label_point_px[0]) - tw // 2))
+            ly = max(th + 2, min(height - 2, round(unit.label_point_px[1]) + th // 2))
+            cv2.putText(canvas, label, (lx, ly), font, font_scale, (25, 25, 25), 2, cv2.LINE_AA)
+            cv2.putText(canvas, label, (lx, ly), font, font_scale, (255, 255, 255), 1, cv2.LINE_AA)
+
+    metrics = compute_stage3_metrics(stage3_output)
+    subtitle = (
+        f"confident: {metrics['auto_labeled_pct']}% | "
+        f"needs review: {metrics['needs_review_pct']}% | "
+        f"missing: {metrics['missing_pct']}% | "
+        f"HITL overrides: {metrics['hitl_override_count']}"
+    )
+    legend = [
+        ("Confident", REVIEW_STATUS_STYLES["confident"][0]),
+        ("Review", REVIEW_STATUS_STYLES["needs_review"][0]),
+        ("Missing", REVIEW_STATUS_STYLES["missing"][0]),
+        ("Verified", REVIEW_STATUS_STYLES["verified"][0]),
+    ]
+    out_img = add_header_banner(
+        canvas,
+        title=f"Stage 3: Local OCR Confidence - {stage3_output.venue_id} ({stage3_output.level_id})",
+        subtitle=subtitle,
+        legend_items=legend,
+    )
+    out_path = out_dir / debug_filename(
+        stage3_output.level_id,
+        "03_ocr_review_overlay.png",
         multi_level=multi_level,
     )
     cv2.imwrite(str(out_path), out_img)

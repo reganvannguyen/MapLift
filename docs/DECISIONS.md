@@ -52,6 +52,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Straightening edges to 0°/45°/90°/135° can shoot corners far away when adjacent segments are nearly parallel or distort tiny shapes. Guarding intersections (`|cross| < 0.15` and max shift `3 × epsilon_px`) plus an area-distortion fallback (`> 15%`) keeps corners crisp without corrupting geometry. Applying `shapely.set_precision(..., 0.05)` aligns shared walls on a 5 cm metric grid, and `representative_point()` guarantees every `label_point` sits strictly inside concave/L-shaped stores.
 - **Trade-off:** Small diagonal or curved edges outside tolerance stay un-snapped rather than forced into boxy distortions.
 
+### D-13: Median-fill neighbor masking, adaptive upscaling & `0°`-biased multi-orientation OCR
+- **Why:** Filling pixels outside each unit polygon with its own median interior color prevents neighboring text from bleeding across ~1px dividers without creating harsh black/white borders for DBNet. Capping cubic upscaling (`min(3.0, 220 / short_side)`) keeps tiny 6–10px shops crisp while finishing all 155 Orchard Park units in ~39s on CPU (`75.5%` confident / `18.7%` review / `5.8%` missing). Adding a `1.08×` tie-break bias for `0°` on non-vertical crops avoids `90°` reversing multi-line store names (e.g., `"PLANET URBAN"` → `"URBAN PLANET"`).
+- **Trade-off:** Units whose Stage 1 polygon merged multiple adjacent storefronts (or contain stylized logos) still route to the HITL review queue in Issues #8–#9 rather than adding brittle text-splitting heuristics.
+
 ---
 
 ## Template for New Entries
