@@ -30,7 +30,20 @@ def stage1(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stage 1 (Stage1Adapter extraction) and save separated instance masks."""
-    _not_implemented("stage1", venue, "Issues #3–#4")
+    from maplift.stages.stage1_extract import compute_stage1_metrics, run_stage1
+
+    results = run_stage1(venue)
+    for level_id, (output, npz_path, meta_path) in results.items():
+        m = compute_stage1_metrics(output)
+        typer.echo(
+            f"[stage1] {venue} / {level_id}: "
+            f"{m['units_extracted']} units "
+            f"({m['anchors']} anchors, {m['inline_units']} inline, {m['kiosks']} kiosks), "
+            f"corridor={m['corridor_area_px']} px, "
+            f"entrances={m['entrance_candidates']}, pois={m['poi_candidates']}"
+        )
+        typer.echo(f"  saved arrays: {npz_path}")
+        typer.echo(f"  saved meta:   {meta_path}")
 
 
 @app.command()

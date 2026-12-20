@@ -36,6 +36,14 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Gives full material/edge control for the light translucent architectural blueprint aesthetic (`EdgesGeometry` borders), makes Phase 2 stacked/exploded multi-floor views straightforward, and keeps the door open for WebXR/AR reuse later.
 - **Trade-off:** Larger initial JS bundle than a minimal 2.5D map library, traded for architectural polish and future 3D/AR flexibility.
 
+### D-09: LAB cluster-median residual seam carving + constrained Voronoi reclamation
+- **Why:** On `orchard_park.png`, adjacent slate-blue anchors are separated only by a slightly darker slate divider (~14 LAB units away from the main fill) and beige shops by thin ~1px grey lines—naive K-Means fused entire wings down to 102 units. Carving pixels farther than `unit_fill_lab_tolerance` from each cluster's median LAB splits all 136 units cleanly, and `distance_transform_edt` reclaims thin seam pixels with zero overlaps and zero expansion into hallways.
+- **Trade-off:** Adds one tunable tolerance (`stage1.unit_fill_lab_tolerance`, default `6.0`) in exchange for crisp shoulder-to-shoulder unit instances across both anchors and narrow inline shops.
+
+### D-10: Dual-mode interior corridor detection + indoor `corridor_mask` gating for POIs
+- **Why:** Orchard Park actually shades its interior hallways slightly off-white (`BGR=(243, 242, 242)`) relative to the pure-white outdoor parking lot, while other maps use identical white for both. Automatically detecting an optional off-white corridor cluster (filtered by minimum area before morphological closing so outdoor `P` icon fringes never seed fake blobs) while keeping bounded closing + `(0, 0)` flood-fill handles both map styles cleanly. Gating circular POI candidates on proximity to `corridor_mask` eliminated all 5 false outdoor `P` parking detections (`14 → 9` exact indoor icons).
+- **Trade-off:** Slightly richer Stage 1 classification logic, ensuring zero false outdoor POIs and clean parking-cutout exclusion without manual masks.
+
 ---
 
 ## Template for New Entries
