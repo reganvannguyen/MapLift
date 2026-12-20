@@ -20,7 +20,7 @@ from shapely.geometry import MultiPolygon, Polygon, mapping, shape
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
-from maplift.config import DEFAULT_DATA_DIR, VenueConfig, load_venue_config
+from maplift.config import DEFAULT_DATA_DIR, REPO_ROOT, VenueConfig, load_venue_config
 from maplift.models import MarkerCandidate, Stage1Output, UnitKind
 from maplift.stages.stage1_extract import load_stage1_interim
 
@@ -573,13 +573,27 @@ def run_stage2(
     venue: str,
     *,
     data_dir: Path = DEFAULT_DATA_DIR,
+    repo_root: Path = REPO_ROOT,
+    render_debug: bool = True,
 ) -> dict[str, tuple[Stage2Output, Path]]:
     """Run Stage 2 vectorization for all configured levels of ``venue``."""
+    from maplift.adapters import load_image_bgr
+    from maplift.debug import render_stage2_debug
+
     config = load_venue_config(venue, data_dir=data_dir)
+    multi_level = len(config.levels) > 1
     results: dict[str, tuple[Stage2Output, Path]] = {}
     for level in config.levels:
         stage1_out = load_stage1_interim(config.venue_id, level.level_id, data_dir=data_dir)
         stage2_out = vectorize_stage1(stage1_out, config, level.level_id)
         out_path = save_stage2_interim(stage2_out, data_dir=data_dir)
+        if render_debug:
+            source_bgr = load_image_bgr(level.resolve_image_path(repo_root=repo_root))
+            render_stage2_debug(
+                stage2_out,
+                source_bgr,
+                data_dir=data_dir,
+                multi_level=multi_level,
+            )
         results[level.level_id] = (stage2_out, out_path)
     return results

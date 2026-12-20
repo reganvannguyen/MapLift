@@ -30,11 +30,15 @@ def stage1(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stage 1 (Stage1Adapter extraction) and save separated instance masks."""
+    from maplift.config import DEFAULT_DATA_DIR
+    from maplift.debug import debug_filename
     from maplift.stages.stage1_extract import compute_stage1_metrics, run_stage1
 
     results = run_stage1(venue)
+    multi = len(results) > 1
     for level_id, (output, npz_path, meta_path) in results.items():
         m = compute_stage1_metrics(output)
+        debug_dir = DEFAULT_DATA_DIR / "debug" / venue
         typer.echo(
             f"[stage1] {venue} / {level_id}: "
             f"{m['units_extracted']} units "
@@ -44,6 +48,12 @@ def stage1(
         )
         typer.echo(f"  saved arrays: {npz_path}")
         typer.echo(f"  saved meta:   {meta_path}")
+        typer.echo(
+            f"  saved debug:  {debug_dir / debug_filename(level_id, '01_palette_clusters.png', multi_level=multi)}"
+        )
+        typer.echo(
+            f"  saved debug:  {debug_dir / debug_filename(level_id, '01_instances_and_corridor.png', multi_level=multi)}"
+        )
 
 
 @app.command()
@@ -51,11 +61,15 @@ def stage2(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stage 2 (0°/45°/90° polygonization and metric scaling)."""
+    from maplift.config import DEFAULT_DATA_DIR
+    from maplift.debug import debug_filename
     from maplift.stages.stage2_vectorize import compute_stage2_metrics, run_stage2
 
     results = run_stage2(venue)
+    multi = len(results) > 1
     for level_id, (output, out_path) in results.items():
         m = compute_stage2_metrics(output)
+        debug_dir = DEFAULT_DATA_DIR / "debug" / venue
         typer.echo(
             f"[stage2] {venue} / {level_id}: "
             f"{len(output.units)} units (dropped {output.dropped_slivers} slivers), "
@@ -64,6 +78,9 @@ def stage2(
             f"bounds={output.bounds_m[2]}x{output.bounds_m[3]} m"
         )
         typer.echo(f"  saved vectors: {out_path}")
+        typer.echo(
+            f"  saved debug:   {debug_dir / debug_filename(level_id, '02_vector_polygons.png', multi_level=multi)}"
+        )
 
 
 @app.command()

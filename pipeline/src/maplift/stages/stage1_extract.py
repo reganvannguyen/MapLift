@@ -117,10 +117,14 @@ def run_stage1(
     *,
     data_dir: Path = DEFAULT_DATA_DIR,
     repo_root: Path = REPO_ROOT,
+    render_debug: bool = True,
 ) -> dict[str, tuple[Stage1Output, Path, Path]]:
     """Run Stage 1 extraction for all configured levels of ``venue``."""
+    from maplift.debug import render_stage1_debug
+
     config = load_venue_config(venue, data_dir=data_dir)
     adapter = create_adapter(config.adapter)
+    multi_level = len(config.levels) > 1
 
     results: dict[str, tuple[Stage1Output, Path, Path]] = {}
     for level in config.levels:
@@ -133,6 +137,14 @@ def run_stage1(
             output,
             data_dir=data_dir,
         )
+        if render_debug:
+            render_stage1_debug(
+                output,
+                venue_id=config.venue_id,
+                level_id=level.level_id,
+                data_dir=data_dir,
+                multi_level=multi_level,
+            )
         results[level.level_id] = (output, npz_path, meta_path)
 
     return results
