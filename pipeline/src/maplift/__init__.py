@@ -1,5 +1,22 @@
 """MapLift 2D floorplan-to-3D indoor navigation compiler."""
 
+from maplift.adapters import (
+    AdapterRegistry,
+    Stage1Adapter,
+    UnknownAdapterError,
+    validate_stage1_output,
+)
+from maplift.config import (
+    AlignmentAnchorConfig,
+    LevelConfig,
+    Stage1Config,
+    Stage2Config,
+    Stage3Config,
+    Stage4Config,
+    VenueConfig,
+    get_venue_config_path,
+    load_venue_config,
+)
 from maplift.models import (
     ConnectorType,
     GeoAnchor,
@@ -23,6 +40,8 @@ from maplift.models import (
 __version__ = "0.1.0"
 
 __all__ = [
+    "AdapterRegistry",
+    "AlignmentAnchorConfig",
     "ConnectorType",
     "GeoAnchor",
     "GraphEdge",
@@ -30,15 +49,26 @@ __all__ = [
     "GraphNode",
     "GraphNodeKind",
     "LabelSource",
+    "LevelConfig",
     "LevelManifestEntry",
     "MarkerCandidate",
     "MarkerKind",
     "OCRCandidate",
     "ReviewStatus",
     "RoutingGraph",
+    "Stage1Adapter",
+    "Stage1Config",
     "Stage1Output",
+    "Stage2Config",
+    "Stage3Config",
+    "Stage4Config",
     "UnitInstanceMeta",
     "UnitKind",
+    "UnknownAdapterError",
+    "VenueConfig",
     "VenueManifest",
     "__version__",
+    "get_venue_config_path",
+    "load_venue_config",
+    "validate_stage1_output",
 ]
