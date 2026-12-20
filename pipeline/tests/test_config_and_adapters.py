@@ -73,8 +73,8 @@ def test_load_orchard_park_config_by_slug_and_path() -> None:
     assert cfg_by_slug == cfg_by_path
     assert cfg_by_slug.venue_id == "orchard-park"
     assert cfg_by_slug.adapter == "colored_directory"
-    assert cfg_by_slug.meters_per_pixel == pytest.approx(0.35)
-    assert cfg_by_slug.stage1.entrance_gap_max_px == 52
+    assert cfg_by_slug.meters_per_pixel == pytest.approx(0.26)
+    assert cfg_by_slug.stage1.entrance_gap_max_px == 72
     assert cfg_by_slug.stage2.angle_snap_axes_deg == [0.0, 45.0, 90.0, 135.0]
     assert cfg_by_slug.get_level("orchard-park-l1").resolve_image_path().is_file()
 

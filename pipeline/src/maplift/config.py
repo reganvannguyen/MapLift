@@ -60,6 +60,7 @@ class Stage1Config(BaseModel):
     palette_clusters: int = Field(ge=2, le=16, default=6)
     min_unit_area_px: int = Field(gt=0, default=120)
     entrance_gap_max_px: int = Field(gt=0, default=52)
+    unit_fill_lab_tolerance: float = Field(gt=0.0, default=6.0)
     seal_lines: list[SealLine] = Field(default_factory=list)
 
     @field_validator("seal_lines")
