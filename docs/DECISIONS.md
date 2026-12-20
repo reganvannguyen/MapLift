@@ -48,6 +48,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Upgrading `orchard_park.png` from `1252×1074` to a sharper `1710×1444` render immediately broke raw-pixel thresholds (inline shops suddenly looked like anchors, and `27×27` icons exceeded the `24px` cap). Switching unit classification to physical square meters (`area_m2 = area_px * meters_per_pixel²`) and scaling marker/hole bounds by image dimensions keeps Stage 1 accurate across resolutions.
 - **Trade-off:** Requires calibrating `meters_per_pixel` accurately in `config.yaml` (already needed for metric GeoJSON and realistic walking times).
 
+### D-12: Corner-intersection safety guards, 5 cm precision snapping & `representative_point()`
+- **Why:** Straightening edges to 0°/45°/90°/135° can shoot corners far away when adjacent segments are nearly parallel or distort tiny shapes. Guarding intersections (`|cross| < 0.15` and max shift `3 × epsilon_px`) plus an area-distortion fallback (`> 15%`) keeps corners crisp without corrupting geometry. Applying `shapely.set_precision(..., 0.05)` aligns shared walls on a 5 cm metric grid, and `representative_point()` guarantees every `label_point` sits strictly inside concave/L-shaped stores.
+- **Trade-off:** Small diagonal or curved edges outside tolerance stay un-snapped rather than forced into boxy distortions.
+
 ---
 
 ## Template for New Entries

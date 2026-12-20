@@ -51,7 +51,19 @@ def stage2(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stage 2 (0°/45°/90° polygonization and metric scaling)."""
-    _not_implemented("stage2", venue, "Issue #5")
+    from maplift.stages.stage2_vectorize import compute_stage2_metrics, run_stage2
+
+    results = run_stage2(venue)
+    for level_id, (output, out_path) in results.items():
+        m = compute_stage2_metrics(output)
+        typer.echo(
+            f"[stage2] {venue} / {level_id}: "
+            f"{len(output.units)} units (dropped {output.dropped_slivers} slivers), "
+            f"vertices {m['raw_vertices']} -> {m['simplified_vertices']} "
+            f"({m['vertex_reduction_pct']}% reduction), "
+            f"bounds={output.bounds_m[2]}x{output.bounds_m[3]} m"
+        )
+        typer.echo(f"  saved vectors: {out_path}")
 
 
 @app.command()
