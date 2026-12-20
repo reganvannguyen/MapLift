@@ -44,6 +44,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Orchard Park actually shades its interior hallways slightly off-white (`BGR=(243, 242, 242)`) relative to the pure-white outdoor parking lot, while other maps use identical white for both. Automatically detecting an optional off-white corridor cluster (filtered by minimum area before morphological closing so outdoor `P` icon fringes never seed fake blobs) while keeping bounded closing + `(0, 0)` flood-fill handles both map styles cleanly. Gating circular POI candidates on proximity to `corridor_mask` eliminated all 5 false outdoor `P` parking detections (`14 → 9` exact indoor icons).
 - **Trade-off:** Slightly richer Stage 1 classification logic, ensuring zero false outdoor POIs and clean parking-cutout exclusion without manual masks.
 
+### D-11: Metric `area_m2` unit classification & resolution-adaptive marker bounds
+- **Why:** Upgrading `orchard_park.png` from `1252×1074` to a sharper `1710×1444` render immediately broke raw-pixel thresholds (inline shops suddenly looked like anchors, and `27×27` icons exceeded the `24px` cap). Switching unit classification to physical square meters (`area_m2 = area_px * meters_per_pixel²`) and scaling marker/hole bounds by image dimensions keeps Stage 1 accurate across resolutions.
+- **Trade-off:** Requires calibrating `meters_per_pixel` accurately in `config.yaml` (already needed for metric GeoJSON and realistic walking times).
+
 ---
 
 ## Template for New Entries

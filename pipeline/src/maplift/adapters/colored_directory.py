@@ -309,11 +309,12 @@ def _isolate_corridors(
 
     # Fill tiny enclosed non-unit holes (e.g., dark amenity icons / floating kiosk labels)
     # inside the indoor corridor mask so the corridor surface stays continuous.
+    max_hole_area = max(600, round(0.0006 * height * width))
     corridor_u8 = raw_corridor.astype(np.uint8) * 255
     hole_candidates = (~raw_corridor & (unit_instances == 0) & ~exterior_mask).astype(np.uint8)
     num_h, cc_h, stats_h, _ = cv2.connectedComponentsWithStats(hole_candidates, connectivity=8)
     for hid in range(1, num_h):
-        if int(stats_h[hid, cv2.CC_STAT_AREA]) <= 600:
+        if int(stats_h[hid, cv2.CC_STAT_AREA]) <= max_hole_area:
             corridor_u8[cc_h == hid] = 255
 
     # Keep only substantial connected corridor regions (drop stray enclosed specks).
@@ -334,11 +335,13 @@ def _classify_units_and_parents(
     instance_cluster: dict[int, int],
     centers_lab: np.ndarray,
     corridor_mask: np.ndarray,
+    meters_per_pixel: float,
 ) -> dict[int, UnitInstanceMeta]:
-    """Classify separated units into anchor/kiosk/inline and detect inset parent units."""
+    """Classify separated units into anchor/kiosk/inline using metric area and detect parents."""
     height, width = unit_instances.shape
     ring_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     corridor_bool = corridor_mask > 0
+    m2_per_px = meters_per_pixel * meters_per_pixel
 
     unique_ids, counts = np.unique(unit_instances, return_counts=True)
     area_map = {
@@ -382,10 +385,11 @@ def _classify_units_and_parents(
         k = instance_cluster.get(uid, -1)
         is_dark_cluster = k >= 0 and float(centers_lab[k][0]) <= dark_unit_l + 15.0
 
+        area_m2 = area * m2_per_px
         kind: UnitKind
-        if area >= 7500 or (is_dark_cluster and area >= 5000):
+        if area_m2 >= 900.0 or (is_dark_cluster and area_m2 >= 600.0):
             kind = "anchor"
-        elif area <= 1500 and corridor_frac >= 0.65:
+        elif area_m2 <= 185.0 and corridor_frac >= 0.65:
             kind = "kiosk"
         else:
             kind = "inline"
@@ -419,6 +423,13 @@ def _detect_markers(
     entrances: list[MarkerCandidate] = []
     pois: list[MarkerCandidate] = []
     height, width = labels.shape
+    img_area = height * width
+    max_dim = max(height, width)
+
+    poi_area_max = max(350, round(0.00035 * img_area))
+    poi_corridor_dist_max = max(12.0, 0.012 * max_dim)
+    entrance_area_max = max(80, round(0.00008 * img_area))
+    entrance_footprint_dist_max = max(35.0, 0.032 * max_dim)
 
     for comp_id in range(1, num):
         area = int(stats[comp_id, cv2.CC_STAT_AREA])
@@ -433,13 +444,13 @@ def _detect_markers(
         # Indoor circular POI icons (restroom, info, food court, ATM). Checking proximity to
         # the real indoor corridor_mask guarantees outdoor 'P' parking circles are ignored.
         if (
-            90 <= area <= 350
-            and 12 <= w <= 24
-            and 12 <= h <= 24
+            90 <= area <= poi_area_max
+            and 12 <= w <= 36
+            and 12 <= h <= 36
             and 0.78 <= aspect <= 1.28
             and 0.45 <= fill <= 0.85
             and not exterior_mask[iy, ix]
-            and float(dist_to_corridor[iy, ix]) <= 12.0
+            and float(dist_to_corridor[iy, ix]) <= poi_corridor_dist_max
         ):
             pois.append(
                 MarkerCandidate(
@@ -453,12 +464,12 @@ def _detect_markers(
 
         # Small dark perimeter entrance triangles just outside/touching the building footprint.
         if (
-            25 <= area <= 80
-            and 6 <= w <= 15
-            and 6 <= h <= 15
+            25 <= area <= entrance_area_max
+            and 6 <= w <= 22
+            and 6 <= h <= 22
             and 0.55 <= aspect <= 1.75
             and 0.42 <= fill <= 0.72
-            and float(dist_to_footprint[iy, ix]) <= 35.0
+            and float(dist_to_footprint[iy, ix]) <= entrance_footprint_dist_max
             and exterior_mask[iy, ix]
         ):
             entrances.append(
@@ -517,6 +528,7 @@ class ColoredDirectoryAdapter(Stage1Adapter):
             instance_cluster=instance_cluster,
             centers_lab=centers_lab,
             corridor_mask=corridor_mask,
+            meters_per_pixel=config.meters_per_pixel,
         )
         entrances, pois = _detect_markers(
             labels=palette_labels,

@@ -4,7 +4,7 @@ name: "Orchard Park Mall"
 adapter: "colored_directory"
 
 # Pixel-to-meter calibration (1 unit in exported GeoJSON = 1 meter)
-meters_per_pixel: 0.35
+meters_per_pixel: 0.26
 
 # Optional real-world reference frame for future GPS / WebXR / AR alignment
 geo_anchor:
@@ -24,8 +24,8 @@ levels:
 
 stage1:
   palette_clusters: 6
-  min_unit_area_px: 120
-  entrance_gap_max_px: 52
+  min_unit_area_px: 200
+  entrance_gap_max_px: 72
   seal_lines: []
 
 stage2:

@@ -79,8 +79,8 @@ def _draw_synthetic_mall(*, corridor_bgr: tuple[int, int, int]) -> np.ndarray:
     cv2.rectangle(img, (80, 190), (105, 200), beige, thickness=-1)
     cv2.rectangle(img, (80, 230), (105, 250), beige, thickness=-1)
 
-    # Small isolated kiosk floating inside the hallway.
-    cv2.rectangle(img, (220, 205), (255, 230), beige, thickness=-1)  # 35x25 = 875 px
+    # Small isolated kiosk floating inside the hallway (30x22 = 660 px = 165 m^2 at 0.5 m/px).
+    cv2.rectangle(img, (220, 206), (250, 228), beige, thickness=-1)
 
     # Outdoor 'P' circle (must NOT be detected as indoor POI).
     cv2.circle(img, (30, 50), 8, (10, 10, 10), thickness=-1)
@@ -158,16 +158,16 @@ def test_orchard_park_real_integration() -> None:
         "corridor_area_px",
     }
     assert metrics["units_extracted"] >= 110
-    assert metrics["anchors"] >= 10
+    assert 10 <= metrics["anchors"] <= 18
     assert metrics["kiosks"] >= 3
     assert metrics["entrance_candidates"] >= 5
-    assert 6 <= metrics["poi_candidates"] <= 12
+    assert 7 <= metrics["poi_candidates"] <= 12
 
-    # Outdoor corner and top outdoor parking cutout P icon (x=667, y=221) must stay exterior.
+    # Outdoor corner and top outdoor parking cutout P icon (x=818, y=223) must stay exterior.
     assert output.corridor_mask[0, 0] == 0
-    assert output.corridor_mask[221, 667] == 0
+    assert output.corridor_mask[223, 818] == 0
     # Main indoor hallway must be walkable.
-    assert output.corridor_mask[560, 750] == 255
+    assert output.corridor_mask[750, 1000] == 255
 
 
 def test_run_stage1_persists_interim_files(tmp_path: Path) -> None:
