@@ -183,6 +183,8 @@ V1 ships **Orchard Park Mall (single floor)** only, but the following design hoo
 
 ## 6. Architectural Decision Records (ADRs)
 
+> For a quick, scannable study sheet (and ongoing log of CV/viewer trade-offs made during implementation), see [DECISIONS.md](DECISIONS.md).
+
 ### ADR-001: Pragmatic IMDF-Inspired GeoJSON in Local Meters vs. Strict WGS84 IMDF
 - **Decision:** Model our spatial files after Apple's IMDF hierarchy (`venue`, `building`, `level`, `unit`, `opening`, `amenity`) plus `routing_graph.json`, but store coordinates in **local meters** (`1 unit = 1 meter`) with an optional `geo_anchor` (`lat`, `lon`, `bearing_deg`) instead of enforcing strict WGS84 georeferencing and full Apple IMDF boilerplate (like mandatory `address.geojson` and strict enum registries).
 - **Rationale:** Local meters make 3D extrusion math, polygon tolerances, skeleton pruning, and walking-time calculations exact and trivial—without forcing manual lat/lon georeferencing before V1 works—while preserving a clean upgrade path to WGS84/AR later.

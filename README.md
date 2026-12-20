@@ -38,7 +38,7 @@ flowchart LR
 - **Local ONNX OCR + Spatial-Keyed HITL Workbench:** Runs PaddleOCR PP-OCRv4 weights locally via `rapidocr-onnxruntime` across 0° and 90° rotated crops for tiny store labels. Stylized logos and blank units flow into a lightweight browser review UI that saves edits into `overrides.yaml` keyed by `[x, y]` spatial anchors so fixes survive CV re-runs.
 - **Automatic Skeleton Routing & Geometric Directions:** Turns walkable corridors into a pruned `NetworkX` centerline graph via `skeletonize` + `sknw`, computes doorway openings on unit perimeters, snaps them onto edges, and generates readable turn-by-turn directions (e.g., *"Turn right near Lululemon • 35 m"*) purely in the browser.
 - **Architectural 3D Rendering (Future-Proofed for Multi-Floor & AR):** Uses React Three Fiber (`@react-three/fiber` + `@react-three/drei`) with translucent extruded walls and crisp `EdgesGeometry` outlines. Local metric coordinates, `level.ordinal` / `elevation_m`, vertical connector fields, and an optional `geo_anchor` prepare the schema for stacked UBCO floors and future WebXR/AR localization.
-- **Transparent & Debuggable by Design:** Every pipeline stage emits visual overlay PNGs into `data/debug/<venue>/` so you can inspect masks, contours, OCR boxes, skeleton graphs, and doorway snaps step by step.
+- **Transparent & Debuggable by Design:** Every pipeline stage emits visual overlay PNGs into `data/debug/<venue>/` and records quantitative stats into `data/processed/<venue>/metrics.json` (unit counts, vertex reduction %, OCR hit rate, graph size, bundle KB) so you can inspect every step and track real benchmarks.
 
 ---
 
@@ -99,6 +99,7 @@ npm run build    # Build free-to-host static site into viewer/dist/
 ## Documentation Index
 
 - [Architecture & ADRs](docs/architecture.md) — System boundaries, Python contracts, Phase 2/AR hooks, and key decisions.
+- [Architecture Decisions Log](docs/DECISIONS.md) — Concise, interview-ready summary of engineering trade-offs (Decision / Why / Trade-off).
 - [CV Pipeline Specification](docs/cv-pipeline.md) — Dataset analysis of `orchard_park.png` and algorithms for Stages 1–5 + HITL.
 - [Spatial Data Schema](docs/schema.md) — Concrete specs for `config.yaml`, `overrides.yaml`, IMDF-inspired GeoJSON, and `routing_graph.json`.
 - [Project Roadmap](docs/roadmap.md) — Milestones (`M0–M4` + `Phase 2`), dependency graph, and live GitHub issue tracker.
