@@ -102,7 +102,9 @@ def stage3(
             f"{len(output.units)} units — "
             f"{m['auto_labeled_pct']}% confident, "
             f"{m['needs_review_pct']}% review, "
-            f"{m['missing_pct']}% missing"
+            f"{m['missing_pct']}% missing | "
+            f"overrides={m['hitl_override_count']} "
+            f"(ignored={m['ignored_count']}, merged={m['merged_count']})"
         )
         typer.echo(f"  saved labels: {out_path}")
         typer.echo(

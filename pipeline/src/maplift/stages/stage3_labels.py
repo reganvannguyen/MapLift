@@ -20,7 +20,13 @@ import numpy as np
 from shapely.geometry import MultiPolygon, Polygon, mapping, shape
 
 from maplift.adapters import load_image_bgr
-from maplift.config import DEFAULT_DATA_DIR, REPO_ROOT, VenueConfig, load_venue_config
+from maplift.config import (
+    DEFAULT_DATA_DIR,
+    REPO_ROOT,
+    VenueConfig,
+    load_venue_config,
+    load_venue_overrides,
+)
 from maplift.models import (
     LabelSource,
     MarkerCandidate,
@@ -566,10 +572,12 @@ def run_stage3(
     render_debug: bool = True,
     engine: OCREngine | None = None,
 ) -> dict[str, tuple[Stage3Output, Path]]:
-    """Run Stage 3 OCR label extraction for all configured levels of ``venue``."""
+    """Run Stage 3 OCR label extraction and apply ``overrides.yaml`` if present."""
     from maplift.debug import render_stage3_debug
+    from maplift.stages.stage3_overrides import apply_overrides
 
     config = load_venue_config(venue, data_dir=data_dir)
+    overrides = load_venue_overrides(config.venue_id, data_dir=data_dir)
     ocr_engine = engine if engine is not None else create_ocr_engine(config.stage3.ocr_engine)
     multi_level = len(config.levels) > 1
 
@@ -578,6 +586,8 @@ def run_stage3(
         stage2_out = load_stage2_interim(config.venue_id, level.level_id, data_dir=data_dir)
         image_bgr = load_image_bgr(level.resolve_image_path(repo_root=repo_root))
         stage3_out = label_stage2_units(stage2_out, image_bgr, config, ocr_engine)
+        if overrides is not None:
+            stage3_out, _report = apply_overrides(stage3_out, overrides)
         out_path = save_stage3_interim(stage3_out, data_dir=data_dir)
         if render_debug:
             render_stage3_debug(
