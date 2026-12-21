@@ -170,3 +170,113 @@ def load_venue_config(source: str | Path, *, data_dir: Path = DEFAULT_DATA_DIR) 
         )
 
     return VenueConfig.model_validate(raw_data)
+
+
+def _validate_non_negative_point(value: PointPx, field_name: str) -> PointPx:
+    x, y = value
+    if x < 0 or y < 0:
+        raise ValueError(f"{field_name} must be non-negative, got {value}")
+    return value
+
+
+class UnitOverride(BaseModel):
+    """Spatial-keyed HITL override for a unit polygon (docs/schema.md §2)."""
+
+    anchor_px: PointPx
+    name: str | None = None
+    category: str | None = None
+    aliases: list[str] = Field(default_factory=list)
+    ignore: bool = False
+    merge_into: PointPx | None = None
+    level_id: str | None = None
+
+    @field_validator("anchor_px")
+    @classmethod
+    def _check_anchor_px(cls, value: PointPx) -> PointPx:
+        return _validate_non_negative_point(value, "anchor_px")
+
+    @field_validator("merge_into")
+    @classmethod
+    def _check_merge_into(cls, value: PointPx | None) -> PointPx | None:
+        if value is None:
+            return None
+        return _validate_non_negative_point(value, "merge_into")
+
+
+class MarkerOverride(BaseModel):
+    """Spatial-keyed HITL override for an amenity or entrance marker."""
+
+    anchor_px: PointPx
+    name: str | None = None
+    category: str | None = None
+    aliases: list[str] = Field(default_factory=list)
+    ignore: bool = False
+    level_id: str | None = None
+
+    @field_validator("anchor_px")
+    @classmethod
+    def _check_anchor_px(cls, value: PointPx) -> PointPx:
+        return _validate_non_negative_point(value, "anchor_px")
+
+
+class VenueOverrides(BaseModel):
+    """Top-level model loaded from ``data/configs/<venue>/overrides.yaml``."""
+
+    schema_version: str = "1.0.0"
+    venue_id: str = Field(min_length=1)
+    units: list[UnitOverride] = Field(default_factory=list)
+    amenities: list[MarkerOverride] = Field(default_factory=list)
+    entrances: list[MarkerOverride] = Field(default_factory=list)
+
+
+def get_venue_overrides_path(venue: str, data_dir: Path = DEFAULT_DATA_DIR) -> Path:
+    """Return the default ``overrides.yaml`` path for a venue slug."""
+    return data_dir / "configs" / venue / "overrides.yaml"
+
+
+def load_venue_overrides(
+    source: str | Path,
+    *,
+    data_dir: Path = DEFAULT_DATA_DIR,
+) -> VenueOverrides | None:
+    """Load and validate ``overrides.yaml`` if present, returning ``None`` if absent."""
+    path = Path(source)
+    if not isinstance(source, Path) and not path.suffix and not path.exists():
+        path = get_venue_overrides_path(source, data_dir=data_dir)
+
+    if not path.is_file():
+        return None
+
+    raw_data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if raw_data is None:
+        return None
+    if not isinstance(raw_data, dict):
+        raise TypeError(
+            f"Expected YAML mapping at root of {path}, got {type(raw_data).__name__}"
+        )
+
+    return VenueOverrides.model_validate(raw_data)
+
+
+def save_venue_overrides(
+    overrides: VenueOverrides,
+    *,
+    data_dir: Path = DEFAULT_DATA_DIR,
+) -> Path:
+    """Write ``VenueOverrides`` cleanly to ``data/configs/<venue>/overrides.yaml``."""
+    out_path = get_venue_overrides_path(overrides.venue_id, data_dir=data_dir)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = overrides.model_dump(mode="json", exclude_none=True)
+    # Keep YAML compact and readable by omitting empty default fields per entry.
+    for section in ("units", "amenities", "entrances"):
+        cleaned_entries = []
+        for entry in payload.get(section, []):
+            if not entry.get("aliases"):
+                entry.pop("aliases", None)
+            if not entry.get("ignore"):
+                entry.pop("ignore", None)
+            cleaned_entries.append(entry)
+        payload[section] = cleaned_entries
+
+    out_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+    return out_path
