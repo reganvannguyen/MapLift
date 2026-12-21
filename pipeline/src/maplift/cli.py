@@ -88,7 +88,26 @@ def stage3(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stage 3 (local RapidOCR label extraction and overrides merge)."""
-    _not_implemented("stage3", venue, "Issues #7–#8")
+    from maplift.config import DEFAULT_DATA_DIR
+    from maplift.debug import debug_filename
+    from maplift.stages.stage3_labels import compute_stage3_metrics, run_stage3
+
+    results = run_stage3(venue)
+    multi = len(results) > 1
+    for level_id, (output, out_path) in results.items():
+        m = compute_stage3_metrics(output)
+        debug_dir = DEFAULT_DATA_DIR / "debug" / venue
+        typer.echo(
+            f"[stage3] {venue} / {level_id}: "
+            f"{len(output.units)} units — "
+            f"{m['auto_labeled_pct']}% confident, "
+            f"{m['needs_review_pct']}% review, "
+            f"{m['missing_pct']}% missing"
+        )
+        typer.echo(f"  saved labels: {out_path}")
+        typer.echo(
+            f"  saved debug:  {debug_dir / debug_filename(level_id, '03_ocr_review_overlay.png', multi_level=multi)}"
+        )
 
 
 @app.command()
