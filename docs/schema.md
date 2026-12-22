@@ -102,6 +102,16 @@ entrances:
   - anchor_px: [255, 290]
     name: "Pear Entrance"
     category: "entrance"
+
+# Multi-point dividing walls to slice merged store polygons (+ selective re-OCR)
+split_lines:
+  - points_px: [[210, 580], [265, 640], [315, 640]]
+
+# Manually outlined missed stores or kiosks (e.g., tiny center-aisle kiosks)
+added_units:
+  - polygon_px: [[820, 610], [848, 610], [848, 634], [820, 634]]
+    name: "Phantom Guard"
+    category: "kiosk"
 ```
 
 | Field | Required | Description |
@@ -112,6 +122,8 @@ entrances:
 | `aliases` | No | Alternate search strings. |
 | `ignore` | No | If `true`, exclude the feature from final exported GeoJSON and routing. |
 | `merge_into` | No | Units only: `[x_px, y_px]` anchor of the target unit polygon to union into. |
+| `split_lines` | No | Top-level list of `{points_px: [[x1, y1], [x2, y2], ...], level_id?}` polylines that slice merged unit polygons before label overrides are matched. |
+| `added_units` | No | Top-level list of `{polygon_px: [[x1, y1], ...], name?, category?, aliases?, level_id?}` polygons adding missed kiosks/stores (auto-OCR'd if `name` is omitted). |
 
 ---
 

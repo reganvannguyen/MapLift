@@ -131,9 +131,14 @@ def stage5(
 @app.command()
 def review(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
+    host: str = typer.Option("127.0.0.1", help="Host interface to bind."),
+    port: int = typer.Option(8765, help="Local port for the review UI."),
+    no_browser: bool = typer.Option(False, "--no-browser", help="Do not auto-open the browser."),
 ) -> None:
     """Launch the local browser HITL review UI for editing overrides.yaml."""
-    _not_implemented("review", venue, "Issue #9")
+    from maplift.review import serve_review_ui
+
+    serve_review_ui(venue, host=host, port=port, open_browser=not no_browser)
 
 
 @app.command()

@@ -198,6 +198,7 @@ def test_label_stage2_units_gating_orientation_and_nearby_kiosk(tmp_path: Path) 
         "hitl_override_count": 0,
         "ignored_count": 0,
         "merged_count": 0,
+        "split_count": 0,
     }
 
     # Persistence round-trip and debug overlay check

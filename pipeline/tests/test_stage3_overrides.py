@@ -11,9 +11,12 @@ from pydantic import ValidationError
 from shapely.geometry import box
 
 from maplift.config import (
+    AddedUnitOverride,
     MarkerOverride,
+    SplitLineOverride,
     UnitOverride,
     VenueOverrides,
+    load_venue_config,
     load_venue_overrides,
     save_venue_overrides,
 )
@@ -309,3 +312,311 @@ levels:
     assert out.hitl_override_count == 1
     assert compute_stage3_metrics(out)["auto_labeled_pct"] == 100.0
     assert (tmp_path / "debug" / "syn-ovr" / "03_ocr_review_overlay.png").is_file()
+
+
+def test_split_line_validation_and_yaml_roundtrip(tmp_path: Path) -> None:
+    # Empty split_lines omitted from saved YAML.
+    plain = VenueOverrides(venue_id="syn-plain")
+    plain_path = save_venue_overrides(plain, data_dir=tmp_path)
+    assert "split_lines" not in plain_path.read_text(encoding="utf-8")
+
+    overrides = VenueOverrides(
+        venue_id="syn-split",
+        split_lines=[
+            SplitLineOverride(points_px=[(20.0, 40.0), (100.0, 40.0)]),
+            SplitLineOverride(points_px=[(50.0, 20.0), (50.0, 60.0), (80.0, 60.0)]),
+        ],
+    )
+    save_venue_overrides(overrides, data_dir=tmp_path)
+    reloaded = load_venue_overrides("syn-split", data_dir=tmp_path)
+    assert reloaded == overrides
+
+    with pytest.raises(ValidationError):
+        SplitLineOverride(points_px=[(10.0, 10.0)])
+    with pytest.raises(ValidationError):
+        SplitLineOverride(points_px=[(-1.0, 10.0), (20.0, 10.0)])
+    with pytest.raises(ValidationError):
+        SplitLineOverride(points_px=[(10.0, 10.0), (10.2, 10.2)])
+
+
+def test_apply_overrides_split_straight_bent_chained_snap_sliver_and_reocr(
+    tmp_path: Path,
+) -> None:
+    # Image: 200 (h) x 300 (w) at 0.5 m/px
+    # Unit 1 covers x_m [10, 70], y_m [20, 80] => x_px [20, 140], y_px [40, 160], area=3600 m2
+    img = np.full((200, 300, 3), 230, dtype=np.uint8)
+    cfg_dir = tmp_path / "configs" / "syn-split"
+    cfg_dir.mkdir(parents=True)
+    (cfg_dir / "config.yaml").write_text(
+        """
+venue_id: "syn-split"
+name: "Synthetic Split Mall"
+adapter: "colored_directory"
+meters_per_pixel: 0.5
+levels:
+  - level_id: "syn-split-l1"
+    name: "Main Floor"
+    short_name: "L1"
+    image: "unused.png"
+""",
+        encoding="utf-8",
+    )
+    cfg = load_venue_config("syn-split", data_dir=tmp_path)
+
+    s3 = Stage3Output(
+        venue_id="syn-split",
+        level_id="syn-split-l1",
+        source_image_shape=(200, 300),
+        meters_per_pixel=0.5,
+        bounds_m=(0.0, 0.0, 150.0, 100.0),
+        units=[
+            LabeledUnit(
+                instance_id=1,
+                kind="anchor",
+                category="anchor",
+                parent_instance_id=None,
+                area_m2=3600.0,
+                geometry_m=box(10.0, 20.0, 70.0, 80.0),
+                label_point_m=(40.0, 50.0),
+                label_point_px=(80.0, 100.0),
+                name="OLD MERGED BLOB",
+                confidence=0.91,
+                source="ocr",
+                review_status="confident",
+            )
+        ],
+        corridor_geometry_m=box(0.0, 0.0, 150.0, 100.0),
+        entrances=[],
+        pois=[],
+    )
+
+    class _SeqOCR:
+        name = "seq"
+
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def recognize(self, crop_bgr: np.ndarray) -> list[OCRCandidate]:
+            _ = crop_bgr
+            self.calls += 1
+            return [OCRCandidate(text=f"Store {self.calls}", confidence=0.95, bbox_px=(0, 0, 20, 10))]
+
+    ocr = _SeqOCR()
+    overrides = VenueOverrides(
+        venue_id="syn-split",
+        split_lines=[
+            # Straight vertical cut with endpoints 4px inside Unit 1 top/bottom walls (snaps!)
+            SplitLineOverride(points_px=[(60.0, 44.0), (60.0, 156.0)]),
+            # Bent L-shaped cut slicing the right piece (x_px [60, 140], y_px [40, 160])
+            SplitLineOverride(points_px=[(60.0, 100.0), (100.0, 100.0), (100.0, 162.0)]),
+            # Non-intersecting wall far away (should log warning)
+            SplitLineOverride(points_px=[(220.0, 20.0), (260.0, 20.0)]),
+        ],
+        units=[
+            # Phase C override matching the left split piece (x_px [20, 60], y_px [40, 160])
+            UnitOverride(anchor_px=(40.0, 100.0), name="Cora", category="food_court"),
+        ],
+    )
+
+    result, report = apply_overrides(
+        s3,
+        overrides,
+        image_bgr=img,
+        config=cfg,
+        ocr_engine=ocr,
+    )
+
+    assert len(result.units) == 3
+    assert report.split_count == 2
+    assert result.split_count == 2
+    assert len(report.warnings) == 1
+    assert "did not split" in report.warnings[0]
+
+    # Selective re-OCR ran on all 3 final split pieces (not on intermediate fragments).
+    assert ocr.calls >= 3
+    # Phase C override matched the left piece after splitting.
+    cora = next(u for u in result.units if u.name == "Cora")
+    assert cora.category == "food_court"
+    assert cora.review_status == "verified"
+    # Remaining 2 pieces received fresh OCR labels (not stale "OLD MERGED BLOB").
+    others = [u for u in result.units if u.name != "Cora"]
+    assert all(u.name and u.name != "OLD MERGED BLOB" for u in others)
+    # Small split piece (< 900 m2) from merged "anchor" normalized to "inline".
+    assert any(u.kind == "inline" and u.area_m2 < 900.0 for u in result.units)
+    # Original input was not mutated.
+    assert len(s3.units) == 1
+    assert s3.units[0].name == "OLD MERGED BLOB"
+
+
+def test_apply_overrides_split_order_independent_t_and_y_junctions() -> None:
+    # Image: 200 (h) x 300 (w) at 0.5 m/px
+    # Test 1: T-junction where inner cut is listed BEFORE outer main cut.
+    s3_t = Stage3Output(
+        venue_id="syn-t",
+        level_id="syn-t-l1",
+        source_image_shape=(200, 300),
+        meters_per_pixel=0.5,
+        bounds_m=(0.0, 0.0, 150.0, 100.0),
+        units=[
+            LabeledUnit(
+                instance_id=1,
+                kind="inline",
+                category="inline",
+                parent_instance_id=None,
+                area_m2=2500.0,
+                geometry_m=box(10.0, 20.0, 60.0, 70.0),  # x_px [20, 120], y_px [60, 160]
+                label_point_m=(35.0, 45.0),
+                label_point_px=(70.0, 110.0),
+            )
+        ],
+        corridor_geometry_m=box(0.0, 0.0, 150.0, 100.0),
+        entrances=[],
+        pois=[],
+    )
+    overrides_t = VenueOverrides(
+        venue_id="syn-t",
+        split_lines=[
+            # Inner T-branch listed FIRST (stops at x=70, before the main vertical line exists)
+            SplitLineOverride(points_px=[(70.0, 110.0), (120.0, 110.0)]),
+            # Main vertical divider listed SECOND
+            SplitLineOverride(points_px=[(70.0, 60.0), (70.0, 160.0)]),
+        ],
+    )
+    res_t, rep_t = apply_overrides(s3_t, overrides_t)
+    assert len(res_t.units) == 3
+    assert rep_t.split_count == 2
+    assert not rep_t.warnings
+    assert sum(u.area_m2 for u in res_t.units) == pytest.approx(2500.0)
+
+    # Test 2: 3-way interior Y-junction (none of the 3 lines spans boundary-to-boundary alone).
+    overrides_y = VenueOverrides(
+        venue_id="syn-t",
+        split_lines=[
+            SplitLineOverride(points_px=[(70.0, 110.0), (70.0, 60.0)]),
+            SplitLineOverride(points_px=[(70.0, 110.0), (20.0, 140.0)]),
+            SplitLineOverride(points_px=[(70.0, 110.0), (120.0, 140.0)]),
+        ],
+    )
+    res_y, rep_y = apply_overrides(s3_t, overrides_y)
+    assert len(res_y.units) == 3
+    assert rep_y.split_count == 2
+    assert not rep_y.warnings
+    assert sum(u.area_m2 for u in res_y.units) == pytest.approx(2500.0)
+
+
+def test_added_unit_validation_roundtrip_and_apply_overrides(tmp_path: Path) -> None:
+    # Empty added_units omitted from saved YAML.
+    plain = VenueOverrides(venue_id="syn-no-add")
+    plain_path = save_venue_overrides(plain, data_dir=tmp_path)
+    assert "added_units" not in plain_path.read_text(encoding="utf-8")
+
+    # Validation rejects <3 points, negative coords, and collinear zero-area polygons.
+    with pytest.raises(ValidationError):
+        AddedUnitOverride(polygon_px=[(10.0, 10.0), (20.0, 10.0)])
+    with pytest.raises(ValidationError):
+        AddedUnitOverride(polygon_px=[(-1.0, 10.0), (20.0, 10.0), (20.0, 20.0)])
+    with pytest.raises(ValidationError):
+        AddedUnitOverride(polygon_px=[(10.0, 10.0), (20.0, 10.0), (30.0, 10.0)])
+
+    overrides = VenueOverrides(
+        venue_id="syn-add",
+        added_units=[
+            AddedUnitOverride(
+                polygon_px=[(140.0, 100.0), (160.0, 100.0), (160.0, 120.0), (140.0, 120.0)],
+                name="Phantom Guard",
+                category="kiosk",
+                aliases=["Phone Repair"],
+            ),
+            AddedUnitOverride(
+                polygon_px=[(190.0, 100.0), (220.0, 100.0), (220.0, 120.0), (190.0, 120.0)],
+                name=None,
+                category="inline",
+            ),
+        ],
+        units=[
+            # Phase C override matching the newly added Phantom Guard kiosk by anchor_px.
+            UnitOverride(anchor_px=(150.0, 110.0), aliases=["Screen Repair"]),
+        ],
+    )
+    save_venue_overrides(overrides, data_dir=tmp_path)
+    reloaded = load_venue_overrides("syn-add", data_dir=tmp_path)
+    assert reloaded == overrides
+
+    img = np.full((200, 300, 3), 240, dtype=np.uint8)
+    cfg_dir = tmp_path / "configs" / "syn-add"
+    cfg_dir.mkdir(parents=True, exist_ok=True)
+    (cfg_dir / "config.yaml").write_text(
+        """
+venue_id: "syn-add"
+name: "Synthetic Add Mall"
+adapter: "colored_directory"
+meters_per_pixel: 0.5
+levels:
+  - level_id: "syn-add-l1"
+    name: "Main Floor"
+    short_name: "L1"
+    image: "unused.png"
+""",
+        encoding="utf-8",
+    )
+    cfg = load_venue_config("syn-add", data_dir=tmp_path)
+
+    class _MockOCR:
+        name = "mock"
+
+        def recognize(self, crop_bgr: np.ndarray) -> list[OCRCandidate]:
+            _ = crop_bgr
+            return [OCRCandidate(text="New Kiosk", confidence=0.93, bbox_px=(0, 0, 20, 10))]
+
+    s3 = Stage3Output(
+        venue_id="syn-add",
+        level_id="syn-add-l1",
+        source_image_shape=(200, 300),
+        meters_per_pixel=0.5,
+        bounds_m=(0.0, 0.0, 150.0, 100.0),
+        units=[],
+        corridor_geometry_m=box(0.0, 0.0, 150.0, 100.0),
+        entrances=[],
+        pois=[],
+    )
+    result, report = apply_overrides(
+        s3,
+        overrides,
+        image_bgr=img,
+        config=cfg,
+        ocr_engine=_MockOCR(),
+    )
+    assert len(result.units) == 2
+    assert report.added_count == 2
+    assert not report.warnings
+    pg = next(u for u in result.units if u.name == "Phantom Guard")
+    assert pg.kind == "kiosk"
+    assert pg.review_status == "verified"
+    assert pg.aliases == ["Screen Repair"]
+    auto_u = next(u for u in result.units if u.name == "New Kiosk")
+    assert auto_u.kind == "inline"
+    assert auto_u.review_status == "confident"
+
+    # Re-applying overrides onto the already-saved result (restart simulation) must NOT duplicate
+    # Phantom Guard and must preserve the user-provided name without calling OCR over it.
+    renamed = overrides.model_copy(
+        update={
+            "added_units": [
+                overrides.added_units[0].model_copy(update={"name": "Phantom Guard Kiosk"}),
+                overrides.added_units[1],
+            ],
+            "units": [],
+        }
+    )
+    re_result, re_report = apply_overrides(
+        result,
+        renamed,
+        image_bgr=img,
+        config=cfg,
+        ocr_engine=_MockOCR(),
+    )
+    assert len(re_result.units) == 2
+    assert re_report.added_count == 0
+    pg2 = next(u for u in re_result.units if u.instance_id == pg.instance_id)
+    assert pg2.name == "Phantom Guard Kiosk"
+    assert pg2.review_status == "verified"
