@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "venue_id": "orchard-park",
+  "stage1": {
+    "units_extracted": 152,
+    "anchors": 17,
+    "inline_units": 126,
+    "kiosks": 9,
+    "entrance_candidates": 15,
+    "poi_candidates": 9,
+    "corridor_area_px": 264140
+  },
+  "stage2": {
+    "raw_vertices": 2517,
+    "simplified_vertices": 968,
+    "vertex_reduction_pct": 61.5
+  },
+  "stage3": {
+    "auto_labeled_pct": 76.0,
+    "needs_review_pct": 20.6,
+    "missing_pct": 3.4,
+    "hitl_override_count": 39,
+    "ignored_count": 1,
+    "merged_count": 0
+  },
+  "stage4": {
+    "skeleton_nodes": 148,
+    "skeleton_edges": 154,
+    "spurs_pruned": 0,
+    "connected_unit_coverage_pct": 98.3
+  },
+  "stage5": {
+    "bundle_size_kb": 551.1
+  }
+}

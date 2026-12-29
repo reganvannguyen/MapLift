@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              444.6,
+              0.0
+            ],
+            [
+              444.6,
+              375.44
+            ],
+            [
+              0.0,
+              375.44
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              444.6,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "orchard-park",
+        "feature_type": "venue",
+        "category": "mall",
+        "name": "Orchard Park Mall",
+        "aliases": []
+      }
+    }
+  ]
+}

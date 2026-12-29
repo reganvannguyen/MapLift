@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "venue_id": "orchard-park",
+  "name": "Orchard Park Mall",
+  "units_of_measure": "meters",
+  "meters_per_pixel": 0.26,
+  "walking_speed_mps": 1.35,
+  "bounds_m": [
+    0.0,
+    0.0,
+    444.6,
+    375.44
+  ],
+  "geo_anchor": {
+    "lat": 49.8806,
+    "lon": -119.4437,
+    "bearing_deg": 0.0
+  },
+  "levels": [
+    {
+      "id": "orchard-park-l1",
+      "name": "Main Floor",
+      "short_name": "L1",
+      "ordinal": 0,
+      "elevation_m": 0.0,
+      "ceiling_height_m": 4.5
+    }
+  ],
+  "files": {
+    "venue": "venue.geojson",
+    "building": "building.geojson",
+    "level": "level.geojson",
+    "unit": "unit.geojson",
+    "opening": "opening.geojson",
+    "amenity": "amenity.geojson",
+    "routing_graph": "routing_graph.json"
+  }
+}

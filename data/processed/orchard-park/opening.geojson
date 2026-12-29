@@ -1,0 +1,3785 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.745,
+          284.414
+        ]
+      },
+      "properties": {
+        "id": "open-sportchek-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-sportchek",
+        "graph_node_id": "n-0149"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          214.125,
+          81.9
+        ]
+      },
+      "properties": {
+        "id": "open-best-buy-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-best-buy",
+        "graph_node_id": "n-0150"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          338.5,
+          77.1
+        ]
+      },
+      "properties": {
+        "id": "open-mark-s-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-mark-s",
+        "graph_node_id": "n-0152"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.1,
+          54.85
+        ]
+      },
+      "properties": {
+        "id": "open-planet-fitness-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-planet-fitness",
+        "graph_node_id": "n-0154"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          391.852,
+          186.7
+        ]
+      },
+      "properties": {
+        "id": "open-indigo-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-indigo",
+        "graph_node_id": "n-0158"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.475,
+          145.75
+        ]
+      },
+      "properties": {
+        "id": "open-153-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-153",
+        "graph_node_id": "n-0160"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          91.5,
+          105.375
+        ]
+      },
+      "properties": {
+        "id": "open-ardene-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ardene",
+        "graph_node_id": "n-0162"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          91.5,
+          128.25
+        ]
+      },
+      "properties": {
+        "id": "open-spencer-gifts-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-spencer-gifts",
+        "graph_node_id": "n-0164"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          328.1,
+          75.4
+        ]
+      },
+      "properties": {
+        "id": "open-leon-s-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-leon-s",
+        "graph_node_id": "n-0166"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.8,
+          211.4
+        ]
+      },
+      "properties": {
+        "id": "open-corabreakfast-anolunch-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-corabreakfast-anolunch",
+        "graph_node_id": "n-0168"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.65,
+          194.575
+        ]
+      },
+      "properties": {
+        "id": "open-rogers-mreless-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-rogers-mreless",
+        "graph_node_id": "n-0169"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.3,
+          237.5
+        ]
+      },
+      "properties": {
+        "id": "open-zumaez-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-zumaez",
+        "graph_node_id": "n-0171"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.3,
+          221.575
+        ]
+      },
+      "properties": {
+        "id": "open-kiokkiand-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-kiokkiand",
+        "graph_node_id": "n-0173"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.05,
+          184.2
+        ]
+      },
+      "properties": {
+        "id": "open-gamestop-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-gamestop",
+        "graph_node_id": "n-0175"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          81.425,
+          184.2
+        ]
+      },
+      "properties": {
+        "id": "open-tgainy-gung-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-tgainy-gung",
+        "graph_node_id": "n-0177"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.075,
+          184.2
+        ]
+      },
+      "properties": {
+        "id": "open-shefielo-express-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-shefielo-express",
+        "graph_node_id": "n-0179"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.3,
+          203.9
+        ]
+      },
+      "properties": {
+        "id": "open-happy-slce-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-happy-slce",
+        "graph_node_id": "n-0181"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          374.8,
+          141.87
+        ]
+      },
+      "properties": {
+        "id": "open-anada-shoppers-drugmari-canada-ostes-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-anada-shoppers-drugmari-canada-ostes",
+        "graph_node_id": "n-0183"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          392.581,
+          172.057
+        ]
+      },
+      "properties": {
+        "id": "open-anada-shoppers-drugmari-canada-ostes-2",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-anada-shoppers-drugmari-canada-ostes",
+        "graph_node_id": "n-0185"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.75,
+          80.7
+        ]
+      },
+      "properties": {
+        "id": "open-planet-urban-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-planet-urban",
+        "graph_node_id": "n-0186"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.55,
+          102.1
+        ]
+      },
+      "properties": {
+        "id": "open-planet-urban-2",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-planet-urban",
+        "graph_node_id": "n-0187"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.625,
+          296.25
+        ]
+      },
+      "properties": {
+        "id": "open-oldnavy-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-oldnavy",
+        "graph_node_id": "n-0189"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.725,
+          63.425
+        ]
+      },
+      "properties": {
+        "id": "open-structube-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-structube",
+        "graph_node_id": "n-0191"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          268.7,
+          194.2
+        ]
+      },
+      "properties": {
+        "id": "open-eagle-american-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-eagle-american",
+        "graph_node_id": "n-0192"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          316.7,
+          226.2
+        ]
+      },
+      "properties": {
+        "id": "open-loadzatovz-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-loadzatovz",
+        "graph_node_id": "n-0194"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          326.651,
+          161.205
+        ]
+      },
+      "properties": {
+        "id": "open-thegap-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-thegap",
+        "graph_node_id": "n-0196"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          280.4,
+          161.57
+        ]
+      },
+      "properties": {
+        "id": "open-thegap-2",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-thegap",
+        "graph_node_id": "n-0198"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          167.325,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-bodywrks-bath-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bodywrks-bath",
+        "graph_node_id": "n-0200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.204,
+          251.618
+        ]
+      },
+      "properties": {
+        "id": "open-orchardaarkqptometry-rw-0o-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-orchardaarkqptometry-rw-0o",
+        "graph_node_id": "n-0202"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          187.45,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-lululemon-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lululemon",
+        "graph_node_id": "n-0204"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          148.6,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-laura-meuanielvne-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-laura-meuanielvne",
+        "graph_node_id": "n-0206"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          208.475,
+          192.475
+        ]
+      },
+      "properties": {
+        "id": "open-artzia-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-artzia",
+        "graph_node_id": "n-0208"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          327.85,
+          255.45
+        ]
+      },
+      "properties": {
+        "id": "open-21-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-21",
+        "graph_node_id": "n-0210"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          147.75,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-garage-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-garage",
+        "graph_node_id": "n-0212"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          224.575,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-browns-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-browns",
+        "graph_node_id": "n-0214"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          289.9,
+          194.2
+        ]
+      },
+      "properties": {
+        "id": "open-guess-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-guess",
+        "graph_node_id": "n-0216"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.5,
+          296.15
+        ]
+      },
+      "properties": {
+        "id": "open-miniso-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-miniso",
+        "graph_node_id": "n-0218"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          235.15,
+          205.25
+        ]
+      },
+      "properties": {
+        "id": "open-wareruse-mountan-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-wareruse-mountan",
+        "graph_node_id": "n-0220"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          334.225,
+          189.675
+        ]
+      },
+      "properties": {
+        "id": "open-rodts-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-rodts",
+        "graph_node_id": "n-0222"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          338.5,
+          108.675
+        ]
+      },
+      "properties": {
+        "id": "open-mian-woman-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-mian-woman",
+        "graph_node_id": "n-0224"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.3,
+          249.8
+        ]
+      },
+      "properties": {
+        "id": "open-bynamite-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bynamite",
+        "graph_node_id": "n-0226"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          327.85,
+          237.625
+        ]
+      },
+      "properties": {
+        "id": "open-sunrserecorcs-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-sunrserecorcs",
+        "graph_node_id": "n-0228"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          258.95,
+          149.554
+        ]
+      },
+      "properties": {
+        "id": "open-tiptop-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-tiptop",
+        "graph_node_id": "n-0230"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          338.5,
+          124.725
+        ]
+      },
+      "properties": {
+        "id": "open-envy-orace-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-envy-orace",
+        "graph_node_id": "n-0231"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          316.7,
+          248.55
+        ]
+      },
+      "properties": {
+        "id": "open-kcrgiftarapping-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-kcrgiftarapping",
+        "graph_node_id": "n-0233"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          327.85,
+          216.7
+        ]
+      },
+      "properties": {
+        "id": "open-cle-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-cle",
+        "graph_node_id": "n-0235"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          243.425,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-boathcause-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-boathcause",
+        "graph_node_id": "n-0237"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          191.1,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-bikini-mliae-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bikini-mliae",
+        "graph_node_id": "n-0239"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          205.55,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-sephora-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-sephora",
+        "graph_node_id": "n-0241"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          238.5,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-linet-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-linet",
+        "graph_node_id": "n-0243"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          181.55,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-swzyshier-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-swzyshier",
+        "graph_node_id": "n-0245"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.711,
+          268.666
+        ]
+      },
+      "properties": {
+        "id": "open-lenscraftere-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lenscraftere",
+        "graph_node_id": "n-0247"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          316.7,
+          235.825
+        ]
+      },
+      "properties": {
+        "id": "open-urean-kids-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-urean-kids",
+        "graph_node_id": "n-0249"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.425,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-below-thebelt-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-below-thebelt",
+        "graph_node_id": "n-0251"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.525,
+          149.75
+        ]
+      },
+      "properties": {
+        "id": "open-blvenotes-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-blvenotes",
+        "graph_node_id": "n-0253"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          328.1,
+          141.875
+        ]
+      },
+      "properties": {
+        "id": "open-eoft-mioc-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-eoft-mioc",
+        "graph_node_id": "n-0255"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.0,
+          177.45
+        ]
+      },
+      "properties": {
+        "id": "open-torrid-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-torrid",
+        "graph_node_id": "n-0257"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          250.243,
+          199.933
+        ]
+      },
+      "properties": {
+        "id": "open-aerie-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-aerie",
+        "graph_node_id": "n-0259"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          203.4,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-lasenza-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lasenza",
+        "graph_node_id": "n-0261"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          217.225,
+          200.85
+        ]
+      },
+      "properties": {
+        "id": "open-tells-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-tells",
+        "graph_node_id": "n-0263"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          167.95,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-epeceaverg-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-epeceaverg",
+        "graph_node_id": "n-0265"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          162.3,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-fcotlocker-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-fcotlocker",
+        "graph_node_id": "n-0267"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.525,
+          285.35
+        ]
+      },
+      "properties": {
+        "id": "open-hortons-tins-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-hortons-tins",
+        "graph_node_id": "n-0268"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          181.8,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-locitane-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-locitane",
+        "graph_node_id": "n-0270"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.35,
+          235.425
+        ]
+      },
+      "properties": {
+        "id": "open-lamieen-roe-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lamieen-roe",
+        "graph_node_id": "n-0272"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          246.1,
+          132.8
+        ]
+      },
+      "properties": {
+        "id": "open-chatters-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-chatters",
+        "graph_node_id": "n-0274"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.15,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-l-reitmang-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-l-reitmang",
+        "graph_node_id": "n-0276"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          219.45,
+          98.219
+        ]
+      },
+      "properties": {
+        "id": "open-quarks-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-quarks",
+        "graph_node_id": "n-0278"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          274.875,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-makers-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-makers",
+        "graph_node_id": "n-0280"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          286.45,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-tof25oul-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-tof25oul",
+        "graph_node_id": "n-0282"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          156.9,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-bestbln-express-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bestbln-express",
+        "graph_node_id": "n-0284"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          221.85,
+          123.75
+        ]
+      },
+      "properties": {
+        "id": "open-woloomi-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-woloomi",
+        "graph_node_id": "n-0286"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.525,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-lemis-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lemis",
+        "graph_node_id": "n-0288"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.625,
+          145.6
+        ]
+      },
+      "properties": {
+        "id": "open-azodisic-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-azodisic",
+        "graph_node_id": "n-0290"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          264.136,
+          145.33
+        ]
+      },
+      "properties": {
+        "id": "open-qehome-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-qehome",
+        "graph_node_id": "n-0292"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          315.775,
+          112.85
+        ]
+      },
+      "properties": {
+        "id": "open-bentley-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bentley",
+        "graph_node_id": "n-0294"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          194.075,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-jolrneys-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-jolrneys",
+        "graph_node_id": "n-0296"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          261.55,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-blackwell-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-blackwell",
+        "graph_node_id": "n-0298"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          327.85,
+          205.85
+        ]
+      },
+      "properties": {
+        "id": "open-ogorxgpsifte-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ogorxgpsifte",
+        "graph_node_id": "n-0300"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          291.85,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-sade-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-sade",
+        "graph_node_id": "n-0302"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.3,
+          267.749
+        ]
+      },
+      "properties": {
+        "id": "open-inhair-untouchable-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-inhair-untouchable",
+        "graph_node_id": "n-0304"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.475,
+          123.75
+        ]
+      },
+      "properties": {
+        "id": "open-baos-nall-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-baos-nall",
+        "graph_node_id": "n-0306"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          232.425,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-midbilecare-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-midbilecare",
+        "graph_node_id": "n-0308"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          308.108,
+          194.2
+        ]
+      },
+      "properties": {
+        "id": "open-peoples-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-peoples",
+        "graph_node_id": "n-0310"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.975,
+          285.35
+        ]
+      },
+      "properties": {
+        "id": "open-flight-centre-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-flight-centre",
+        "graph_node_id": "n-0312"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          276.7,
+          123.75
+        ]
+      },
+      "properties": {
+        "id": "open-lovisa-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lovisa",
+        "graph_node_id": "n-0314"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          254.35,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-hottoak-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-hottoak",
+        "graph_node_id": "n-0316"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          338.5,
+          137.95
+        ]
+      },
+      "properties": {
+        "id": "open-blvushoes-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-blvushoes",
+        "graph_node_id": "n-0318"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.0,
+          123.75
+        ]
+      },
+      "properties": {
+        "id": "open-artful-hand-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-artful-hand",
+        "graph_node_id": "n-0320"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.35,
+          225.55
+        ]
+      },
+      "properties": {
+        "id": "open-lameen-roseaqua-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lameen-roseaqua",
+        "graph_node_id": "n-0322"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          62.65,
+          154.506
+        ]
+      },
+      "properties": {
+        "id": "open-ptapit-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ptapit",
+        "graph_node_id": "n-0324"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          263.7,
+          156.4
+        ]
+      },
+      "properties": {
+        "id": "open-ecupse-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ecupse",
+        "graph_node_id": "n-0326"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          186.75,
+          123.75
+        ]
+      },
+      "properties": {
+        "id": "open-rodd-gunn-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-rodd-gunn",
+        "graph_node_id": "n-0328"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          208.8,
+          100.1
+        ]
+      },
+      "properties": {
+        "id": "open-claire-s-accessobies-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-claire-s-accessobies",
+        "graph_node_id": "n-0330"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.35,
+          218.275
+        ]
+      },
+      "properties": {
+        "id": "open-norihern-reflections-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-norihern-reflections",
+        "graph_node_id": "n-0332"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          175.75,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-freshly-sqieeted-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-freshly-sqieeted",
+        "graph_node_id": "n-0334"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.5,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-ouatddns-foursight-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ouatddns-foursight",
+        "graph_node_id": "n-0336"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          345.8,
+          160.15
+        ]
+      },
+      "properties": {
+        "id": "open-the-booyshop-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-the-booyshop",
+        "graph_node_id": "n-0337"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.2,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-boitkue-ofleathers-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-boitkue-ofleathers",
+        "graph_node_id": "n-0339"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          316.7,
+          258.05
+        ]
+      },
+      "properties": {
+        "id": "open-pearlemssn-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-pearlemssn",
+        "graph_node_id": "n-0341"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          208.8,
+          86.45
+        ]
+      },
+      "properties": {
+        "id": "open-gentalclinig-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-gentalclinig",
+        "graph_node_id": "n-0342"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.35,
+          207.275
+        ]
+      },
+      "properties": {
+        "id": "open-hickory-farms-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-hickory-farms",
+        "graph_node_id": "n-0344"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          308.825,
+          182.65
+        ]
+      },
+      "properties": {
+        "id": "open-ann-lojiae-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ann-lojiae",
+        "graph_node_id": "n-0346"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          276.5,
+          166.925
+        ]
+      },
+      "properties": {
+        "id": "open-urban-tral-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-urban-tral",
+        "graph_node_id": "n-0348"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          316.7,
+          263.125
+        ]
+      },
+      "properties": {
+        "id": "open-kelcnnnaotomietry-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-kelcnnnaotomietry",
+        "graph_node_id": "n-0349"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.65,
+          168.4
+        ]
+      },
+      "properties": {
+        "id": "open-bell-kftacxo-fries-york-ne-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bell-kftacxo-fries-york-ne",
+        "graph_node_id": "n-0350"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.2,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-jersey-city-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-jersey-city",
+        "graph_node_id": "n-0352"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          304.6,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-z1hair-suekeess-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-z1hair-suekeess",
+        "graph_node_id": "n-0354"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.562,
+          168.888
+        ]
+      },
+      "properties": {
+        "id": "open-subway-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-subway",
+        "graph_node_id": "n-0356"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          214.25,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-99-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-99",
+        "graph_node_id": "n-0358"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          350.025,
+          171.1
+        ]
+      },
+      "properties": {
+        "id": "open-puroy-s-chocolates-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-puroy-s-chocolates",
+        "graph_node_id": "n-0360"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          166.4,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-bellorld-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bellorld",
+        "graph_node_id": "n-0362"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.986,
+          281.464
+        ]
+      },
+      "properties": {
+        "id": "open-cellicon-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-cellicon",
+        "graph_node_id": "n-0364"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.4,
+          177.45
+        ]
+      },
+      "properties": {
+        "id": "open-fandora-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-fandora",
+        "graph_node_id": "n-0366"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.35,
+          147.75
+        ]
+      },
+      "properties": {
+        "id": "open-showmcpoe-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-showmcpoe",
+        "graph_node_id": "n-0367"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          357.175,
+          160.15
+        ]
+      },
+      "properties": {
+        "id": "open-ready-codk-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ready-codk",
+        "graph_node_id": "n-0369"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.35,
+          159.5
+        ]
+      },
+      "properties": {
+        "id": "open-climas-oils-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-climas-oils",
+        "graph_node_id": "n-0371"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          316.7,
+          218.475
+        ]
+      },
+      "properties": {
+        "id": "open-lusky-pamaoo-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lusky-pamaoo",
+        "graph_node_id": "n-0373"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          322.768,
+          124.918
+        ]
+      },
+      "properties": {
+        "id": "open-pen-mo58-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-pen-mo58",
+        "graph_node_id": "n-0375"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          327.85,
+          227.175
+        ]
+      },
+      "properties": {
+        "id": "open-qrcharo-tailore-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-qrcharo-tailore",
+        "graph_node_id": "n-0377"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.4,
+          188.25
+        ]
+      },
+      "properties": {
+        "id": "open-hillbers-berk-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-hillbers-berk",
+        "graph_node_id": "n-0379"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          158.85,
+          123.75
+        ]
+      },
+      "properties": {
+        "id": "open-sunglags-hvst-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-sunglags-hvst",
+        "graph_node_id": "n-0381"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.65,
+          112.85
+        ]
+      },
+      "properties": {
+        "id": "open-jewellers-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-jewellers",
+        "graph_node_id": "n-0383"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.525,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-freeoom-mobile-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-freeoom-mobile",
+        "graph_node_id": "n-0385"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          316.55,
+          210.675
+        ]
+      },
+      "properties": {
+        "id": "open-roushedperfe-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-roushedperfe",
+        "graph_node_id": "n-0387"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          295.75,
+          182.65
+        ]
+      },
+      "properties": {
+        "id": "open-bailey-nelson-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bailey-nelson",
+        "graph_node_id": "n-0389"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          311.025,
+          123.75
+        ]
+      },
+      "properties": {
+        "id": "open-116-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-116",
+        "graph_node_id": "n-0391"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.2,
+          137.225
+        ]
+      },
+      "properties": {
+        "id": "open-cernno-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-cernno",
+        "graph_node_id": "n-0393"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8,
+          154.256
+        ]
+      },
+      "properties": {
+        "id": "open-madeininda-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-madeininda",
+        "graph_node_id": "n-0395"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          280.4,
+          177.0
+        ]
+      },
+      "properties": {
+        "id": "open-house-of-knmes-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-house-of-knmes",
+        "graph_node_id": "n-0397"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.3,
+          190.725
+        ]
+      },
+      "properties": {
+        "id": "open-lush-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lush",
+        "graph_node_id": "n-0399"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.45,
+          165.6
+        ]
+      },
+      "properties": {
+        "id": "open-edo-jaran-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-edo-jaran",
+        "graph_node_id": "n-0401"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.3,
+          204.1
+        ]
+      },
+      "properties": {
+        "id": "open-qakberry-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-qakberry",
+        "graph_node_id": "n-0403"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.556,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-michseu-hill-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-michseu-hill",
+        "graph_node_id": "n-0405"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.5,
+          189.675
+        ]
+      },
+      "properties": {
+        "id": "open-a-7-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-a-7",
+        "graph_node_id": "n-0406"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          148.375,
+          112.95
+        ]
+      },
+      "properties": {
+        "id": "open-kurves-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-kurves",
+        "graph_node_id": "n-0408"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          302.3,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-mo0s-body-stuorc-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-mo0s-body-stuorc",
+        "graph_node_id": "n-0410"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.45,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-128-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-128",
+        "graph_node_id": "n-0414"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          258.05,
+          138.6
+        ]
+      },
+      "properties": {
+        "id": "open-spring-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-spring",
+        "graph_node_id": "n-0416"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          372.7,
+          151.275
+        ]
+      },
+      "properties": {
+        "id": "open-boge-bacall-hairdesign-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-boge-bacall-hairdesign",
+        "graph_node_id": "n-0418"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363.925,
+          142.6
+        ]
+      },
+      "properties": {
+        "id": "open-zmismy-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-zmismy",
+        "graph_node_id": "n-0420"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          370.275,
+          174.5
+        ]
+      },
+      "properties": {
+        "id": "open-mr-pretzels-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-mr-pretzels",
+        "graph_node_id": "n-0422"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          340.35,
+          180.25
+        ]
+      },
+      "properties": {
+        "id": "open-svneetlegs-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-svneetlegs",
+        "graph_node_id": "n-0424"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.975,
+          184.35
+        ]
+      },
+      "properties": {
+        "id": "open-bq-orance-julius-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bq-orance-julius",
+        "graph_node_id": "n-0426"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          338.5,
+          145.225
+        ]
+      },
+      "properties": {
+        "id": "open-lids-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-lids",
+        "graph_node_id": "n-0428"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          261.1,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-culture-craze-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-culture-craze",
+        "graph_node_id": "n-0430"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363.025,
+          170.3
+        ]
+      },
+      "properties": {
+        "id": "open-pont-poeb8-aopapel-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-pont-poeb8-aopapel",
+        "graph_node_id": "n-0431"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.75,
+          180.895
+        ]
+      },
+      "properties": {
+        "id": "open-chachis-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-chachis",
+        "graph_node_id": "n-0433"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.525,
+          145.6
+        ]
+      },
+      "properties": {
+        "id": "open-139-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-139",
+        "graph_node_id": "n-0435"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          295.3,
+          123.9
+        ]
+      },
+      "properties": {
+        "id": "open-kernele-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-kernele",
+        "graph_node_id": "n-0437"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-umii-sushi-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-umii-sushi",
+        "graph_node_id": "n-0439"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.7,
+          165.5
+        ]
+      },
+      "properties": {
+        "id": "open-opal-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-opal",
+        "graph_node_id": "n-0441"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.75,
+          175.05
+        ]
+      },
+      "properties": {
+        "id": "open-seling-wok-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-seling-wok",
+        "graph_node_id": "n-0442"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.3,
+          259.75
+        ]
+      },
+      "properties": {
+        "id": "open-ice-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ice",
+        "graph_node_id": "n-0444"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          376.75,
+          183.425
+        ]
+      },
+      "properties": {
+        "id": "open-cha-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-cha",
+        "graph_node_id": "n-0445"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1,
+          177.6
+        ]
+      },
+      "properties": {
+        "id": "open-boocter-roc-jurge-cho-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-boocter-roc-jurge-cho",
+        "graph_node_id": "n-0447"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.95,
+          284.05
+        ]
+      },
+      "properties": {
+        "id": "open-xiogk-nespresso-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-xiogk-nespresso",
+        "graph_node_id": "n-0449"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          218.55,
+          195.25
+        ]
+      },
+      "properties": {
+        "id": "open-blenz-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-blenz",
+        "graph_node_id": "n-0451"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.45,
+          184.85
+        ]
+      },
+      "properties": {
+        "id": "open-pc-hello-nvinm-pweetheas-tes-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-pc-hello-nvinm-pweetheas-tes",
+        "graph_node_id": "n-0452"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.8,
+          176.4
+        ]
+      },
+      "properties": {
+        "id": "open-ninowaxooo-chocolates-mogilecare-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-ninowaxooo-chocolates-mogilecare",
+        "graph_node_id": "n-0454"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          338.52,
+          167.7
+        ]
+      },
+      "properties": {
+        "id": "open-s-wowmobile-5am5-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-s-wowmobile-5am5",
+        "graph_node_id": "n-0455"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          367.38,
+          167.55
+        ]
+      },
+      "properties": {
+        "id": "open-bclottery-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-bclottery",
+        "graph_node_id": "n-0456"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.76,
+          230.35
+        ]
+      },
+      "properties": {
+        "id": "open-midwest-gift-shop-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-midwest-gift-shop",
+        "graph_node_id": "n-0458"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.15,
+          118.309
+        ]
+      },
+      "properties": {
+        "id": "open-telus-koodo-mobile-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-telus-koodo-mobile",
+        "graph_node_id": "n-0460"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.76,
+          194.6
+        ]
+      },
+      "properties": {
+        "id": "open-nninmowaxdom-glarc-phantom-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-nninmowaxdom-glarc-phantom",
+        "graph_node_id": "n-0462"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          325.7,
+          180.246
+        ]
+      },
+      "properties": {
+        "id": "open-santa-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-santa",
+        "graph_node_id": "n-0464"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.64,
+          108.9
+        ]
+      },
+      "properties": {
+        "id": "open-calendar-club-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-calendar-club",
+        "graph_node_id": "n-0466"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.069,
+          289.65
+        ]
+      },
+      "properties": {
+        "id": "open-community-kiosk-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-community-kiosk",
+        "graph_node_id": "n-0468"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          217.65,
+          118.3
+        ]
+      },
+      "properties": {
+        "id": "open-eorcn-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-eorcn",
+        "graph_node_id": "n-0469"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          330.9,
+          118.3
+        ]
+      },
+      "properties": {
+        "id": "open-dfe-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-dfe",
+        "graph_node_id": "n-0470"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          295.6,
+          118.413
+        ]
+      },
+      "properties": {
+        "id": "open-rlsoo-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-rlsoo",
+        "graph_node_id": "n-0472"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          333.32,
+          151.55
+        ]
+      },
+      "properties": {
+        "id": "open-sarets-zanan-vaatch-zone-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-sarets-zanan-vaatch-zone",
+        "graph_node_id": "n-0474"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          333.805,
+          160.05
+        ]
+      },
+      "properties": {
+        "id": "open-sadlts-wowmobile-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-sadlts-wowmobile",
+        "graph_node_id": "n-0476"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          322.14,
+          202.65
+        ]
+      },
+      "properties": {
+        "id": "open-royal-lepage-etoe-alzed-aents-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-royal-lepage-etoe-alzed-aents",
+        "graph_node_id": "n-0478"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.045,
+          265.0
+        ]
+      },
+      "properties": {
+        "id": "open-fio-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "door",
+        "name": null,
+        "aliases": [],
+        "unit_id": "unit-fio",
+        "graph_node_id": "n-0480"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.826,
+          291.2
+        ]
+      },
+      "properties": {
+        "id": "open-entrance-1",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "entrance",
+        "name": null,
+        "aliases": [],
+        "unit_id": null,
+        "graph_node_id": "n-0481"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.042,
+          210.288
+        ]
+      },
+      "properties": {
+        "id": "open-entrance-2",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "entrance",
+        "name": null,
+        "aliases": [],
+        "unit_id": null,
+        "graph_node_id": "n-0483"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          414.414,
+          180.31
+        ]
+      },
+      "properties": {
+        "id": "open-entrance-3",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "entrance",
+        "name": null,
+        "aliases": [],
+        "unit_id": null,
+        "graph_node_id": "n-0484"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          333.502,
+          46.8
+        ]
+      },
+      "properties": {
+        "id": "open-entrance-4",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "entrance",
+        "name": null,
+        "aliases": [],
+        "unit_id": null,
+        "graph_node_id": "n-0485"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.498,
+          30.108
+        ]
+      },
+      "properties": {
+        "id": "open-entrance-5",
+        "feature_type": "opening",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "entrance",
+        "name": null,
+        "aliases": [],
+        "unit_id": null,
+        "graph_node_id": "n-0486"
+      }
+    }
+  ]
+}

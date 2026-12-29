@@ -12,6 +12,7 @@ from maplift.debug.overlays import (
     render_stage2_debug,
     render_stage3_debug,
     render_stage4_debug,
+    render_stage5_debug,
 )
 
 __all__ = [
@@ -26,4 +27,5 @@ __all__ = [
     "render_stage2_debug",
     "render_stage3_debug",
     "render_stage4_debug",
+    "render_stage5_debug",
 ]

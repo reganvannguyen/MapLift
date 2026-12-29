@@ -1,0 +1,194 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.976,
+          290.68
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0488"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.578,
+          196.56
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-2",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0489"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.712,
+          183.794
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-3",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0490"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.07,
+          180.83
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-4",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0492"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          401.128,
+          181.038
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-5",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0494"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          353.028,
+          166.062
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-6",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0496"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.712,
+          153.01
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-7",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0498"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          367.978,
+          133.016
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-8",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0500"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.09,
+          91.728
+        ]
+      },
+      "properties": {
+        "id": "amen-unknown-9",
+        "feature_type": "amenity",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "unknown",
+        "name": null,
+        "aliases": [],
+        "accessible": true,
+        "graph_node_id": "n-0502"
+      }
+    }
+  ]
+}
