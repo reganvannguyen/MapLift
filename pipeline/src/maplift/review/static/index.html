@@ -169,6 +169,21 @@
       min-height: 0;
       width: 280px;
     }
+    .sidebar-pane {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .edit-sidebar-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .left-sidebar.collapsed .sidebar-rail { display: flex; }
     .left-sidebar.collapsed .sidebar-content { display: none; }
     .filter-grid {
@@ -473,9 +488,13 @@
       margin: 10px 0;
     }
     .staged-section {
-      margin-top: 10px;
+      margin-top: 4px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
     }
     .snap-toggle {
       display: flex;
@@ -495,7 +514,8 @@
       flex-direction: column;
       gap: 5px;
       margin-top: 6px;
-      max-height: 220px;
+      flex: 1;
+      min-height: 80px;
       overflow-y: auto;
     }
     .wall-list {
@@ -770,6 +790,146 @@
       bottom: auto;
       top: calc(100% + 6px);
     }
+    .help-tip.tip-left .help-pop {
+      right: auto;
+      left: 0;
+    }
+    .edit-ribbon {
+      display: none;
+      align-items: stretch;
+      gap: 0;
+      padding: 6px 14px 8px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      z-index: 25;
+      overflow: visible;
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+    .edit-ribbon.open { display: flex; }
+    .ribbon-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 0 12px;
+      border-right: 1px solid var(--border);
+    }
+    .ribbon-group:first-child { padding-left: 0; }
+    .ribbon-group.no-divider { border-right: none; }
+    .ribbon-group-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ribbon-group-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ribbon-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ribbon-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 74px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.15;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+      white-space: nowrap;
+    }
+    .ribbon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .ribbon-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .ribbon-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .ribbon-btn.danger-tool {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .ribbon-btn.danger-tool:hover { background: #fee2e2; }
+    .ribbon-btn.danger-tool.active {
+      background: #b91c1c;
+      color: #fff;
+      border-color: #991b1b;
+    }
+    .ribbon-options-slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 44px;
+    }
+    .ribbon-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ribbon-seg .btn {
+      padding: 5px 9px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .ribbon-snap-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      margin: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .ribbon-snap-toggle input { width: auto; margin: 0; }
+    .ribbon-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 12px;
+    }
+    .ribbon-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ribbon-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .ribbon-icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     .help-tip:hover .help-pop,
     .help-tip:focus .help-pop {
       display: block;
@@ -823,6 +983,126 @@
     <button class="btn primary" id="saveBtn">Save overrides.yaml</button>
   </header>
 
+  <div class="edit-ribbon" id="editRibbon" role="toolbar" aria-label="Edit Map tools">
+    <div class="ribbon-group">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Fix Boundaries</span>
+        <span class="help-tip tip-down tip-left" tabindex="0" aria-label="Fix Boundaries help">?<span class="help-pop">Fix store boundaries the pipeline got wrong. <strong>Split Store</strong> draws a dividing wall across stores that merged together; <strong>Merge Stores</strong> combines two pieces of one store that got split apart.</span></span>
+      </div>
+      <div class="ribbon-controls">
+        <button type="button" class="ribbon-btn" id="toolWallBtn" data-subtool="wall" title="Draw a dividing wall across a merged store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="3 2.5" />
+          </svg>
+          <span>Split Store</span>
+        </button>
+        <button type="button" class="ribbon-btn" id="toolMergeBtn" data-subtool="merge" title="Combine two pieces of one store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="7" height="12" rx="1.5" />
+            <rect x="14" y="6" width="7" height="12" rx="1.5" />
+            <path d="M10 12h4" />
+            <path d="M12.5 9.5L14 12l-1.5 2.5" />
+            <path d="M11.5 9.5L10 12l1.5 2.5" />
+          </svg>
+          <span>Merge Stores</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-group">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Add Missing</span>
+        <span class="help-tip tip-down tip-left" tabindex="0" aria-label="Add Missing help">?<span class="help-pop">Add things the pipeline missed completely. <strong>Add Store</strong> outlines a missed kiosk or shop (with 3D walls &amp; search); <strong>Add Pin</strong> drops an entrance, restroom, ATM, or food court marker.</span></span>
+      </div>
+      <div class="ribbon-controls">
+        <button type="button" class="ribbon-btn" id="toolStoreBtn" data-subtool="store" title="Outline a missed kiosk or store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3.5 2.5" />
+            <line x1="12" y1="9" x2="12" y2="15" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+          </svg>
+          <span>Add Store</span>
+        </button>
+        <button type="button" class="ribbon-btn" id="toolPinBtn" data-subtool="pin" title="Drop an entrance, restroom, ATM, or food court marker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>Add Pin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-group">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Cleanup</span>
+        <span class="help-tip tip-down tip-left" tabindex="0" aria-label="Cleanup help">?<span class="help-pop">Erase unwanted interior letter holes, click a store/marker to Ignore or Restore it, click custom walls/stores/pins to delete them, or switch to <strong>Box Wipe Holes</strong> to clear a messy logo in one swipe.</span></span>
+      </div>
+      <div class="ribbon-controls">
+        <button type="button" class="ribbon-btn danger-tool" id="toolRemoveBtn" data-subtool="remove" title="Fill interior holes, ignore clutter, or delete custom edits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 21h10" />
+            <path d="M5.5 14.5l6.8-6.8a2.1 2.1 0 0 1 3 0l3 3a2.1 2.1 0 0 1 0 3L12 20H8l-2.5-2.5a2.1 2.1 0 0 1 0-3z" />
+            <path d="M10.5 9.5l4 4" />
+          </svg>
+          <span>Remove / Ignore</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-group no-divider">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Options</span>
+      </div>
+      <div class="ribbon-options-slot" id="ribbonOptionsSlot">
+        <div class="ribbon-seg" id="ribbonStoreShapeRow" style="display:none;">
+          <button type="button" class="btn active" id="storeShapeBoxBtn">Box (2-click)</button>
+          <button type="button" class="btn" id="storeShapePolyBtn">Polygon</button>
+        </div>
+        <div class="ribbon-seg" id="ribbonRemoveModeRow" style="display:none;">
+          <button type="button" class="btn active" id="removeClickModeBtn">Click</button>
+          <button type="button" class="btn" id="removeBoxModeBtn">Box Wipe Holes</button>
+        </div>
+        <span class="muted" id="ribbonIdleHint">Select a tool to see options</span>
+        <label class="ribbon-snap-toggle" id="snapControlRow" style="display:none;">
+          <input type="checkbox" id="snapToggle" checked />
+          Snap <span class="muted" style="font-weight:400;">(Alt bypass)</span>
+        </label>
+        <div class="ribbon-seg" id="ribbonWallActions" style="display:none;">
+          <button type="button" class="btn" id="wallUndoBtn" disabled>Undo Point</button>
+          <button type="button" class="btn primary" id="wallFinishBtn" disabled>Finish Wall</button>
+        </div>
+        <div class="ribbon-seg" id="storePolyActions" style="display:none;">
+          <button type="button" class="btn" id="storeUndoBtn" disabled>Undo Corner</button>
+          <button type="button" class="btn primary" id="storeFinishBtn" disabled>Close Store</button>
+        </div>
+        <div class="ribbon-seg" id="ribbonMergeActions" style="display:none;">
+          <button type="button" class="btn" id="mergeResetBtn" style="display:none;">Cancel Selection</button>
+        </div>
+        <span class="muted" id="ribbonPinHint" style="display:none;">← Fill pin details in left panel</span>
+      </div>
+    </div>
+
+    <div class="ribbon-actions">
+      <button type="button" class="btn ribbon-icon-btn" id="ribbonUndoBtn" title="Undo (Cmd/Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5" />
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+        </svg>
+        <span>Undo</span>
+      </button>
+      <button type="button" class="btn ribbon-icon-btn" id="ribbonRedoBtn" title="Redo (Cmd/Ctrl+Shift+Z)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 14l5-5-5-5" />
+          <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+        </svg>
+        <span>Redo</span>
+      </button>
+      <button type="button" class="btn primary" id="exitEditMapBtn">Done</button>
+    </div>
+  </div>
+
   <main>
     <aside class="left-sidebar" id="storeSidebar">
       <button type="button" class="sidebar-rail" id="expandSidebarBtn" title="Expand store list">
@@ -830,48 +1110,144 @@
         <span class="rail-text" id="railLabel">Stores</span>
       </button>
       <div class="sidebar-content" id="sidebarContent">
-        <div class="sidebar-header">
-          <div class="heading-group">
-            <strong style="font-size:13px;">Stores</strong>
-            <span class="badge" id="listCountBadge">0</span>
+        <div class="sidebar-pane" id="storeSidebarContent">
+          <div class="sidebar-header">
+            <div class="heading-group">
+              <strong style="font-size:13px;">Stores</strong>
+              <span class="badge" id="listCountBadge">0</span>
+            </div>
+            <button class="btn icon-btn" id="collapseSidebarBtn" title="Collapse store list">«</button>
           </div>
-          <button class="btn icon-btn" id="collapseSidebarBtn" title="Collapse store list">«</button>
+          <div class="filter-grid" id="filterBar">
+            <button type="button" class="filter-chip active" data-filter="all">
+              <span class="chip-label">All</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="attention">
+              <span class="chip-label">Attention</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="missing">
+              <span class="chip-label"><i class="stat-dot red"></i>Missing</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="needs_review">
+              <span class="chip-label"><i class="stat-dot amber"></i>Review</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="verified">
+              <span class="chip-label"><i class="stat-dot blue"></i>Verified</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="ignored">
+              <span class="chip-label"><i class="stat-dot grey"></i>Ignored</span>
+              <span class="chip-count">0</span>
+            </button>
+          </div>
+          <div class="sidebar-controls">
+            <input type="text" id="storeSearchInput" placeholder="Search name or #id…" />
+            <select id="storeSortSelect" aria-label="Sort stores">
+              <option value="status">Sort: Status</option>
+              <option value="az">Sort: A → Z</option>
+              <option value="id">Sort: Unit #</option>
+            </select>
+          </div>
+          <div class="store-list" id="storeList"></div>
         </div>
-        <div class="filter-grid" id="filterBar">
-          <button type="button" class="filter-chip active" data-filter="all">
-            <span class="chip-label">All</span>
-            <span class="chip-count">0</span>
-          </button>
-          <button type="button" class="filter-chip" data-filter="attention">
-            <span class="chip-label">Attention</span>
-            <span class="chip-count">0</span>
-          </button>
-          <button type="button" class="filter-chip" data-filter="missing">
-            <span class="chip-label"><i class="stat-dot red"></i>Missing</span>
-            <span class="chip-count">0</span>
-          </button>
-          <button type="button" class="filter-chip" data-filter="needs_review">
-            <span class="chip-label"><i class="stat-dot amber"></i>Review</span>
-            <span class="chip-count">0</span>
-          </button>
-          <button type="button" class="filter-chip" data-filter="verified">
-            <span class="chip-label"><i class="stat-dot blue"></i>Verified</span>
-            <span class="chip-count">0</span>
-          </button>
-          <button type="button" class="filter-chip" data-filter="ignored">
-            <span class="chip-label"><i class="stat-dot grey"></i>Ignored</span>
-            <span class="chip-count">0</span>
-          </button>
+
+        <div class="sidebar-pane" id="editMapCard" style="display:none;">
+          <div class="sidebar-header">
+            <div class="heading-group">
+              <strong style="font-size:13px;">Edit Map</strong>
+              <span class="badge" id="activeEditToolBadge">No Tool</span>
+            </div>
+            <button type="button" class="btn icon-btn" id="collapseEditSidebarBtn" title="Collapse Edit Map panel">«</button>
+          </div>
+          <div class="edit-sidebar-body">
+            <div class="tool-options-card" style="margin:0;">
+              <div id="subIdlePanel">
+                <p class="muted" style="margin:0;">Choose a tool from the top ribbon to split/merge stores, add a missing store or pin, or clean up holes and clutter.</p>
+              </div>
+
+              <div id="subWallPanel" style="display:none;">
+                <p class="muted" style="margin:0 0 6px;">Draw a dividing wall across a merged store. Double-click or press <code>Enter</code> to finish, <code>Backspace</code> to undo.</p>
+                <p class="muted" id="wallInfo" style="margin:0;font-weight:600;color:#1d4ed8;">Click Point 1 on the map to start a wall.</p>
+              </div>
+
+              <div id="subStorePanel" style="display:none;">
+                <p class="muted" id="storeDrawInfo" style="margin:0;font-weight:600;color:#1d4ed8;">Click Corner 1 on the map to start a rectangle.</p>
+                <div class="added-editor" id="addedStoreEditor" style="display:none;margin-top:8px;margin-bottom:0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                    <strong id="addedEditorTitle" style="font-size:12px;color:#1e3a8a;">Name New Store</strong>
+                    <button type="button" class="btn icon-btn" id="doneNamingStoreBtn">Done</button>
+                  </div>
+                  <div style="margin-bottom:6px;">
+                    <label for="newStoreName">Store / Kiosk Name</label>
+                    <input type="text" id="newStoreName" placeholder="e.g. Phantom Guard" />
+                  </div>
+                  <div>
+                    <label for="newStoreCategory">Category</label>
+                    <select id="newStoreCategory">
+                      <option value="kiosk" selected>kiosk</option>
+                      <option value="inline">inline</option>
+                      <option value="anchor">anchor</option>
+                      <option value="food_court">food_court</option>
+                      <option value="room">room</option>
+                      <option value="restroom">restroom</option>
+                      <option value="service">service</option>
+                      <option value="unoccupied">unoccupied</option>
+                    </select>
+                  </div>
+                  <p class="muted" style="margin:6px 0 0;font-size:11px;">Updates live as blue Verified. Press <code>Enter</code> when done, or click the map to draw the next store.</p>
+                </div>
+              </div>
+
+              <div id="subPinPanel" style="display:none;">
+                <div style="margin-bottom:8px;">
+                  <label for="newPinName">Pin Name</label>
+                  <input type="text" id="newPinName" placeholder="e.g. Pear Entrance or Restrooms" />
+                </div>
+                <div style="margin-bottom:8px;">
+                  <label for="newPinCategory">Category</label>
+                  <select id="newPinCategory">
+                    <option value="entrance">entrance</option>
+                    <option value="restroom">restroom</option>
+                    <option value="food_court">food_court</option>
+                    <option value="info">info</option>
+                    <option value="atm">atm</option>
+                    <option value="stairs">stairs</option>
+                    <option value="elevator">elevator</option>
+                    <option value="unknown">unknown</option>
+                  </select>
+                </div>
+                <p class="muted" style="margin:0;">Enter a name &amp; category, then click anywhere on the map to place the pin.</p>
+              </div>
+
+              <div id="subRemovePanel" style="display:none;">
+                <p class="muted" id="removeInfo" style="margin:0;">Click an interior letter hole to fill it, click a store/marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.</p>
+              </div>
+
+              <div id="subMergePanel" style="display:none;">
+                <p class="muted" id="mergeInfo" style="margin:0;">Click the first store fragment to merge, then click the target neighbor store.</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn verify" id="editApplyBtn" style="width:100%;">Apply Map Edits &amp; Save</button>
+
+            <div class="staged-section" id="stagedChangesSection" style="display:none;">
+              <div class="edit-section-title" style="margin-bottom:4px;">Staged Changes</div>
+              <div class="muted" id="editSummary"></div>
+              <div class="staged-list-scroll">
+                <div class="wall-list" id="wallList"></div>
+                <div class="wall-list" id="addedStoreList"></div>
+                <div class="wall-list" id="pinList"></div>
+                <div class="wall-list" id="ignoredList"></div>
+                <div class="wall-list" id="mergeList"></div>
+                <div class="wall-list" id="holeList"></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="sidebar-controls">
-          <input type="text" id="storeSearchInput" placeholder="Search name or #id…" />
-          <select id="storeSortSelect" aria-label="Sort stores">
-            <option value="status">Sort: Status</option>
-            <option value="az">Sort: A → Z</option>
-            <option value="id">Sort: Unit #</option>
-          </select>
-        </div>
-        <div class="store-list" id="storeList"></div>
       </div>
     </aside>
 
@@ -884,146 +1260,7 @@
       </div>
     </div>
 
-    <aside class="right-inspector">
-      <div class="card" id="editMapCard" style="display:none;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-          <strong style="font-size:13px;">Edit Map</strong>
-          <button type="button" class="btn icon-btn" id="exitEditMapBtn">Done</button>
-        </div>
-
-        <div class="edit-section">
-          <div class="edit-section-head">
-            <span class="edit-section-title">Fix Boundaries</span>
-            <span class="help-tip tip-down" tabindex="0" aria-label="Fix Boundaries help">?<span class="help-pop">Fix store boundaries the pipeline got wrong. <strong>Split Store</strong> draws a dividing wall across stores that merged together; <strong>Merge Stores</strong> combines two pieces of one store that got split apart.</span></span>
-          </div>
-          <div class="edit-btn-grid">
-            <button type="button" class="btn active" id="toolWallBtn" data-subtool="wall">Split Store</button>
-            <button type="button" class="btn" id="toolMergeBtn" data-subtool="merge">Merge Stores</button>
-          </div>
-        </div>
-
-        <div class="edit-section">
-          <div class="edit-section-head">
-            <span class="edit-section-title">Add Missing</span>
-            <span class="help-tip tip-down" tabindex="0" aria-label="Add Missing help">?<span class="help-pop">Add things the pipeline missed completely. <strong>Add Store</strong> outlines a missed kiosk or shop (with 3D walls &amp; search); <strong>Add Pin</strong> drops an entrance, restroom, ATM, or food court marker.</span></span>
-          </div>
-          <div class="edit-btn-grid">
-            <button type="button" class="btn" id="toolStoreBtn" data-subtool="store">Add Store</button>
-            <button type="button" class="btn" id="toolPinBtn" data-subtool="pin">Add Pin</button>
-          </div>
-        </div>
-
-        <div class="edit-section">
-          <div class="edit-section-head">
-            <span class="edit-section-title">Cleanup</span>
-            <span class="help-tip tip-down" tabindex="0" aria-label="Cleanup help">?<span class="help-pop">Click any store polygon or icon on the map to Ignore or Restore it (great for false-positive map clutter), or click a custom wall, store, or pin to delete it.</span></span>
-          </div>
-          <button type="button" class="btn danger-tool" id="toolRemoveBtn" data-subtool="remove">Remove / Ignore</button>
-        </div>
-
-        <div class="tool-options-card">
-          <div id="snapControlRow">
-            <label class="snap-toggle">
-              <input type="checkbox" id="snapToggle" checked />
-              Snap to walls &amp; angles <span class="muted" style="font-weight:400;">(hold Alt to bypass)</span>
-            </label>
-          </div>
-
-          <div id="subWallPanel">
-            <p class="muted" style="margin:0 0 6px;">Draw a dividing wall across a merged store. Double-click or press <code>Enter</code> to finish, <code>Backspace</code> to undo.</p>
-            <p class="muted" id="wallInfo" style="margin:0 0 8px;font-weight:600;color:#1d4ed8;">Click Point 1 on the map to start a wall.</p>
-            <div class="row">
-              <button type="button" class="btn" id="wallUndoBtn">Undo Point</button>
-              <button type="button" class="btn primary" id="wallFinishBtn" disabled>Finish Wall</button>
-            </div>
-          </div>
-
-          <div id="subStorePanel" style="display:none;">
-            <div class="shape-tabs">
-              <button type="button" class="btn active" id="storeShapeBoxBtn">Box (2-click)</button>
-              <button type="button" class="btn" id="storeShapePolyBtn">Polygon (corners)</button>
-            </div>
-            <p class="muted" id="storeDrawInfo" style="margin:0 0 6px;font-weight:600;color:#1d4ed8;">Click Corner 1 on the map to start a rectangle.</p>
-            <div class="row" id="storePolyActions" style="display:none;margin-bottom:8px;">
-              <button type="button" class="btn" id="storeUndoBtn" disabled>Undo Corner</button>
-              <button type="button" class="btn primary" id="storeFinishBtn" disabled>Close Store</button>
-            </div>
-            <div class="added-editor" id="addedStoreEditor" style="display:none;margin-top:8px;margin-bottom:0;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
-                <strong id="addedEditorTitle" style="font-size:12px;color:#1e3a8a;">Name New Store</strong>
-                <button type="button" class="btn icon-btn" id="doneNamingStoreBtn">Done</button>
-              </div>
-              <div style="margin-bottom:6px;">
-                <label for="newStoreName">Store / Kiosk Name</label>
-                <input type="text" id="newStoreName" placeholder="e.g. Phantom Guard" />
-              </div>
-              <div>
-                <label for="newStoreCategory">Category</label>
-                <select id="newStoreCategory">
-                  <option value="kiosk" selected>kiosk</option>
-                  <option value="inline">inline</option>
-                  <option value="anchor">anchor</option>
-                  <option value="food_court">food_court</option>
-                  <option value="room">room</option>
-                  <option value="restroom">restroom</option>
-                  <option value="service">service</option>
-                  <option value="unoccupied">unoccupied</option>
-                </select>
-              </div>
-              <p class="muted" style="margin:6px 0 0;font-size:11px;">Updates live as blue Verified. Press <code>Enter</code> when done, or click the map to draw the next store.</p>
-            </div>
-          </div>
-
-          <div id="subPinPanel" style="display:none;">
-            <div style="margin-bottom:8px;">
-              <label for="newPinName">Pin Name</label>
-              <input type="text" id="newPinName" placeholder="e.g. Pear Entrance or Restrooms" />
-            </div>
-            <div style="margin-bottom:8px;">
-              <label for="newPinCategory">Category</label>
-              <select id="newPinCategory">
-                <option value="entrance">entrance</option>
-                <option value="restroom">restroom</option>
-                <option value="food_court">food_court</option>
-                <option value="info">info</option>
-                <option value="atm">atm</option>
-                <option value="stairs">stairs</option>
-                <option value="elevator">elevator</option>
-                <option value="unknown">unknown</option>
-              </select>
-            </div>
-            <p class="muted" style="margin:0;">Enter a name &amp; category, then click anywhere on the map to place the pin.</p>
-          </div>
-
-          <div id="subRemovePanel" style="display:none;">
-            <div class="shape-tabs">
-              <button type="button" class="btn active" id="removeClickModeBtn">Click</button>
-              <button type="button" class="btn" id="removeBoxModeBtn">Box Wipe Holes</button>
-            </div>
-            <p class="muted" id="removeInfo" style="margin:0;">Click an interior letter hole to fill it, click a store/marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.</p>
-          </div>
-
-          <div id="subMergePanel" style="display:none;">
-            <p class="muted" id="mergeInfo" style="margin:0;">Click the first store fragment to merge, then click the target neighbor store.</p>
-            <button type="button" class="btn" id="mergeResetBtn" style="display:none;width:100%;margin-top:8px;">Cancel Selection</button>
-          </div>
-        </div>
-
-        <button type="button" class="btn verify" id="editApplyBtn" style="width:100%;">Apply Map Edits &amp; Save</button>
-
-        <div class="staged-section" id="stagedChangesSection" style="display:none;">
-          <div class="edit-section-title" style="margin-bottom:4px;">Staged Changes</div>
-          <div class="muted" id="editSummary"></div>
-          <div class="staged-list-scroll">
-            <div class="wall-list" id="wallList"></div>
-            <div class="wall-list" id="addedStoreList"></div>
-            <div class="wall-list" id="pinList"></div>
-            <div class="wall-list" id="ignoredList"></div>
-            <div class="wall-list" id="mergeList"></div>
-            <div class="wall-list" id="holeList"></div>
-          </div>
-        </div>
-      </div>
+    <aside class="right-inspector" id="rightInspector">
 
       <div class="card" id="rulerCard" style="display:none;">
         <div style="font-weight:700;font-size:13px;margin-bottom:6px;">2-Click Scale Calibration</div>
@@ -1163,7 +1400,8 @@
     let rulerMode = false;
     let rulerPts = [];
     let editMapMode = false;
-    let editSubTool = "wall"; // 'wall' | 'store' | 'pin' | 'remove' | 'merge'
+    let savedStoresCollapsed = false;
+    let editSubTool = null; // null | 'wall' | 'store' | 'pin' | 'remove' | 'merge'
     let removeSubMode = "click"; // 'click' | 'box'
     let wipeBoxStart = null;
     let mergeSourceId = null;
@@ -1370,7 +1608,7 @@
     function renderStoreList({ scrollActive = false } = {}) {
       const list = visibleListUnits();
       $("listCountBadge").textContent = String(list.length);
-      $("railLabel").textContent = `Stores (${list.length})`;
+      updateSidebarRailLabel(list.length);
       const container = $("storeList");
       if (!list.length) {
         container.innerHTML = `<div class="muted" style="padding:12px;text-align:center;">No matching stores</div>`;
@@ -2109,15 +2347,55 @@
       $("storeSidebar").classList.toggle("collapsed", collapsed);
     }
 
-    function syncInspectorVisibility() {
+    function updateUndoRedoButtons() {
+      const undoBtn = $("ribbonUndoBtn");
+      const redoBtn = $("ribbonRedoBtn");
+      const hasMidDraw =
+        editMapMode &&
+        (wallPts.length > 0 || storePts.length > 0 || storeBoxStart !== null || wipeBoxStart !== null);
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0 && !hasMidDraw;
+      if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function updateSidebarRailLabel(visibleStoreCount) {
+      const railLabel = $("railLabel");
+      const expandBtn = $("expandSidebarBtn");
+      if (!railLabel) return;
       if (editMapMode) {
-        $("editMapCard").style.display = "block";
-        $("inspectorEmpty").style.display = "none";
-        $("unitInspector").style.display = "none";
-        $("markerInspector").style.display = "none";
+        const stagedTotal =
+          (draftOverrides.split_lines?.length || 0) +
+          (draftOverrides.added_units?.length || 0) +
+          getCustomPins().length +
+          getIgnoredEntries().length +
+          getMergeEntries().length +
+          (draftOverrides.fill_holes || []).length;
+        railLabel.textContent = stagedTotal ? `Edit Map (${stagedTotal})` : "Edit Map";
+        if (expandBtn) expandBtn.title = "Expand Edit Map panel";
+      } else {
+        const count =
+          typeof visibleStoreCount === "number"
+            ? visibleStoreCount
+            : state
+              ? visibleListUnits().length
+              : 0;
+        railLabel.textContent = `Stores (${count})`;
+        if (expandBtn) expandBtn.title = "Expand store list";
+      }
+    }
+
+    function syncInspectorVisibility() {
+      $("editRibbon").classList.toggle("open", editMapMode);
+      if (editMapMode) {
+        $("rightInspector").style.display = "none";
+        $("storeSidebarContent").style.display = "none";
+        $("editMapCard").style.display = "flex";
+        updateSidebarRailLabel();
         return;
       }
+      $("rightInspector").style.display = "flex";
+      $("storeSidebarContent").style.display = "flex";
       $("editMapCard").style.display = "none";
+      updateSidebarRailLabel();
       if (selectedUnitId !== null && state?.units?.some((u) => u.instance_id === selectedUnitId)) {
         $("inspectorEmpty").style.display = "none";
         $("markerInspector").style.display = "none";
@@ -2147,6 +2425,7 @@
       undoStack.push(takeSnapshot());
       if (undoStack.length > MAX_HISTORY) undoStack.shift();
       redoStack.length = 0;
+      updateUndoRedoButtons();
     }
 
     function restoreSnapshot(snap) {
@@ -2166,6 +2445,7 @@
       renderMetrics();
       renderStagedChanges();
       renderOverlay();
+      updateUndoRedoButtons();
       if (!editMapMode) {
         if (selectedUnitId !== null && state.units.some((u) => u.instance_id === selectedUnitId)) {
           selectUnit(selectedUnitId);
@@ -2217,6 +2497,7 @@
       }
       redoStack.push(takeSnapshot());
       restoreSnapshot(undoStack.pop());
+      updateUndoRedoButtons();
       showToast("Undid last change");
     }
 
@@ -2227,6 +2508,7 @@
       }
       undoStack.push(takeSnapshot());
       restoreSnapshot(redoStack.pop());
+      updateUndoRedoButtons();
       showToast("Redid change");
     }
 
@@ -2487,6 +2769,7 @@
       } else {
         $("wallInfo").textContent = `${wallPts.length} points placed — double-click, press Enter, or click Finish Wall.`;
       }
+      updateUndoRedoButtons();
     }
 
     function updateMergeInfo() {
@@ -2510,7 +2793,7 @@
       $("angleBadge").style.display = "none";
       $("storeShapeBoxBtn").classList.toggle("active", mode === "box");
       $("storeShapePolyBtn").classList.toggle("active", mode === "poly");
-      $("storePolyActions").style.display = mode === "poly" ? "flex" : "none";
+      $("storePolyActions").style.display = editSubTool === "store" && mode === "poly" ? "inline-flex" : "none";
       updateStoreDrawInfo();
       renderOverlay();
     }
@@ -2523,6 +2806,7 @@
       $("newStoreCategory").value = entry.category || "kiosk";
       $("addedEditorTitle").textContent = entry.name ? `Editing: ${entry.name}` : "Name New Store";
       $("addedStoreEditor").style.display = "block";
+      setSidebarCollapsed(false);
       requestAnimationFrame(() => {
         $("newStoreName").focus();
         $("newStoreName").select();
@@ -2568,6 +2852,7 @@
       } else {
         $("storeDrawInfo").textContent = `${storePts.length} corners placed — click Corner 1 (green), double-click, or press Enter to close.`;
       }
+      updateUndoRedoButtons();
     }
 
     function deleteAddedStoreAt(idx) {
@@ -2835,11 +3120,12 @@
       const section = $("stagedChangesSection");
       if (parts.length) {
         $("editSummary").textContent = parts.join(" · ");
-        if (section) section.style.display = "block";
+        if (section) section.style.display = "flex";
       } else {
         $("editSummary").textContent = "";
         if (section) section.style.display = "none";
       }
+      updateSidebarRailLabel();
     }
 
     function renderStagedChanges() {
@@ -2961,6 +3247,7 @@
       } else {
         info.innerHTML = "Click an interior letter hole to fill it, click a store/marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.";
       }
+      updateUndoRedoButtons();
     }
 
     function setRemoveSubMode(mode) {
@@ -3057,33 +3344,27 @@
         setModeBanner(rulerMode ? "Ruler Mode: click Point 1 on the floorplan" : "");
         return;
       }
+      setModeBanner("");
+      if (!editSubTool) {
+        $("angleBadge").style.display = "none";
+        return;
+      }
       vp.classList.add(`edit-${editSubTool}`);
       if (editSubTool === "remove" && removeSubMode === "box") {
         vp.classList.add("remove-box");
       }
-      if (editSubTool === "wall") {
-        setModeBanner("Edit Map — Split Store: draw a dividing wall across a merged store · Double-click or Enter to finish · Hold Alt to bypass snap");
-      } else if (editSubTool === "store") {
-        setModeBanner(
-          storeShapeMode === "box"
-            ? "Edit Map — Add Store (Box): click two opposite corners, then name it"
-            : "Edit Map — Add Store (Polygon): click 3+ corners · Click Corner 1 or Enter to close"
-        );
-      } else if (editSubTool === "pin") {
+      if (editSubTool === "pin" || editSubTool === "remove" || editSubTool === "merge") {
         $("angleBadge").style.display = "none";
-        setModeBanner("Edit Map — Add Pin: enter name & category, then click anywhere on the map");
-      } else if (editSubTool === "remove") {
-        $("angleBadge").style.display = "none";
-        setModeBanner(
-          removeSubMode === "box"
-            ? "Edit Map — Box Wipe Holes: click two opposite corners over a logo/word to wipe holes inside"
-            : "Edit Map — Remove / Ignore: click a hole to fill it, store/marker to ignore, or custom wall/store/pin to delete"
-        );
-      } else {
-        $("angleBadge").style.display = "none";
-        setModeBanner("Edit Map — Merge Stores: click source fragment, then click target neighbor");
       }
     }
+
+    const EDIT_TOOL_LABELS = {
+      wall: "Split Store",
+      merge: "Merge Stores",
+      store: "Add Store",
+      pin: "Add Pin",
+      remove: "Remove / Ignore",
+    };
 
     function setEditSubTool(tool) {
       editSubTool = tool;
@@ -3102,7 +3383,20 @@
       $("toolPinBtn").classList.toggle("active", tool === "pin");
       $("toolRemoveBtn").classList.toggle("active", tool === "remove");
       $("toolMergeBtn").classList.toggle("active", tool === "merge");
-      $("snapControlRow").style.display = tool === "wall" || tool === "store" ? "block" : "none";
+      const badge = $("activeEditToolBadge");
+      if (badge) {
+        badge.textContent = tool ? (EDIT_TOOL_LABELS[tool] || tool) : "No Tool";
+        badge.className = tool ? "badge blue" : "badge";
+      }
+      $("ribbonIdleHint").style.display = !tool ? "inline" : "none";
+      $("snapControlRow").style.display = tool === "wall" || tool === "store" ? "inline-flex" : "none";
+      $("ribbonWallActions").style.display = tool === "wall" ? "inline-flex" : "none";
+      $("ribbonStoreShapeRow").style.display = tool === "store" ? "inline-flex" : "none";
+      $("storePolyActions").style.display = tool === "store" && storeShapeMode === "poly" ? "inline-flex" : "none";
+      $("ribbonRemoveModeRow").style.display = tool === "remove" ? "inline-flex" : "none";
+      $("ribbonMergeActions").style.display = tool === "merge" ? "inline-flex" : "none";
+      $("ribbonPinHint").style.display = tool === "pin" ? "inline" : "none";
+      $("subIdlePanel").style.display = !tool ? "block" : "none";
       $("subWallPanel").style.display = tool === "wall" ? "block" : "none";
       $("subStorePanel").style.display = tool === "store" ? "block" : "none";
       $("subPinPanel").style.display = tool === "pin" ? "block" : "none";
@@ -3113,11 +3407,19 @@
       updateRemoveInfo();
       updateMergeInfo();
       updateEditViewportClassAndBanner();
+      updateUndoRedoButtons();
       renderOverlay();
     }
 
     function toggleEditMapMode(force) {
+      const prevEditMode = editMapMode;
       editMapMode = typeof force === "boolean" ? force : !editMapMode;
+      if (!prevEditMode && editMapMode) {
+        savedStoresCollapsed = $("storeSidebar").classList.contains("collapsed");
+        setSidebarCollapsed(false);
+      } else if (prevEditMode && !editMapMode) {
+        setSidebarCollapsed(savedStoresCollapsed);
+      }
       if (editMapMode && rulerMode) {
         rulerMode = false;
         rulerPts = [];
@@ -3138,7 +3440,7 @@
       $("editMapBtn").classList.toggle("active", editMapMode);
       syncInspectorVisibility();
       if (editMapMode) {
-        setEditSubTool(editSubTool);
+        setEditSubTool(null);
         renderStagedChanges();
       } else {
         updateEditViewportClassAndBanner();
@@ -3725,6 +4027,7 @@
 
       $("expandSidebarBtn").addEventListener("click", () => setSidebarCollapsed(false));
       $("collapseSidebarBtn").addEventListener("click", () => setSidebarCollapsed(true));
+      $("collapseEditSidebarBtn").addEventListener("click", () => setSidebarCollapsed(true));
       $("storeSearchInput").addEventListener("input", () => {
         renderStoreList();
         updateQueueBadge();
@@ -3764,13 +4067,15 @@
       $("saveBtn").addEventListener("click", saveOverrides);
       $("editMapBtn").addEventListener("click", () => toggleEditMapMode());
       $("exitEditMapBtn").addEventListener("click", () => toggleEditMapMode(false));
-      $("toolWallBtn").addEventListener("click", () => setEditSubTool("wall"));
-      $("toolStoreBtn").addEventListener("click", () => setEditSubTool("store"));
-      $("toolPinBtn").addEventListener("click", () => setEditSubTool("pin"));
-      $("toolRemoveBtn").addEventListener("click", () => setEditSubTool("remove"));
+      $("toolWallBtn").addEventListener("click", () => setEditSubTool(editSubTool === "wall" ? null : "wall"));
+      $("toolStoreBtn").addEventListener("click", () => setEditSubTool(editSubTool === "store" ? null : "store"));
+      $("toolPinBtn").addEventListener("click", () => setEditSubTool(editSubTool === "pin" ? null : "pin"));
+      $("toolRemoveBtn").addEventListener("click", () => setEditSubTool(editSubTool === "remove" ? null : "remove"));
       $("removeClickModeBtn").addEventListener("click", () => setRemoveSubMode("click"));
       $("removeBoxModeBtn").addEventListener("click", () => setRemoveSubMode("box"));
-      $("toolMergeBtn").addEventListener("click", () => setEditSubTool("merge"));
+      $("toolMergeBtn").addEventListener("click", () => setEditSubTool(editSubTool === "merge" ? null : "merge"));
+      $("ribbonUndoBtn").addEventListener("click", undoAction);
+      $("ribbonRedoBtn").addEventListener("click", redoAction);
       $("mergeResetBtn").addEventListener("click", () => {
         mergeSourceId = null;
         updateMergeInfo();
@@ -3966,6 +4271,7 @@
       $("floorplan").addEventListener("load", () => fitZoom(false), { once: true });
       renderMetrics();
       renderStagedChanges();
+      updateUndoRedoButtons();
       renderOverlay();
       wireEvents();
     }

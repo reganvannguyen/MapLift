@@ -130,6 +130,14 @@ def test_review_server_endpoints_and_scale_ruler(tmp_path: Path) -> None:
             assert "help-tip" in html
             assert "prevBtn" in html
             assert "editMapBtn" in html
+            assert "editRibbon" in html
+            assert "ribbon-btn" in html
+            assert "ribbonUndoBtn" in html
+            assert "ribbonRedoBtn" in html
+            assert "activeEditToolBadge" in html
+            assert "rightInspector" in html
+            assert "storeSidebarContent" in html
+            assert "collapseEditSidebarBtn" in html
             assert "editMapCard" in html
             assert "stagedChangesSection" in html
             assert "ignoredList" in html
