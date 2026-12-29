@@ -11,10 +11,40 @@ app = typer.Typer(
 )
 
 
-def _not_implemented(command: str, venue: str, issue: str) -> None:
+def _print_metrics_summary(metrics: dict, *, validation_ok: bool, warnings: int, errors: int) -> None:
+    s1 = metrics.get("stage1", {})
+    s2 = metrics.get("stage2", {})
+    s3 = metrics.get("stage3", {})
+    s4 = metrics.get("stage4", {})
+    s5 = metrics.get("stage5", {})
+    status = "VALID" if validation_ok else f"FAILED ({errors} errors)"
+    typer.echo("\n=== MapLift Pipeline Summary ===")
+    typer.echo(f"  Venue:        {metrics.get('venue_id')}")
     typer.echo(
-        f"[maplift] '{command}' for venue '{venue}' is scaffolded and not implemented yet ({issue})."
+        f"  Stage 1:      {s1.get('units_extracted', 0)} units "
+        f"({s1.get('anchors', 0)} anchors, {s1.get('inline_units', 0)} inline, {s1.get('kiosks', 0)} kiosks) | "
+        f"corridor={s1.get('corridor_area_px', 0):,} px"
     )
+    typer.echo(
+        f"  Stage 2:      vertices {s2.get('raw_vertices', 0):,} -> {s2.get('simplified_vertices', 0):,} "
+        f"({s2.get('vertex_reduction_pct', 0.0)}% reduction)"
+    )
+    typer.echo(
+        f"  Stage 3:      {s3.get('auto_labeled_pct', 0.0)}% auto | "
+        f"{s3.get('needs_review_pct', 0.0)}% review | "
+        f"{s3.get('missing_pct', 0.0)}% missing | "
+        f"overrides={s3.get('hitl_override_count', 0)}"
+    )
+    typer.echo(
+        f"  Stage 4:      skeleton={s4.get('skeleton_nodes', 0)} nodes, {s4.get('skeleton_edges', 0)} edges | "
+        f"spurs_pruned={s4.get('spurs_pruned', 0)} | "
+        f"coverage={s4.get('connected_unit_coverage_pct', 0.0)}%"
+    )
+    typer.echo(
+        f"  Stage 5:      bundle_size={s5.get('bundle_size_kb', 0.0)} KB | "
+        f"validation={status} ({warnings} warnings)"
+    )
+    typer.echo("================================")
 
 
 @app.command()
@@ -22,7 +52,33 @@ def run(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stages 1–5 end-to-end and emit static bundle + debug overlays."""
-    _not_implemented("run", venue, "Issue #11")
+    from maplift.stages.stage1_extract import run_stage1
+    from maplift.stages.stage2_vectorize import run_stage2
+    from maplift.stages.stage3_labels import run_stage3
+    from maplift.stages.stage4_graph import run_stage4
+    from maplift.stages.stage5_export import run_stage5
+    from maplift.validate import validate_venue_bundle
+
+    typer.echo(f"[run] Compiling venue '{venue}' (Stages 1–5)...")
+    run_stage1(venue)
+    run_stage2(venue)
+    run_stage3(venue)
+    run_stage4(venue)
+    s5_out = run_stage5(venue)
+    report = validate_venue_bundle(s5_out.bundle_dir)
+
+    _print_metrics_summary(
+        s5_out.metrics,
+        validation_ok=report.ok,
+        warnings=len(report.warnings),
+        errors=len(report.errors),
+    )
+    typer.echo(f"  bundle dir:   {s5_out.bundle_dir}")
+    typer.echo(f"  metrics json: {s5_out.files['metrics']}")
+    if not report.ok:
+        for err in report.errors:
+            typer.echo(f"  [ERROR] {err}", err=True)
+        raise typer.Exit(code=1)
 
 
 @app.command()
@@ -146,7 +202,19 @@ def stage5(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stage 5 (IMDF-inspired GeoJSON + routing_graph.json export)."""
-    _not_implemented("stage5", venue, "Issue #11")
+    from maplift.config import DEFAULT_DATA_DIR
+    from maplift.stages.stage5_export import run_stage5
+
+    out = run_stage5(venue)
+    debug_dir = DEFAULT_DATA_DIR / "debug" / venue
+    typer.echo(
+        f"[stage5] {venue}: exported {out.unit_count} units, {out.opening_count} openings, "
+        f"{out.amenity_count} amenities, {out.graph_node_count} nodes, {out.graph_edge_count} edges | "
+        f"bundle_size={out.bundle_size_kb} KB | warnings={len(out.warnings)}"
+    )
+    typer.echo(f"  saved bundle: {out.bundle_dir}")
+    typer.echo(f"  saved metrics:{out.files['metrics']}")
+    typer.echo(f"  saved debug:  {debug_dir / '05_routing_validation.png'}")
 
 
 @app.command()
@@ -164,7 +232,22 @@ def review(
 
 @app.command()
 def validate(
-    venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
+    venue: str = typer.Argument(..., help="Venue slug or path to processed bundle directory."),
 ) -> None:
     """Validate exported GeoJSON geometry, IDs, and routing graph connectivity."""
-    _not_implemented("validate", venue, "Issue #11")
+    from maplift.validate import validate_venue_bundle
+
+    report = validate_venue_bundle(venue)
+    for warning in report.warnings:
+        typer.echo(f"  [WARN] {warning}")
+    for error in report.errors:
+        typer.echo(f"  [ERROR] {error}", err=True)
+
+    status = "VALID" if report.ok else "FAILED"
+    typer.echo(
+        f"[validate] {report.venue_id}: {status} "
+        f"({len(report.errors)} errors, {len(report.warnings)} warnings) | "
+        f"{report.bundle_dir}"
+    )
+    if not report.ok:
+        raise typer.Exit(code=1)

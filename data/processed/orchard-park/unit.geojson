@@ -1,0 +1,9093 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              185.9,
+              235.55
+            ],
+            [
+              185.9,
+              340.6
+            ],
+            [
+              111.65,
+              340.6
+            ],
+            [
+              111.65,
+              295.55
+            ],
+            [
+              119.85,
+              273.25
+            ],
+            [
+              120.5,
+              272.6
+            ],
+            [
+              149.75,
+              272.6
+            ],
+            [
+              149.75,
+              235.55
+            ],
+            [
+              185.9,
+              235.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-sportchek",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "Sportchek",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.757,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          150.825,
+          284.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              235.8,
+              14.3
+            ],
+            [
+              235.8,
+              81.9
+            ],
+            [
+              156.0,
+              81.9
+            ],
+            [
+              156.0,
+              59.3
+            ],
+            [
+              167.85,
+              47.45
+            ],
+            [
+              145.3,
+              24.9
+            ],
+            [
+              155.85,
+              14.3
+            ],
+            [
+              235.8,
+              14.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-best-buy",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "BEST BUY.",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.93,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          198.863,
+          53.375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              407.7,
+              53.05
+            ],
+            [
+              407.7,
+              101.15
+            ],
+            [
+              338.5,
+              101.15
+            ],
+            [
+              338.5,
+              53.05
+            ],
+            [
+              407.7,
+              53.05
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-mark-s",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "Mark's",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.992,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          373.1,
+          77.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              98.15,
+              2.2
+            ],
+            [
+              137.6,
+              41.65
+            ],
+            [
+              100.75,
+              78.5
+            ],
+            [
+              53.45,
+              31.2
+            ],
+            [
+              82.4,
+              2.2
+            ],
+            [
+              98.15,
+              2.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-planet-fitness",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "planet fitness",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.968,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          95.525,
+          36.425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              376.6,
+              254.3
+            ],
+            [
+              376.6,
+              265.45
+            ],
+            [
+              360.1,
+              265.45
+            ],
+            [
+              360.1,
+              183.3
+            ],
+            [
+              367.1,
+              183.3
+            ],
+            [
+              367.65,
+              186.7
+            ],
+            [
+              407.7,
+              186.7
+            ],
+            [
+              407.7,
+              254.3
+            ],
+            [
+              376.6,
+              254.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-indigo",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "Indigo",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.93,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          383.9,
+          220.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              52.95,
+              79.85
+            ],
+            [
+              52.05,
+              81.05
+            ],
+            [
+              74.95,
+              103.95
+            ],
+            [
+              64.25,
+              114.4
+            ],
+            [
+              55.65,
+              122.85
+            ],
+            [
+              50.55,
+              127.85
+            ],
+            [
+              40.1,
+              117.35
+            ],
+            [
+              52.6,
+              104.85
+            ],
+            [
+              15.55,
+              67.8
+            ],
+            [
+              28.2,
+              55.1
+            ],
+            [
+              52.95,
+              79.85
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-canadian-blood-services-donor-centre",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "CANADIAN BLOOD SERVICES DONOR CENTRE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          51.875,
+          92.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              328.1,
+              53.05
+            ],
+            [
+              328.1,
+              97.75
+            ],
+            [
+              265.35,
+              97.75
+            ],
+            [
+              265.35,
+              53.05
+            ],
+            [
+              328.1,
+              53.05
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-leon-s",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "Leon's",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          296.725,
+          75.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              41.75,
+              227.25
+            ],
+            [
+              28.85,
+              214.35
+            ],
+            [
+              34.75,
+              208.45
+            ],
+            [
+              40.65,
+              214.3
+            ],
+            [
+              49.65,
+              205.1
+            ],
+            [
+              68.95,
+              224.15
+            ],
+            [
+              65.3,
+              227.25
+            ],
+            [
+              53.55,
+              227.25
+            ],
+            [
+              41.75,
+              227.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-corabreakfast-anolunch",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CORABREAKFAST ANOLUNCH",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.874,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          48.868,
+          219.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              374.8,
+              101.4
+            ],
+            [
+              407.7,
+              101.4
+            ],
+            [
+              407.7,
+              176.0
+            ],
+            [
+              399.35,
+              175.0
+            ],
+            [
+              392.45,
+              172.0
+            ],
+            [
+              386.35,
+              166.4
+            ],
+            [
+              382.45,
+              160.15
+            ],
+            [
+              374.8,
+              160.15
+            ],
+            [
+              374.8,
+              101.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-anada-shoppers-drugmari-canada-ostes",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "ANADA SHOPPERS DRUGMARI CANADA OSTES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.946,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          391.25,
+          130.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              152.1,
+              100.35
+            ],
+            [
+              138.95,
+              100.35
+            ],
+            [
+              132.4,
+              106.95
+            ],
+            [
+              122.7,
+              97.25
+            ],
+            [
+              122.7,
+              88.65
+            ],
+            [
+              106.8,
+              72.75
+            ],
+            [
+              137.75,
+              41.8
+            ],
+            [
+              155.75,
+              59.8
+            ],
+            [
+              155.75,
+              82.05
+            ],
+            [
+              152.1,
+              82.05
+            ],
+            [
+              152.1,
+              100.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-planet-urban",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "PLANET URBAN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.991,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          133.6,
+          77.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              99.3,
+              296.25
+            ],
+            [
+              99.3,
+              340.6
+            ],
+            [
+              53.95,
+              340.6
+            ],
+            [
+              53.95,
+              296.25
+            ],
+            [
+              99.3,
+              296.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-oldnavy",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "OLDNAVY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.993,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          76.625,
+          318.425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              43.95,
+              39.5
+            ],
+            [
+              91.5,
+              87.35
+            ],
+            [
+              75.4,
+              103.5
+            ],
+            [
+              71.0,
+              99.85
+            ],
+            [
+              52.25,
+              81.1
+            ],
+            [
+              53.05,
+              80.1
+            ],
+            [
+              28.6,
+              54.85
+            ],
+            [
+              43.95,
+              39.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-structube",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "STRUCTUBE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.983,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          56.287,
+          67.475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              257.0,
+              194.2
+            ],
+            [
+              280.4,
+              194.2
+            ],
+            [
+              280.4,
+              222.55
+            ],
+            [
+              280.8,
+              229.85
+            ],
+            [
+              280.65,
+              229.85
+            ],
+            [
+              280.65,
+              241.55
+            ],
+            [
+              257.0,
+              241.55
+            ],
+            [
+              257.0,
+              194.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-eagle-american",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "EAGLE AMERICAN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.927,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          268.7,
+          208.375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              280.4,
+              147.7
+            ],
+            [
+              328.1,
+              147.7
+            ],
+            [
+              328.1,
+              159.75
+            ],
+            [
+              316.7,
+              171.2
+            ],
+            [
+              280.4,
+              171.2
+            ],
+            [
+              280.4,
+              147.7
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-thegap",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "THEGAP",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.853,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          304.25,
+          153.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              177.6,
+              188.25
+            ],
+            [
+              177.6,
+              235.3
+            ],
+            [
+              157.05,
+              235.3
+            ],
+            [
+              157.05,
+              188.25
+            ],
+            [
+              177.6,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bodywrks-bath",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "BODYWRKS BATH&",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.83,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          167.325,
+          211.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              149.5,
+              235.55
+            ],
+            [
+              149.5,
+              261.15
+            ],
+            [
+              106.8,
+              261.15
+            ],
+            [
+              103.75,
+              249.95
+            ],
+            [
+              103.75,
+              241.8
+            ],
+            [
+              131.95,
+              241.8
+            ],
+            [
+              131.95,
+              235.55
+            ],
+            [
+              149.5,
+              235.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-orchardaarkqptometry-rw-0o",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "anchor",
+        "name": "ORCHARDAARKQPTOMETRY RW&0O",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 4.2,
+        "confidence": 0.862,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          126.625,
+          245.875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              199.4,
+              150.0
+            ],
+            [
+              199.4,
+              177.6
+            ],
+            [
+              175.5,
+              177.6
+            ],
+            [
+              175.5,
+              142.1
+            ],
+            [
+              197.2,
+              142.1
+            ],
+            [
+              197.2,
+              149.45
+            ],
+            [
+              199.4,
+              150.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lululemon",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LULULEMON",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.979,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          187.45,
+          163.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              140.4,
+              188.25
+            ],
+            [
+              156.8,
+              188.25
+            ],
+            [
+              156.8,
+              235.05
+            ],
+            [
+              149.5,
+              235.55
+            ],
+            [
+              140.4,
+              235.3
+            ],
+            [
+              140.4,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-laura-meuanielvne",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LAURA MEUANIELVNE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.897,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          148.6,
+          211.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              204.25,
+              188.25
+            ],
+            [
+              212.7,
+              196.7
+            ],
+            [
+              212.7,
+              232.95
+            ],
+            [
+              196.55,
+              232.95
+            ],
+            [
+              196.55,
+              188.25
+            ],
+            [
+              204.25,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-artzia",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ARTZIA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.868,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          204.625,
+          214.825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              359.85,
+              245.3
+            ],
+            [
+              359.85,
+              265.6
+            ],
+            [
+              327.85,
+              265.6
+            ],
+            [
+              327.85,
+              245.3
+            ],
+            [
+              359.85,
+              245.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-21",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": null,
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.0,
+        "source": "unlabeled",
+        "review_status": "missing",
+        "label_point": [
+          343.85,
+          255.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              156.65,
+              141.95
+            ],
+            [
+              156.65,
+              177.6
+            ],
+            [
+              138.85,
+              177.6
+            ],
+            [
+              138.85,
+              141.95
+            ],
+            [
+              156.65,
+              141.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-garage",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "GARAGE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.899,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          147.75,
+          159.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              232.05,
+              141.95
+            ],
+            [
+              232.05,
+              177.6
+            ],
+            [
+              217.1,
+              177.6
+            ],
+            [
+              217.1,
+              149.9
+            ],
+            [
+              213.7,
+              149.9
+            ],
+            [
+              213.7,
+              141.95
+            ],
+            [
+              232.05,
+              141.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-browns",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BROWNS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.98,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          224.575,
+          163.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              299.25,
+              194.2
+            ],
+            [
+              299.25,
+              222.3
+            ],
+            [
+              280.55,
+              222.3
+            ],
+            [
+              280.55,
+              194.2
+            ],
+            [
+              299.25,
+              194.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-guess",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "GUESS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.932,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          289.9,
+          208.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              111.4,
+              296.15
+            ],
+            [
+              111.4,
+              340.6
+            ],
+            [
+              99.6,
+              340.6
+            ],
+            [
+              99.6,
+              296.15
+            ],
+            [
+              111.4,
+              296.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-miniso",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MINISO",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.891,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          105.5,
+          318.375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              244.9,
+              205.25
+            ],
+            [
+              244.9,
+              232.95
+            ],
+            [
+              225.4,
+              232.95
+            ],
+            [
+              225.4,
+              205.25
+            ],
+            [
+              244.9,
+              205.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-wareruse-mountan",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "WARERUSE MOUNTAN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.854,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          235.15,
+          219.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              359.85,
+              183.3
+            ],
+            [
+              359.85,
+              202.0
+            ],
+            [
+              327.85,
+              202.0
+            ],
+            [
+              327.85,
+              196.05
+            ],
+            [
+              340.6,
+              183.3
+            ],
+            [
+              359.85,
+              183.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-rodts",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "RODTS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.814,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          347.038,
+          189.675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              374.55,
+              101.4
+            ],
+            [
+              374.55,
+              115.95
+            ],
+            [
+              338.5,
+              115.95
+            ],
+            [
+              338.5,
+              101.4
+            ],
+            [
+              374.55,
+              101.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-mian-woman",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MIAN&WOMAN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.818,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          356.525,
+          108.675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92.3,
+              243.1
+            ],
+            [
+              92.3,
+              256.5
+            ],
+            [
+              53.7,
+              256.5
+            ],
+            [
+              53.7,
+              243.1
+            ],
+            [
+              92.3,
+              243.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bynamite",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BYNAMITE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.933,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          73.0,
+          249.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              359.85,
+              224.25
+            ],
+            [
+              359.85,
+              244.9
+            ],
+            [
+              327.85,
+              244.9
+            ],
+            [
+              327.85,
+              230.35
+            ],
+            [
+              351.8,
+              230.35
+            ],
+            [
+              351.8,
+              224.25
+            ],
+            [
+              359.85,
+              224.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-sunrserecorcs",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SUNRSERECORCS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.816,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          343.85,
+          237.625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              258.95,
+              142.1
+            ],
+            [
+              258.95,
+              177.45
+            ],
+            [
+              244.9,
+              177.45
+            ],
+            [
+              244.9,
+              142.1
+            ],
+            [
+              258.95,
+              142.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-tiptop",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "TIPTOP",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          251.925,
+          159.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              361.15,
+              124.4
+            ],
+            [
+              361.15,
+              133.1
+            ],
+            [
+              338.5,
+              133.1
+            ],
+            [
+              338.5,
+              116.35
+            ],
+            [
+              374.55,
+              116.35
+            ],
+            [
+              374.55,
+              124.4
+            ],
+            [
+              361.15,
+              124.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-envy-orace",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ENVY+ORACE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.819,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          349.825,
+          128.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.7,
+              241.8
+            ],
+            [
+              316.7,
+              255.3
+            ],
+            [
+              280.8,
+              255.3
+            ],
+            [
+              280.8,
+              241.8
+            ],
+            [
+              316.7,
+              241.8
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-kcrgiftarapping",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "KCRGIFTARAPPING",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.897,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          298.75,
+          248.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              327.85,
+              209.55
+            ],
+            [
+              359.7,
+              209.55
+            ],
+            [
+              359.7,
+              223.85
+            ],
+            [
+              327.85,
+              223.85
+            ],
+            [
+              327.85,
+              209.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-cle",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CLE?",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.816,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          343.775,
+          216.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              250.75,
+              81.9
+            ],
+            [
+              250.75,
+              112.95
+            ],
+            [
+              236.1,
+              112.95
+            ],
+            [
+              236.1,
+              81.9
+            ],
+            [
+              250.75,
+              81.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-boathcause",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BOATHCAUSE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.849,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          243.425,
+          97.425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              196.3,
+              188.25
+            ],
+            [
+              196.3,
+              232.95
+            ],
+            [
+              185.9,
+              232.95
+            ],
+            [
+              185.9,
+              188.25
+            ],
+            [
+              196.3,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bikini-mliae",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BIKINI MLIAE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.864,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          191.1,
+          210.6
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              211.4,
+              150.3
+            ],
+            [
+              211.4,
+              177.6
+            ],
+            [
+              199.7,
+              177.6
+            ],
+            [
+              199.7,
+              150.0
+            ],
+            [
+              197.6,
+              149.5
+            ],
+            [
+              197.6,
+              141.95
+            ],
+            [
+              213.35,
+              141.95
+            ],
+            [
+              213.35,
+              149.8
+            ],
+            [
+              211.4,
+              150.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-sephora",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SEPHORA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.953,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          205.55,
+          163.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              244.55,
+              141.95
+            ],
+            [
+              244.55,
+              177.6
+            ],
+            [
+              232.45,
+              177.6
+            ],
+            [
+              232.45,
+              141.95
+            ],
+            [
+              244.55,
+              141.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-linet",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LINET",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.785,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          238.5,
+          159.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              188.5,
+              82.15
+            ],
+            [
+              188.5,
+              112.95
+            ],
+            [
+              174.6,
+              112.95
+            ],
+            [
+              174.6,
+              82.15
+            ],
+            [
+              188.5,
+              82.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-swzyshier",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SWZYSHIER",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.942,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          181.55,
+          97.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              112.6,
+              268.6
+            ],
+            [
+              109.7,
+              265.7
+            ],
+            [
+              107.05,
+              261.45
+            ],
+            [
+              149.35,
+              261.45
+            ],
+            [
+              149.35,
+              272.6
+            ],
+            [
+              119.4,
+              272.6
+            ],
+            [
+              112.6,
+              268.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lenscraftere",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LENSCRAFTERE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.893,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          130.25,
+          267.15
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.7,
+              230.1
+            ],
+            [
+              316.7,
+              241.55
+            ],
+            [
+              280.8,
+              241.55
+            ],
+            [
+              280.8,
+              230.1
+            ],
+            [
+              316.7,
+              230.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-urean-kids",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "UREAN KIDS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.794,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          298.75,
+          235.825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              127.25,
+              177.3
+            ],
+            [
+              127.15,
+              177.6
+            ],
+            [
+              115.7,
+              177.6
+            ],
+            [
+              115.7,
+              141.95
+            ],
+            [
+              127.25,
+              141.95
+            ],
+            [
+              127.25,
+              177.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-below-thebelt",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BELOW THEBELT",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.955,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          121.475,
+          159.625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              91.5,
+              150.3
+            ],
+            [
+              91.5,
+              168.75
+            ],
+            [
+              70.05,
+              168.75
+            ],
+            [
+              70.05,
+              149.75
+            ],
+            [
+              91.0,
+              149.75
+            ],
+            [
+              91.5,
+              150.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-blvenotes",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BLVENOTES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.973,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          80.775,
+          159.525
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              328.1,
+              136.35
+            ],
+            [
+              328.1,
+              147.4
+            ],
+            [
+              292.75,
+              147.4
+            ],
+            [
+              292.75,
+              136.35
+            ],
+            [
+              328.1,
+              136.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-eoft-mioc",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "EOFT MIOC",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.839,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          310.425,
+          141.875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              138.6,
+              141.95
+            ],
+            [
+              138.6,
+              177.45
+            ],
+            [
+              127.4,
+              177.45
+            ],
+            [
+              127.4,
+              141.95
+            ],
+            [
+              138.6,
+              141.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-torrid",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "TORRID",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.856,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          133.0,
+          159.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              256.9,
+              194.2
+            ],
+            [
+              256.9,
+              232.85
+            ],
+            [
+              245.2,
+              232.85
+            ],
+            [
+              245.2,
+              205.0
+            ],
+            [
+              255.95,
+              194.2
+            ],
+            [
+              256.9,
+              194.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-aerie",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "AERIE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.979,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          251.05,
+          218.925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              214.25,
+              123.9
+            ],
+            [
+              214.25,
+              141.7
+            ],
+            [
+              192.55,
+              141.7
+            ],
+            [
+              192.55,
+              123.9
+            ],
+            [
+              214.25,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lasenza",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LASENZA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.937,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          203.4,
+          132.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              221.5,
+              205.15
+            ],
+            [
+              225.15,
+              205.15
+            ],
+            [
+              225.15,
+              232.95
+            ],
+            [
+              212.95,
+              232.95
+            ],
+            [
+              212.95,
+              196.55
+            ],
+            [
+              221.5,
+              205.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-tells",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "TELLS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.95,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          219.05,
+          219.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              174.2,
+              82.15
+            ],
+            [
+              174.2,
+              112.95
+            ],
+            [
+              161.7,
+              112.95
+            ],
+            [
+              161.7,
+              82.15
+            ],
+            [
+              174.2,
+              82.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-epeceaverg",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "EPECEAVERG",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.789,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          167.95,
+          97.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              167.55,
+              142.1
+            ],
+            [
+              167.55,
+              177.6
+            ],
+            [
+              157.05,
+              177.6
+            ],
+            [
+              157.05,
+              142.1
+            ],
+            [
+              167.55,
+              142.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-fcotlocker",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "FCOTLOCKER",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.924,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          162.3,
+          159.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              67.1,
+              257.0
+            ],
+            [
+              67.1,
+              285.35
+            ],
+            [
+              53.95,
+              285.35
+            ],
+            [
+              53.55,
+              284.95
+            ],
+            [
+              53.55,
+              257.0
+            ],
+            [
+              67.1,
+              257.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-hortons-tins",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "HORTONS TINS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.875,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          60.325,
+          270.975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              185.75,
+              188.25
+            ],
+            [
+              185.75,
+              235.15
+            ],
+            [
+              177.85,
+              235.15
+            ],
+            [
+              177.85,
+              188.25
+            ],
+            [
+              185.75,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-locitane",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LOCITANE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.885,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          181.8,
+          211.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              131.8,
+              229.3
+            ],
+            [
+              131.8,
+              241.55
+            ],
+            [
+              103.35,
+              241.55
+            ],
+            [
+              103.35,
+              229.3
+            ],
+            [
+              131.8,
+              229.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lamieen-roe",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LAMIEEN ROE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.878,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          117.575,
+          235.425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              246.1,
+              123.9
+            ],
+            [
+              246.1,
+              141.7
+            ],
+            [
+              229.6,
+              141.7
+            ],
+            [
+              229.6,
+              123.9
+            ],
+            [
+              246.1,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-chatters",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CHATTERS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.923,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          237.85,
+          132.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              140.15,
+              188.25
+            ],
+            [
+              140.15,
+              216.6
+            ],
+            [
+              132.1,
+              216.6
+            ],
+            [
+              132.1,
+              215.0
+            ],
+            [
+              130.15,
+              214.55
+            ],
+            [
+              130.15,
+              188.25
+            ],
+            [
+              140.15,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-l-reitmang",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "L REITMANG",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.945,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          135.15,
+          201.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              228.65,
+              82.05
+            ],
+            [
+              228.65,
+              112.85
+            ],
+            [
+              223.2,
+              112.85
+            ],
+            [
+              219.45,
+              109.05
+            ],
+            [
+              219.45,
+              82.05
+            ],
+            [
+              228.65,
+              82.05
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-quarks",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "QUARKS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.927,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          224.05,
+          95.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              284.3,
+              98.15
+            ],
+            [
+              284.3,
+              112.95
+            ],
+            [
+              265.45,
+              112.95
+            ],
+            [
+              265.45,
+              98.15
+            ],
+            [
+              284.3,
+              98.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-makers",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MAKERS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.976,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          274.875,
+          105.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              292.35,
+              123.9
+            ],
+            [
+              292.35,
+              147.4
+            ],
+            [
+              280.55,
+              147.4
+            ],
+            [
+              280.55,
+              123.9
+            ],
+            [
+              292.35,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-tof25oul",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "TOF25OUL",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.853,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          286.45,
+          135.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              161.45,
+              82.15
+            ],
+            [
+              161.45,
+              112.95
+            ],
+            [
+              152.35,
+              112.95
+            ],
+            [
+              152.35,
+              82.15
+            ],
+            [
+              161.45,
+              82.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bestbln-express",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BESTBLN EXPRESS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.931,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          156.9,
+          97.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              229.2,
+              123.75
+            ],
+            [
+              229.2,
+              141.7
+            ],
+            [
+              214.5,
+              141.7
+            ],
+            [
+              214.5,
+              123.75
+            ],
+            [
+              229.2,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-woloomi",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "WOLOOMI",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.793,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          221.85,
+          132.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              175.1,
+              142.1
+            ],
+            [
+              175.1,
+              177.6
+            ],
+            [
+              167.95,
+              177.6
+            ],
+            [
+              167.95,
+              142.1
+            ],
+            [
+              175.1,
+              142.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lemis",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LEMIS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.865,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          171.525,
+          159.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              79.45,
+              140.15
+            ],
+            [
+              79.45,
+              145.6
+            ],
+            [
+              65.8,
+              145.6
+            ],
+            [
+              65.8,
+              133.4
+            ],
+            [
+              91.5,
+              133.4
+            ],
+            [
+              91.5,
+              140.15
+            ],
+            [
+              79.45,
+              140.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-azodisic",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "AZODISIC",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.744,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          78.65,
+          136.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              272.75,
+              123.75
+            ],
+            [
+              273.0,
+              152.35
+            ],
+            [
+              264.4,
+              152.6
+            ],
+            [
+              263.9,
+              138.85
+            ],
+            [
+              264.15,
+              124.0
+            ],
+            [
+              272.75,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-qehome",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "QEHOME",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.927,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          268.421,
+          131.425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              328.1,
+              106.1
+            ],
+            [
+              321.35,
+              112.85
+            ],
+            [
+              310.2,
+              112.85
+            ],
+            [
+              310.2,
+              98.0
+            ],
+            [
+              328.1,
+              98.0
+            ],
+            [
+              328.1,
+              106.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bentley",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BENTLEY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.991,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          319.15,
+          102.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              199.4,
+              91.0
+            ],
+            [
+              199.4,
+              112.95
+            ],
+            [
+              188.75,
+              112.95
+            ],
+            [
+              188.75,
+              91.0
+            ],
+            [
+              199.4,
+              91.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-jolrneys",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "JOLRNEYS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.764,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          194.075,
+          101.975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              265.05,
+              82.05
+            ],
+            [
+              265.05,
+              112.95
+            ],
+            [
+              258.05,
+              112.95
+            ],
+            [
+              258.05,
+              82.05
+            ],
+            [
+              265.05,
+              82.05
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-blackwell",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BLACKWELL",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.917,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          261.55,
+          97.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              359.7,
+              202.4
+            ],
+            [
+              359.7,
+              209.3
+            ],
+            [
+              327.85,
+              209.3
+            ],
+            [
+              327.85,
+              202.4
+            ],
+            [
+              359.7,
+              202.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ogorxgpsifte",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "OGORXGPSIFTE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.651,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          343.775,
+          205.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              298.85,
+              98.15
+            ],
+            [
+              298.85,
+              112.95
+            ],
+            [
+              284.85,
+              112.95
+            ],
+            [
+              284.85,
+              98.15
+            ],
+            [
+              298.85,
+              98.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-sade",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SADE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.824,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          291.85,
+          105.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92.3,
+              268.85
+            ],
+            [
+              91.25,
+              272.5
+            ],
+            [
+              75.0,
+              272.5
+            ],
+            [
+              75.0,
+              256.6
+            ],
+            [
+              83.2,
+              256.6
+            ],
+            [
+              83.2,
+              262.85
+            ],
+            [
+              92.3,
+              262.85
+            ],
+            [
+              92.3,
+              268.85
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-inhair-untouchable",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "INHAIR UNTOUCHABLE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.94,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          83.65,
+          265.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              127.25,
+              123.75
+            ],
+            [
+              127.25,
+              141.55
+            ],
+            [
+              115.7,
+              141.55
+            ],
+            [
+              115.7,
+              123.75
+            ],
+            [
+              127.25,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-baos-nall",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BAOS NALL",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.921,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          121.475,
+          132.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              235.8,
+              82.15
+            ],
+            [
+              235.8,
+              112.95
+            ],
+            [
+              229.05,
+              112.95
+            ],
+            [
+              229.05,
+              82.15
+            ],
+            [
+              235.8,
+              82.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-midbilecare",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MIDBILECARE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.869,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          232.425,
+          97.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.55,
+              194.6
+            ],
+            [
+              316.55,
+              206.7
+            ],
+            [
+              299.5,
+              206.7
+            ],
+            [
+              299.5,
+              194.2
+            ],
+            [
+              316.15,
+              194.2
+            ],
+            [
+              316.55,
+              194.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-peoples",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "PEOPLES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.964,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          308.025,
+          200.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.6,
+              256.9
+            ],
+            [
+              74.6,
+              285.35
+            ],
+            [
+              67.35,
+              285.35
+            ],
+            [
+              67.35,
+              256.9
+            ],
+            [
+              74.6,
+              256.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-flight-centre",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "FLIGHT CENTRE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.962,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          70.975,
+          271.125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              280.15,
+              152.35
+            ],
+            [
+              280.0,
+              152.6
+            ],
+            [
+              273.25,
+              152.6
+            ],
+            [
+              273.25,
+              123.75
+            ],
+            [
+              280.15,
+              123.75
+            ],
+            [
+              280.15,
+              152.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lovisa",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LOVISA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.938,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          276.7,
+          138.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              257.55,
+              81.9
+            ],
+            [
+              257.55,
+              112.95
+            ],
+            [
+              251.15,
+              112.95
+            ],
+            [
+              251.15,
+              81.9
+            ],
+            [
+              257.55,
+              81.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-hottoak",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "HOTTOAK",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.872,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          254.35,
+          97.425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              361.15,
+              133.4
+            ],
+            [
+              361.15,
+              142.5
+            ],
+            [
+              338.5,
+              142.5
+            ],
+            [
+              338.5,
+              133.4
+            ],
+            [
+              361.15,
+              133.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-blvushoes",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BLVUSHOES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.911,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          349.825,
+          137.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              138.45,
+              123.75
+            ],
+            [
+              138.45,
+              141.7
+            ],
+            [
+              127.55,
+              141.7
+            ],
+            [
+              127.55,
+              123.75
+            ],
+            [
+              138.45,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-artful-hand",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ARTFUL HAND",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.944,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          133.0,
+          132.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              131.8,
+              222.05
+            ],
+            [
+              131.8,
+              229.05
+            ],
+            [
+              103.35,
+              229.05
+            ],
+            [
+              103.35,
+              222.05
+            ],
+            [
+              131.8,
+              222.05
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lameen-roseaqua",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LAMEEN ROSEAQUA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.939,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          117.575,
+          225.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              69.55,
+              149.75
+            ],
+            [
+              69.55,
+              177.6
+            ],
+            [
+              62.65,
+              177.6
+            ],
+            [
+              62.65,
+              150.0
+            ],
+            [
+              62.9,
+              149.75
+            ],
+            [
+              69.55,
+              149.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ptapit",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "PTAPIT",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.867,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          66.1,
+          163.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              268.2,
+              156.4
+            ],
+            [
+              268.2,
+              177.6
+            ],
+            [
+              259.2,
+              177.6
+            ],
+            [
+              259.2,
+              156.4
+            ],
+            [
+              268.2,
+              156.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ecupse",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ECUPSE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.969,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          263.7,
+          167.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              192.0,
+              123.75
+            ],
+            [
+              192.0,
+              141.7
+            ],
+            [
+              181.5,
+              141.7
+            ],
+            [
+              181.5,
+              123.75
+            ],
+            [
+              192.0,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-rodd-gunn",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "RODD&GUNN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.892,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          186.75,
+          132.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              208.8,
+              109.2
+            ],
+            [
+              205.15,
+              112.85
+            ],
+            [
+              199.7,
+              112.85
+            ],
+            [
+              199.7,
+              91.0
+            ],
+            [
+              208.8,
+              91.0
+            ],
+            [
+              208.8,
+              109.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-claire-s-accessobies",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CLAIRE'S ACCESSOBIES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.869,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          204.25,
+          100.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              131.8,
+              214.9
+            ],
+            [
+              131.8,
+              221.65
+            ],
+            [
+              103.35,
+              221.65
+            ],
+            [
+              103.35,
+              214.9
+            ],
+            [
+              131.8,
+              214.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-norihern-reflections",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "NORIHERN REFLECTIONS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.922,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          117.575,
+          218.275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              181.2,
+              123.9
+            ],
+            [
+              181.2,
+              141.7
+            ],
+            [
+              172.4,
+              141.7
+            ],
+            [
+              172.4,
+              133.1
+            ],
+            [
+              170.3,
+              132.6
+            ],
+            [
+              170.3,
+              123.9
+            ],
+            [
+              181.2,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-freshly-sqieeted",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "FRESHLY SQIEETED",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.838,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          176.275,
+          132.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              130.0,
+              188.25
+            ],
+            [
+              130.0,
+              214.35
+            ],
+            [
+              123.0,
+              214.35
+            ],
+            [
+              123.0,
+              188.25
+            ],
+            [
+              130.0,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ouatddns-foursight",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "OUATddnS FOURSIGHT",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.638,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          126.5,
+          201.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              353.1,
+              148.05
+            ],
+            [
+              353.1,
+              160.15
+            ],
+            [
+              338.5,
+              160.15
+            ],
+            [
+              338.5,
+              148.05
+            ],
+            [
+              353.1,
+              148.05
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-the-booyshop",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "THE BOOYSHOP",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.897,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          345.8,
+          154.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              122.7,
+              188.25
+            ],
+            [
+              122.7,
+              214.5
+            ],
+            [
+              115.7,
+              214.5
+            ],
+            [
+              115.7,
+              188.25
+            ],
+            [
+              122.7,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-boitkue-ofleathers",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BOITKUE OFLEATHERS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.968,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          119.2,
+          201.375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.7,
+              255.6
+            ],
+            [
+              316.7,
+              260.5
+            ],
+            [
+              280.8,
+              260.5
+            ],
+            [
+              280.8,
+              255.6
+            ],
+            [
+              316.7,
+              255.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-pearlemssn",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "PEARLEMSSN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.931,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          298.75,
+          258.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              208.8,
+              82.15
+            ],
+            [
+              208.8,
+              90.75
+            ],
+            [
+              188.75,
+              90.75
+            ],
+            [
+              188.75,
+              82.15
+            ],
+            [
+              208.8,
+              82.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-gentalclinig",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "GENTALCLINIG",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.914,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          198.775,
+          86.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.45,
+              200.05
+            ],
+            [
+              115.45,
+              214.5
+            ],
+            [
+              103.35,
+              214.5
+            ],
+            [
+              103.35,
+              200.05
+            ],
+            [
+              115.45,
+              200.05
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-hickory-farms",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "HICKORY FARMS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.987,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          109.4,
+          207.275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.7,
+              182.25
+            ],
+            [
+              316.3,
+              182.65
+            ],
+            [
+              301.35,
+              182.65
+            ],
+            [
+              301.35,
+              171.45
+            ],
+            [
+              316.7,
+              171.45
+            ],
+            [
+              316.7,
+              182.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ann-lojiae",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ANN- LOJIAE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.837,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          309.025,
+          176.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              276.5,
+              156.4
+            ],
+            [
+              276.5,
+              177.45
+            ],
+            [
+              268.6,
+              177.45
+            ],
+            [
+              268.6,
+              156.4
+            ],
+            [
+              276.5,
+              156.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-urban-tral",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "URBAN TRAL",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.902,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          272.55,
+          166.925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.7,
+              260.8
+            ],
+            [
+              316.7,
+              265.45
+            ],
+            [
+              280.8,
+              265.45
+            ],
+            [
+              280.8,
+              260.8
+            ],
+            [
+              316.7,
+              260.8
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-kelcnnnaotomietry",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "KELCNNNAOTOMIETRY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.787,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          298.75,
+          263.125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              52.0,
+              158.2
+            ],
+            [
+              62.55,
+              158.2
+            ],
+            [
+              62.55,
+              177.6
+            ],
+            [
+              59.8,
+              177.6
+            ],
+            [
+              50.65,
+              168.4
+            ],
+            [
+              52.0,
+              167.05
+            ],
+            [
+              52.0,
+              158.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bell-kftacxo-fries-york-ne",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "BELL KFTACXO FRIES YORK NE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.924,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          56.937,
+          167.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              147.55,
+              123.9
+            ],
+            [
+              147.55,
+              141.7
+            ],
+            [
+              138.85,
+              141.7
+            ],
+            [
+              138.85,
+              123.9
+            ],
+            [
+              147.55,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-jersey-city",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "JERSEY CITY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.909,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          143.2,
+          132.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              309.8,
+              98.15
+            ],
+            [
+              309.8,
+              112.95
+            ],
+            [
+              299.4,
+              112.95
+            ],
+            [
+              299.4,
+              98.15
+            ],
+            [
+              309.8,
+              98.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-z1hair-suekeess",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "Z1HAIR SUEKEESS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.82,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          304.6,
+          105.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.85,
+              165.6
+            ],
+            [
+              20.0,
+              171.45
+            ],
+            [
+              10.4,
+              171.45
+            ],
+            [
+              10.4,
+              168.5
+            ],
+            [
+              25.85,
+              153.0
+            ],
+            [
+              25.85,
+              165.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-subway",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SUBWAY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.965,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          22.71,
+          159.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              140.0,
+              216.85
+            ],
+            [
+              140.0,
+              235.05
+            ],
+            [
+              132.1,
+              235.05
+            ],
+            [
+              132.1,
+              216.85
+            ],
+            [
+              140.0,
+              216.85
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-hyba",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "HYBA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.948,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          136.05,
+          225.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              216.85,
+              150.15
+            ],
+            [
+              216.85,
+              177.6
+            ],
+            [
+              211.65,
+              177.6
+            ],
+            [
+              211.65,
+              150.15
+            ],
+            [
+              216.85,
+              150.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-99",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": null,
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.0,
+        "source": "unlabeled",
+        "review_status": "missing",
+        "label_point": [
+          214.25,
+          163.875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              340.35,
+              171.1
+            ],
+            [
+              359.7,
+              171.1
+            ],
+            [
+              359.7,
+              183.05
+            ],
+            [
+              353.85,
+              183.05
+            ],
+            [
+              353.85,
+              177.6
+            ],
+            [
+              353.35,
+              177.05
+            ],
+            [
+              340.35,
+              177.05
+            ],
+            [
+              340.35,
+              171.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-puroy-s-chocolates",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "PUROY'S CHOCOLATES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.918,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          356.65,
+          177.325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              170.05,
+              132.6
+            ],
+            [
+              172.1,
+              133.1
+            ],
+            [
+              172.1,
+              141.7
+            ],
+            [
+              162.75,
+              141.7
+            ],
+            [
+              162.75,
+              123.9
+            ],
+            [
+              170.05,
+              123.9
+            ],
+            [
+              170.05,
+              132.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bellorld",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BELLORLD",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.902,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          166.913,
+          132.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.95,
+              281.5
+            ],
+            [
+              80.85,
+              283.9
+            ],
+            [
+              74.9,
+              285.2
+            ],
+            [
+              74.9,
+              272.75
+            ],
+            [
+              91.25,
+              272.75
+            ],
+            [
+              89.05,
+              277.4
+            ],
+            [
+              84.95,
+              281.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-cellicon",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CELLICON",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.89,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          80.95,
+          279.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.45,
+              165.5
+            ],
+            [
+              115.45,
+              177.45
+            ],
+            [
+              103.35,
+              177.45
+            ],
+            [
+              103.35,
+              165.5
+            ],
+            [
+              115.45,
+              165.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-fandora",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "FANDORA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.863,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          109.4,
+          171.475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.45,
+              141.95
+            ],
+            [
+              115.45,
+              153.55
+            ],
+            [
+              103.35,
+              153.55
+            ],
+            [
+              103.35,
+              141.95
+            ],
+            [
+              115.45,
+              141.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-showmcpoe",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SHOWMCPOE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.791,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          109.4,
+          147.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              361.0,
+              142.75
+            ],
+            [
+              361.0,
+              160.15
+            ],
+            [
+              353.35,
+              160.15
+            ],
+            [
+              353.35,
+              142.75
+            ],
+            [
+              361.0,
+              142.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ready-codk",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "READY CODK",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.829,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          357.175,
+          151.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.45,
+              153.9
+            ],
+            [
+              115.45,
+              165.1
+            ],
+            [
+              103.35,
+              165.1
+            ],
+            [
+              103.35,
+              153.9
+            ],
+            [
+              115.45,
+              153.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-climas-oils",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CLIMAS OILS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.885,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          109.4,
+          159.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.7,
+              214.65
+            ],
+            [
+              316.7,
+              222.3
+            ],
+            [
+              299.5,
+              222.3
+            ],
+            [
+              299.5,
+              214.65
+            ],
+            [
+              316.7,
+              214.65
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lusky-pamaoo",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LUSKY- PAMAOO",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.678,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          308.1,
+          218.475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              328.1,
+              136.0
+            ],
+            [
+              315.65,
+              136.0
+            ],
+            [
+              315.65,
+              123.9
+            ],
+            [
+              321.75,
+              123.9
+            ],
+            [
+              328.1,
+              130.25
+            ],
+            [
+              328.1,
+              136.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-pen-mo58",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "PEN MO58",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.659,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          320.288,
+          127.075
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              351.5,
+              224.25
+            ],
+            [
+              351.5,
+              230.1
+            ],
+            [
+              327.85,
+              230.1
+            ],
+            [
+              327.85,
+              224.25
+            ],
+            [
+              351.5,
+              224.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-qrcharo-tailore",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "QRCHARO TAILORE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.789,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          339.675,
+          227.175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.45,
+              188.25
+            ],
+            [
+              115.45,
+              199.55
+            ],
+            [
+              103.35,
+              199.55
+            ],
+            [
+              103.35,
+              188.25
+            ],
+            [
+              115.45,
+              188.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-hillbers-berk",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "HILLBERS &BERK",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.886,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          109.4,
+          193.9
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              162.35,
+              123.75
+            ],
+            [
+              162.35,
+              141.7
+            ],
+            [
+              155.35,
+              141.7
+            ],
+            [
+              155.35,
+              123.75
+            ],
+            [
+              162.35,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-sunglags-hvst",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SUNGLAGS HVST",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.877,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          158.85,
+          132.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.45,
+              100.6
+            ],
+            [
+              144.45,
+              112.85
+            ],
+            [
+              132.85,
+              112.85
+            ],
+            [
+              130.8,
+              108.75
+            ],
+            [
+              138.95,
+              100.6
+            ],
+            [
+              144.45,
+              100.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-jewellers",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "JEWELLERS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.956,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          139.663,
+          104.675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              155.1,
+              123.9
+            ],
+            [
+              155.1,
+              141.55
+            ],
+            [
+              147.95,
+              141.55
+            ],
+            [
+              147.95,
+              123.9
+            ],
+            [
+              155.1,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-freeoom-mobile",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "FREEOOM MOBILE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.954,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          151.525,
+          132.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.55,
+              207.1
+            ],
+            [
+              316.55,
+              214.25
+            ],
+            [
+              299.5,
+              214.25
+            ],
+            [
+              299.5,
+              207.1
+            ],
+            [
+              316.55,
+              207.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-roushedperfe",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ROUSHEDPERFE.",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.866,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          308.025,
+          210.675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              301.1,
+              171.35
+            ],
+            [
+              301.1,
+              182.65
+            ],
+            [
+              290.4,
+              182.65
+            ],
+            [
+              290.4,
+              171.35
+            ],
+            [
+              301.1,
+              171.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bailey-nelson",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BAILEY NELSON",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.924,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          295.75,
+          177.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              315.25,
+              123.75
+            ],
+            [
+              315.25,
+              136.0
+            ],
+            [
+              306.8,
+              136.0
+            ],
+            [
+              306.8,
+              123.75
+            ],
+            [
+              315.25,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-116",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": null,
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.0,
+        "source": "unlabeled",
+        "review_status": "missing",
+        "label_point": [
+          311.025,
+          129.875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.45,
+              132.75
+            ],
+            [
+              115.45,
+              141.7
+            ],
+            [
+              103.2,
+              141.7
+            ],
+            [
+              103.2,
+              132.75
+            ],
+            [
+              115.45,
+              132.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-cernno",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CERNNO",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.562,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          109.325,
+          137.225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.8,
+              149.5
+            ],
+            [
+              39.8,
+              165.75
+            ],
+            [
+              33.0,
+              165.75
+            ],
+            [
+              33.0,
+              149.5
+            ],
+            [
+              39.8,
+              149.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-madeininda",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MADEININDA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.951,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          36.4,
+          157.625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              290.15,
+              171.35
+            ],
+            [
+              290.15,
+              182.65
+            ],
+            [
+              280.4,
+              182.65
+            ],
+            [
+              280.4,
+              171.35
+            ],
+            [
+              290.15,
+              171.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-house-of-knmes",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "HOUSE OF KNMES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.938,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          285.275,
+          177.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92.3,
+              184.35
+            ],
+            [
+              92.3,
+              197.1
+            ],
+            [
+              84.75,
+              197.1
+            ],
+            [
+              84.75,
+              184.35
+            ],
+            [
+              92.3,
+              184.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lush",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LUSH",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.838,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          88.525,
+          190.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.75,
+              149.5
+            ],
+            [
+              32.75,
+              165.6
+            ],
+            [
+              26.15,
+              165.6
+            ],
+            [
+              26.15,
+              152.75
+            ],
+            [
+              29.4,
+              149.5
+            ],
+            [
+              32.75,
+              149.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-edo-jaran",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "EDO JARAN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.903,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          29.45,
+          159.175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92.3,
+              197.35
+            ],
+            [
+              92.3,
+              210.85
+            ],
+            [
+              84.75,
+              210.85
+            ],
+            [
+              84.75,
+              197.35
+            ],
+            [
+              92.3,
+              197.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-qakberry",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "QAKBERRY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.938,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          88.525,
+          204.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.45,
+              123.9
+            ],
+            [
+              115.45,
+              132.45
+            ],
+            [
+              103.2,
+              132.45
+            ],
+            [
+              103.2,
+              127.65
+            ],
+            [
+              107.0,
+              123.9
+            ],
+            [
+              115.45,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-michseu-hill",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MICHSEU HILL",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.834,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          109.325,
+          130.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.4,
+              195.8
+            ],
+            [
+              16.65,
+              197.85
+            ],
+            [
+              14.2,
+              199.3
+            ],
+            [
+              10.4,
+              195.5
+            ],
+            [
+              10.4,
+              186.15
+            ],
+            [
+              19.5,
+              186.15
+            ],
+            [
+              19.5,
+              193.2
+            ],
+            [
+              16.9,
+              194.5
+            ],
+            [
+              16.4,
+              195.8
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-a-7",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "A& 7",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.857,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          14.95,
+          189.675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              151.95,
+              100.6
+            ],
+            [
+              151.95,
+              112.95
+            ],
+            [
+              144.8,
+              112.95
+            ],
+            [
+              144.8,
+              100.6
+            ],
+            [
+              151.95,
+              100.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-kurves",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "KURVES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.989,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          148.375,
+          106.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              306.4,
+              123.9
+            ],
+            [
+              306.4,
+              136.0
+            ],
+            [
+              298.2,
+              136.0
+            ],
+            [
+              298.2,
+              123.9
+            ],
+            [
+              306.4,
+              123.9
+            ]
+          ],
+          [
+            [
+              306.0,
+              132.35
+            ],
+            [
+              305.75,
+              132.6
+            ],
+            [
+              305.75,
+              132.85
+            ],
+            [
+              306.0,
+              133.1
+            ],
+            [
+              306.3,
+              132.85
+            ],
+            [
+              306.3,
+              132.6
+            ],
+            [
+              306.0,
+              132.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-mo0s-body-stuorc",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MO0S BODY STUORC",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.711,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          302.3,
+          128.125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              111.55,
+              342.7
+            ],
+            [
+              111.55,
+              350.2
+            ],
+            [
+              99.3,
+              350.2
+            ],
+            [
+              99.3,
+              342.7
+            ],
+            [
+              111.55,
+              342.7
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-llina-kelcana",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LLINA KELCANA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.728,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          105.425,
+          346.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              91.4,
+              169.15
+            ],
+            [
+              91.4,
+              177.6
+            ],
+            [
+              81.5,
+              177.6
+            ],
+            [
+              81.5,
+              169.15
+            ],
+            [
+              91.4,
+              169.15
+            ]
+          ],
+          [
+            [
+              87.6,
+              172.65
+            ],
+            [
+              86.6,
+              173.15
+            ],
+            [
+              87.35,
+              174.7
+            ],
+            [
+              88.4,
+              173.95
+            ],
+            [
+              88.4,
+              173.15
+            ],
+            [
+              87.6,
+              172.65
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-128",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": null,
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.0,
+        "source": "unlabeled",
+        "review_status": "missing",
+        "label_point": [
+          84.147,
+          173.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              258.05,
+              123.75
+            ],
+            [
+              258.05,
+              138.6
+            ],
+            [
+              252.35,
+              138.6
+            ],
+            [
+              252.35,
+              124.15
+            ],
+            [
+              252.7,
+              123.75
+            ],
+            [
+              258.05,
+              123.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-spring",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "SPRING",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.912,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          255.2,
+          131.375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              372.7,
+              142.5
+            ],
+            [
+              372.7,
+              160.05
+            ],
+            [
+              366.85,
+              160.05
+            ],
+            [
+              366.85,
+              142.5
+            ],
+            [
+              372.7,
+              142.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-boge-bacall-hairdesign",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BOGE&BACALL HAIRDESIGN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.908,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          369.775,
+          151.275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              366.6,
+              142.6
+            ],
+            [
+              366.6,
+              160.15
+            ],
+            [
+              361.25,
+              160.15
+            ],
+            [
+              361.25,
+              142.6
+            ],
+            [
+              366.6,
+              142.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-zmismy",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ZMISMY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.661,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          363.925,
+          151.375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              374.2,
+              178.45
+            ],
+            [
+              372.6,
+              180.05
+            ],
+            [
+              372.6,
+              186.4
+            ],
+            [
+              367.65,
+              186.4
+            ],
+            [
+              367.65,
+              183.55
+            ],
+            [
+              366.35,
+              183.05
+            ],
+            [
+              366.35,
+              170.55
+            ],
+            [
+              374.2,
+              178.45
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-mr-pretzels",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "MR PRETZELS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.937,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          369.875,
+          179.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              353.6,
+              177.45
+            ],
+            [
+              353.6,
+              183.05
+            ],
+            [
+              340.35,
+              183.05
+            ],
+            [
+              340.35,
+              177.45
+            ],
+            [
+              353.6,
+              177.45
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-svneetlegs",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SVNEETLEGS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.871,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          346.975,
+          180.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.55,
+              184.35
+            ],
+            [
+              62.4,
+              184.35
+            ],
+            [
+              62.4,
+              198.4
+            ],
+            [
+              53.55,
+              189.55
+            ],
+            [
+              53.55,
+              184.35
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bq-orance-julius",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BQ/ ORANCE JULIUS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.808,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          60.188,
+          193.975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              352.95,
+              142.75
+            ],
+            [
+              352.95,
+              147.7
+            ],
+            [
+              338.5,
+              147.7
+            ],
+            [
+              338.5,
+              142.75
+            ],
+            [
+              352.95,
+              142.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-lids",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LIDS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.931,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          345.725,
+          145.225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              263.75,
+              123.9
+            ],
+            [
+              263.75,
+              138.6
+            ],
+            [
+              258.45,
+              138.6
+            ],
+            [
+              258.45,
+              123.9
+            ],
+            [
+              263.75,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-culture-craze",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CULTURE CRAZE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.97,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          261.1,
+          131.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              366.1,
+              170.3
+            ],
+            [
+              366.1,
+              183.05
+            ],
+            [
+              359.95,
+              183.05
+            ],
+            [
+              359.95,
+              170.3
+            ],
+            [
+              366.1,
+              170.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-pont-poeb8-aopapel",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "PONT&POEB8 AOPAPEL",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.731,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          363.025,
+          176.675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.75,
+              183.55
+            ],
+            [
+              19.75,
+              185.9
+            ],
+            [
+              10.4,
+              185.9
+            ],
+            [
+              10.4,
+              178.75
+            ],
+            [
+              19.75,
+              178.75
+            ],
+            [
+              19.75,
+              181.75
+            ],
+            [
+              19.0,
+              182.8
+            ],
+            [
+              19.75,
+              183.55
+            ]
+          ],
+          [
+            [
+              11.95,
+              182.5
+            ],
+            [
+              10.9,
+              182.5
+            ],
+            [
+              10.65,
+              182.8
+            ],
+            [
+              10.9,
+              183.05
+            ],
+            [
+              11.95,
+              183.05
+            ],
+            [
+              12.2,
+              182.8
+            ],
+            [
+              11.95,
+              182.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-chachis",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CHACHIS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.848,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          14.941,
+          182.125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              91.5,
+              140.4
+            ],
+            [
+              91.5,
+              145.6
+            ],
+            [
+              79.55,
+              145.6
+            ],
+            [
+              79.55,
+              140.4
+            ],
+            [
+              91.5,
+              140.4
+            ]
+          ],
+          [
+            [
+              88.15,
+              141.95
+            ],
+            [
+              87.35,
+              142.5
+            ],
+            [
+              87.35,
+              143.5
+            ],
+            [
+              88.65,
+              143.8
+            ],
+            [
+              89.2,
+              142.75
+            ],
+            [
+              88.15,
+              141.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-139",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": null,
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.0,
+        "source": "unlabeled",
+        "review_status": "missing",
+        "label_point": [
+          83.45,
+          143.125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              297.85,
+              123.9
+            ],
+            [
+              297.85,
+              136.0
+            ],
+            [
+              292.75,
+              136.0
+            ],
+            [
+              292.75,
+              123.9
+            ],
+            [
+              297.85,
+              123.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-kernele",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "KERNELE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.931,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          295.3,
+          129.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.85,
+              169.0
+            ],
+            [
+              76.85,
+              177.6
+            ],
+            [
+              69.95,
+              177.6
+            ],
+            [
+              69.95,
+              169.0
+            ],
+            [
+              76.85,
+              169.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-umii-sushi",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "UMII SUSHI",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.797,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          73.4,
+          173.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.7,
+              165.5
+            ],
+            [
+              47.3,
+              165.9
+            ],
+            [
+              40.15,
+              165.9
+            ],
+            [
+              40.15,
+              158.35
+            ],
+            [
+              47.7,
+              158.35
+            ],
+            [
+              47.7,
+              165.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-opal",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "OPAL",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.761,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          43.925,
+          161.925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.75,
+              171.75
+            ],
+            [
+              19.75,
+              178.35
+            ],
+            [
+              10.4,
+              178.35
+            ],
+            [
+              10.4,
+              171.75
+            ],
+            [
+              19.75,
+              171.75
+            ]
+          ],
+          [
+            [
+              14.8,
+              175.75
+            ],
+            [
+              12.2,
+              175.25
+            ],
+            [
+              11.45,
+              175.75
+            ],
+            [
+              14.8,
+              175.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-seling-wok",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SELING WOK",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.853,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          15.075,
+          173.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92.3,
+              256.9
+            ],
+            [
+              92.3,
+              262.6
+            ],
+            [
+              83.45,
+              262.6
+            ],
+            [
+              83.45,
+              256.9
+            ],
+            [
+              92.3,
+              256.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ice",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ICE.",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.882,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          87.875,
+          259.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              374.4,
+              178.6
+            ],
+            [
+              376.75,
+              180.45
+            ],
+            [
+              376.75,
+              186.4
+            ],
+            [
+              372.85,
+              186.4
+            ],
+            [
+              372.85,
+              180.2
+            ],
+            [
+              374.4,
+              178.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-cha",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "CHA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          374.8,
+          183.425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.0,
+              169.15
+            ],
+            [
+              81.0,
+              177.6
+            ],
+            [
+              77.2,
+              177.6
+            ],
+            [
+              77.2,
+              169.15
+            ],
+            [
+              81.0,
+              169.15
+            ]
+          ],
+          [
+            [
+              78.0,
+              173.15
+            ],
+            [
+              78.0,
+              174.2
+            ],
+            [
+              78.8,
+              174.7
+            ],
+            [
+              79.8,
+              173.95
+            ],
+            [
+              79.05,
+              172.65
+            ],
+            [
+              78.0,
+              173.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-boocter-roc-jurge-cho",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "BOOCTER ROC JURGE CHO",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          80.285,
+          173.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              108.95,
+              281.2
+            ],
+            [
+              108.95,
+              284.05
+            ],
+            [
+              103.2,
+              284.05
+            ],
+            [
+              103.2,
+              281.6
+            ],
+            [
+              103.6,
+              281.2
+            ],
+            [
+              108.95,
+              281.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-xiogk-nespresso",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "XIOGK NESPRESSO",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          106.075,
+          282.825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              223.85,
+              192.25
+            ],
+            [
+              223.85,
+              195.25
+            ],
+            [
+              218.55,
+              195.25
+            ],
+            [
+              218.55,
+              192.25
+            ],
+            [
+              223.85,
+              192.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-blenz",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "BLENZ",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          221.2,
+          193.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.55,
+              184.85
+            ],
+            [
+              109.45,
+              184.85
+            ],
+            [
+              109.05,
+              184.45
+            ],
+            [
+              109.05,
+              181.75
+            ],
+            [
+              114.55,
+              181.75
+            ],
+            [
+              114.55,
+              184.85
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-pc-hello-nvinm-pweetheas-tes",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "PC HELLO NVINM PWEETHEAS TES",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          111.8,
+          183.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              98.8,
+              170.95
+            ],
+            [
+              98.8,
+              176.4
+            ],
+            [
+              96.05,
+              176.4
+            ],
+            [
+              95.7,
+              176.0
+            ],
+            [
+              95.7,
+              170.95
+            ],
+            [
+              98.8,
+              170.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ninowaxooo-chocolates-mogilecare",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "NINOWAXOOO CHOCOLATES MOGILECARE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.741,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          97.25,
+          173.475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              342.95,
+              164.7
+            ],
+            [
+              342.95,
+              167.7
+            ],
+            [
+              337.6,
+              167.7
+            ],
+            [
+              337.6,
+              164.7
+            ],
+            [
+              342.95,
+              164.7
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-s-wowmobile-5am5",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "S WOWMOBILE 5aM5",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          340.275,
+          166.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              371.0,
+              164.7
+            ],
+            [
+              371.0,
+              167.55
+            ],
+            [
+              365.3,
+              167.55
+            ],
+            [
+              365.3,
+              165.1
+            ],
+            [
+              365.7,
+              164.7
+            ],
+            [
+              371.0,
+              164.7
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-bclottery",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "BCLOTTERY",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          368.15,
+          166.325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.65,
+              122.85
+            ],
+            [
+              65.65,
+              133.1
+            ],
+            [
+              65.65,
+              133.15
+            ],
+            [
+              65.65,
+              145.75
+            ],
+            [
+              33.3,
+              145.75
+            ],
+            [
+              22.5,
+              134.95
+            ],
+            [
+              40.1,
+              117.35
+            ],
+            [
+              50.55,
+              127.85
+            ],
+            [
+              55.65,
+              122.85
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-153",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": null,
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.0,
+        "source": "unlabeled",
+        "review_status": "missing",
+        "label_point": [
+          45.032,
+          130.475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.95,
+              103.95
+            ],
+            [
+              91.5,
+              87.35
+            ],
+            [
+              91.5,
+              123.4
+            ],
+            [
+              73.65,
+              123.4
+            ],
+            [
+              64.25,
+              114.45
+            ],
+            [
+              64.25,
+              114.4
+            ],
+            [
+              74.95,
+              103.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-ardene",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ARDENE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          80.55,
+          109.175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              91.5,
+              123.4
+            ],
+            [
+              91.5,
+              133.1
+            ],
+            [
+              65.65,
+              133.1
+            ],
+            [
+              55.65,
+              122.85
+            ],
+            [
+              64.25,
+              114.45
+            ],
+            [
+              73.65,
+              123.4
+            ],
+            [
+              91.5,
+              123.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-spencer-gifts",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SPENCER GIFTS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          76.209,
+          128.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.45,
+              189.8
+            ],
+            [
+              62.55,
+              198.9
+            ],
+            [
+              62.55,
+              198.55
+            ],
+            [
+              67.4,
+              203.5
+            ],
+            [
+              79.1,
+              215.45
+            ],
+            [
+              68.95,
+              224.15
+            ],
+            [
+              49.65,
+              205.1
+            ],
+            [
+              43.85,
+              199.35
+            ],
+            [
+              53.45,
+              189.8
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-rogers-mreless",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ROGERS MRELESS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.942,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          64.463,
+          210.275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92.3,
+              242.85
+            ],
+            [
+              53.55,
+              242.85
+            ],
+            [
+              53.55,
+              227.25
+            ],
+            [
+              65.3,
+              227.25
+            ],
+            [
+              68.5,
+              232.15
+            ],
+            [
+              92.3,
+              232.15
+            ],
+            [
+              92.3,
+              242.85
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-zumaez",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "ZUMAEZ",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.858,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          72.925,
+          237.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.35,
+              211.0
+            ],
+            [
+              92.3,
+              211.0
+            ],
+            [
+              92.3,
+              232.15
+            ],
+            [
+              68.5,
+              232.15
+            ],
+            [
+              65.3,
+              227.25
+            ],
+            [
+              68.95,
+              224.15
+            ],
+            [
+              79.1,
+              215.45
+            ],
+            [
+              79.15,
+              215.45
+            ],
+            [
+              84.35,
+              211.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-kiokkiand",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "KIOKKIAND",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.985,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          83.163,
+          219.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              69.6,
+              197.8
+            ],
+            [
+              69.6,
+              184.2
+            ],
+            [
+              78.5,
+              184.2
+            ],
+            [
+              79.1,
+              215.45
+            ],
+            [
+              67.4,
+              203.5
+            ],
+            [
+              69.6,
+              197.8
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-gamestop",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "GAMESTOP",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.881,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          73.658,
+          200.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.5,
+              184.2
+            ],
+            [
+              84.35,
+              184.2
+            ],
+            [
+              84.35,
+              211.0
+            ],
+            [
+              79.15,
+              215.45
+            ],
+            [
+              79.1,
+              215.45
+            ],
+            [
+              78.5,
+              184.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-tgainy-gung",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "TGAINY GUNG",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.844,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          81.554,
+          197.6
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              62.55,
+              198.55
+            ],
+            [
+              62.55,
+              184.2
+            ],
+            [
+              69.6,
+              184.2
+            ],
+            [
+              69.6,
+              197.8
+            ],
+            [
+              67.4,
+              203.5
+            ],
+            [
+              62.55,
+              198.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-shefielo-express",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "SHEFIELO EXPRESS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.845,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          66.075,
+          191.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              40.65,
+              214.3
+            ],
+            [
+              34.75,
+              208.45
+            ],
+            [
+              43.85,
+              199.35
+            ],
+            [
+              49.65,
+              205.1
+            ],
+            [
+              40.65,
+              214.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-happy-slce",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "HAPPY SLCE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.887,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          42.218,
+          206.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              316.7,
+              222.55
+            ],
+            [
+              316.7,
+              229.85
+            ],
+            [
+              280.8,
+              229.85
+            ],
+            [
+              280.4,
+              222.55
+            ],
+            [
+              316.7,
+              222.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-loadzatovz",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "inline",
+        "name": "LOADZATOVZ",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 3.2,
+        "confidence": 0.902,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          298.65,
+          226.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.4,
+              226.8
+            ],
+            [
+              100.4,
+              230.35
+            ],
+            [
+              94.95,
+              230.35
+            ],
+            [
+              94.95,
+              226.8
+            ],
+            [
+              100.4,
+              226.8
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-midwest-gift-shop",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "MIDWEST GIFT SHOP",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          97.675,
+          228.575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              136.05,
+              116.9
+            ],
+            [
+              136.05,
+              120.7
+            ],
+            [
+              130.15,
+              120.55
+            ],
+            [
+              130.15,
+              116.9
+            ],
+            [
+              136.05,
+              116.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-telus-koodo-mobile",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "TELUS KOODO MOBILE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          133.1,
+          118.725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.75,
+              191.2
+            ],
+            [
+              100.75,
+              194.6
+            ],
+            [
+              95.1,
+              194.6
+            ],
+            [
+              95.1,
+              191.2
+            ],
+            [
+              100.75,
+              191.2
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-nninmowaxdom-glarc-phantom",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "NNINMOWAXDOM GLARC PHANTOM",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          97.925,
+          192.9
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              329.1,
+              176.1
+            ],
+            [
+              329.1,
+              182.05
+            ],
+            [
+              325.7,
+              182.05
+            ],
+            [
+              325.7,
+              176.1
+            ],
+            [
+              329.1,
+              176.1
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-santa",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "SANTA",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          327.4,
+          179.075
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              107.75,
+              105.45
+            ],
+            [
+              107.75,
+              108.9
+            ],
+            [
+              101.95,
+              108.9
+            ],
+            [
+              101.95,
+              105.45
+            ],
+            [
+              107.75,
+              105.45
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-calendar-club",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "CALENDAR CLUB",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          104.85,
+          107.175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              91.5,
+              289.65
+            ],
+            [
+              91.5,
+              293.15
+            ],
+            [
+              85.2,
+              293.15
+            ],
+            [
+              85.2,
+              289.65
+            ],
+            [
+              91.5,
+              289.65
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-community-kiosk",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "COMMUNITY KIOSK",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 1.0,
+        "source": "manual_override",
+        "review_status": "verified",
+        "label_point": [
+          88.35,
+          291.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              217.65,
+              115.9
+            ],
+            [
+              217.65,
+              119.05
+            ],
+            [
+              211.35,
+              119.05
+            ],
+            [
+              211.35,
+              115.9
+            ],
+            [
+              217.65,
+              115.9
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-eorcn",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "EORCN",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.699,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          214.5,
+          117.475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              334.8,
+              117.3
+            ],
+            [
+              334.8,
+              123.0
+            ],
+            [
+              330.9,
+              123.0
+            ],
+            [
+              330.9,
+              117.3
+            ],
+            [
+              334.8,
+              117.3
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-dfe",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "DFE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.954,
+        "source": "ocr",
+        "review_status": "confident",
+        "label_point": [
+          332.85,
+          120.15
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              301.85,
+              117.15
+            ],
+            [
+              301.85,
+              120.5
+            ],
+            [
+              295.6,
+              120.5
+            ],
+            [
+              295.6,
+              117.15
+            ],
+            [
+              301.85,
+              117.15
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-rlsoo",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "RLSOO",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.699,
+        "source": "ocr",
+        "review_status": "needs_review",
+        "label_point": [
+          298.725,
+          118.825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              336.05,
+              144.75
+            ],
+            [
+              336.05,
+              151.55
+            ],
+            [
+              330.9,
+              151.55
+            ],
+            [
+              330.9,
+              144.75
+            ],
+            [
+              336.05,
+              144.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-sarets-zanan-vaatch-zone",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "SARETS ZANAN VAATCH ZONE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.728,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          333.475,
+          148.15
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              335.35,
+              153.5
+            ],
+            [
+              335.35,
+              160.05
+            ],
+            [
+              331.6,
+              160.05
+            ],
+            [
+              331.6,
+              153.5
+            ],
+            [
+              335.35,
+              153.5
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-sadlts-wowmobile",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "SADLTS WOWMOBILE",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          333.475,
+          156.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              324.0,
+              196.65
+            ],
+            [
+              324.0,
+              202.65
+            ],
+            [
+              320.65,
+              202.65
+            ],
+            [
+              320.65,
+              196.65
+            ],
+            [
+              324.0,
+              196.65
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-royal-lepage-etoe-alzed-aents",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "ROYAL LEPAGE ETOE ALZED AENTS",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.75,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          322.325,
+          199.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              101.15,
+              261.45
+            ],
+            [
+              101.15,
+              265.0
+            ],
+            [
+              95.1,
+              265.0
+            ],
+            [
+              95.1,
+              261.45
+            ],
+            [
+              101.15,
+              261.45
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "unit-fio",
+        "feature_type": "unit",
+        "level_id": "orchard-park-l1",
+        "ordinal": 0,
+        "category": "kiosk",
+        "name": "FIO",
+        "aliases": [],
+        "parent_unit_id": null,
+        "height_m": 1.6,
+        "confidence": 0.707,
+        "source": "nearby_label",
+        "review_status": "needs_review",
+        "label_point": [
+          98.125,
+          263.225
+        ]
+      }
+    }
+  ]
+}

@@ -68,6 +68,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** `sknw` represents bent/45° corridors as single edges with pixel polylines and kiosk islands as parallel multi-edges, whereas `routing_graph.json` stores straight-line node-to-node edges without waypoints. Pruning dead-end twigs on the topological `MultiGraph` first (with protection for real doorway/entrance/amenity stubs) measures full twig lengths accurately and preserves both sides of kiosk loops; Douglas-Peucker simplifying surviving polylines into intermediate `corridor` nodes keeps routes inside angled hallways without cutting across stores.
 - **Trade-off:** Introduces extra intermediate `corridor` nodes along curves/bends while keeping client-side A* fast, exact in Euclidean meters, and geometrically faithful.
 
+### D-17: Export-time primary-component filtering vs. strict bundle validation
+- **Why:** `viewer/src/types/schema.ts` requires non-null `graph_node_id` on every exported opening/amenity, and `docs/schema.md` §4 requires all indoor graph nodes to sit in one connected component. Filtering out stray detached corridor pockets and unsnapped markers during Stage 5 export (with warnings) guarantees the web viewer receives a clean, 100% reachable bundle, while `maplift validate` still treats any disconnected `opening`, `entrance`, or `amenity` node in serialized JSON as a hard error.
+- **Trade-off:** Rare isolated pockets are dropped from the exported graph instead of breaking validation; exterior-only units remain in `unit.geojson` with a warning so they are still searchable/visible in 3D without fake indoor routes.
+
 ---
 
 ## Template for New Entries

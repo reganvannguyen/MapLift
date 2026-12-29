@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from maplift.stages.stage2_vectorize import PixelMetricTransform, Stage2Output
     from maplift.stages.stage3_labels import Stage3Output
     from maplift.stages.stage4_graph import Stage4Output
+    from maplift.validate import ValidationReport
 
 HEADER_HEIGHT = 76
 CORRIDOR_TINT_BGR = (235, 215, 180)
@@ -558,6 +559,337 @@ def render_stage4_debug(
     out_path = out_dir / debug_filename(
         stage4_output.level_id,
         "04_skeleton_and_doors.png",
+        multi_level=multi_level,
+    )
+    cv2.imwrite(str(out_path), out_img)
+    return out_path
+
+
+def _pick_sample_route_pairs(
+    nx_graph,
+    openings: list[dict],
+    units: list[dict],
+    amenities: list[dict],
+    node_pos: dict[str, tuple[float, float]],
+) -> list[tuple[str, str, str]]:
+    """Select up to 4 diverse smoke-test route pairs (src_node, dst_node, label)."""
+    import math
+
+    def _dist(a: str, b: str) -> float:
+        ax, ay = node_pos[a]
+        bx, by = node_pos[b]
+        return math.hypot(bx - ax, by - ay)
+
+    pairs: list[tuple[str, str, str]] = []
+    used: set[frozenset[str]] = set()
+
+    def _add(a: str, b: str, label: str) -> None:
+        if a == b or a not in node_pos or b not in node_pos:
+            return
+        key = frozenset((a, b))
+        if key in used:
+            return
+        if nx_graph.has_node(a) and nx_graph.has_node(b):
+            used.add(key)
+            pairs.append((a, b, label))
+
+    entrances = [
+        o for o in openings if o.get("properties", {}).get("category") == "entrance"
+    ]
+    ent_nodes = [
+        o["properties"]["graph_node_id"]
+        for o in entrances
+        if o["properties"].get("graph_node_id") in node_pos
+    ]
+    # 1. Farthest pair of entrances.
+    if len(ent_nodes) >= 2:
+        best = max(
+            (
+                (_dist(ent_nodes[i], ent_nodes[j]), ent_nodes[i], ent_nodes[j])
+                for i in range(len(ent_nodes))
+                for j in range(i + 1, len(ent_nodes))
+            ),
+            key=lambda item: item[0],
+        )
+        _add(best[1], best[2], "Entrance -> Entrance")
+
+    # Anchor unit openings sorted by unit area descending.
+    from shapely.geometry import shape
+
+    unit_area: dict[str, float] = {}
+    unit_name: dict[str, str] = {}
+    unit_cat: dict[str, str] = {}
+    for feat in units:
+        props = feat.get("properties", {})
+        uid = props.get("id")
+        if uid:
+            unit_area[uid] = float(shape(feat["geometry"]).area)
+            unit_name[uid] = props.get("name") or uid
+            unit_cat[uid] = props.get("category") or ""
+
+    anchor_openings: list[tuple[float, str, str]] = []
+    for o in openings:
+        props = o.get("properties", {})
+        uid = props.get("unit_id")
+        gnid = props.get("graph_node_id")
+        if uid and gnid in node_pos and unit_cat.get(uid) == "anchor":
+            anchor_openings.append((unit_area.get(uid, 0.0), gnid, unit_name.get(uid, uid)))
+    anchor_openings.sort(key=lambda item: item[0], reverse=True)
+
+    # 2. Entrance -> farthest top anchor.
+    if ent_nodes and anchor_openings:
+        top_anchors = anchor_openings[:6]
+        best = max(
+            ((_dist(ent_nodes[0], a_nid), ent_nodes[0], a_nid, a_name) for _, a_nid, a_name in top_anchors),
+            key=lambda item: item[0],
+        )
+        _add(best[1], best[2], f"Entrance -> {best[3][:12]}")
+
+    # 3. Two distinct top anchors farthest apart.
+    if len(anchor_openings) >= 2:
+        top = anchor_openings[:8]
+        best_a = max(
+            (
+                (_dist(top[i][1], top[j][1]), top[i][1], top[j][1], top[i][2], top[j][2])
+                for i in range(len(top))
+                for j in range(i + 1, len(top))
+                if top[i][2] != top[j][2]
+            ),
+            key=lambda item: item[0],
+            default=None,
+        )
+        if best_a is not None:
+            _add(best_a[1], best_a[2], f"{best_a[3][:10]} -> {best_a[4][:10]}")
+
+    # 4. Anchor/entrance -> amenity.
+    amen_nodes = [
+        a["properties"]["graph_node_id"]
+        for a in amenities
+        if a.get("properties", {}).get("graph_node_id") in node_pos
+    ]
+    if amen_nodes and (ent_nodes or anchor_openings):
+        origin = ent_nodes[-1] if ent_nodes else anchor_openings[0][1]
+        far_amen = max(amen_nodes, key=lambda nid: _dist(origin, nid))
+        _add(origin, far_amen, "Amenity route")
+
+    return pairs[:4]
+
+
+def render_stage5_debug(
+    bundle_dir: Path,
+    source_image_bgr: np.ndarray,
+    *,
+    level_id: str,
+    data_dir: Path = DEFAULT_DATA_DIR,
+    multi_level: bool = False,
+    validation_report: ValidationReport | None = None,
+) -> Path:
+    """Render ``05_routing_validation.png`` showing exported GeoJSON layers and A* smoke-test paths."""
+    import json
+    import math
+
+    import networkx as nx
+    from shapely.geometry import shape
+
+    from maplift.stages.stage2_vectorize import PixelMetricTransform
+
+    manifest = json.loads((bundle_dir / "manifest.json").read_text(encoding="utf-8"))
+    files_map = manifest["files"]
+    level_fc = json.loads((bundle_dir / files_map["level"]).read_text(encoding="utf-8"))
+    unit_fc = json.loads((bundle_dir / files_map["unit"]).read_text(encoding="utf-8"))
+    opening_fc = json.loads((bundle_dir / files_map["opening"]).read_text(encoding="utf-8"))
+    amenity_fc = json.loads((bundle_dir / files_map["amenity"]).read_text(encoding="utf-8"))
+    graph_raw = json.loads((bundle_dir / files_map["routing_graph"]).read_text(encoding="utf-8"))
+
+    venue_id = manifest["venue_id"]
+    out_dir = data_dir / "debug" / venue_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    height, width = source_image_bgr.shape[:2]
+    tf = PixelMetricTransform(
+        image_height=height,
+        image_width=width,
+        meters_per_pixel=float(manifest["meters_per_pixel"]),
+    )
+    canvas = np.clip(
+        source_image_bgr.astype(np.float32) * 0.22 + 255.0 * 0.78,
+        0,
+        255,
+    ).astype(np.uint8)
+
+    # Walkable corridor layer.
+    for feat in level_fc.get("features", []):
+        props = feat.get("properties", {})
+        if props.get("id") != level_id:
+            continue
+        walkable_raw = props.get("walkable_area")
+        if walkable_raw and walkable_raw.get("coordinates"):
+            w_geom = shape(walkable_raw)
+            if isinstance(w_geom, (Polygon, MultiPolygon)):
+                draw_polygonal_px(
+                    canvas,
+                    w_geom,
+                    tf,
+                    stroke_bgr=(205, 185, 155),
+                    fill_bgr=(240, 226, 200),
+                    fill_alpha=0.25,
+                    thickness=1,
+                )
+
+    level_units = [
+        f for f in unit_fc.get("features", []) if f.get("properties", {}).get("level_id") == level_id
+    ]
+    level_openings = [
+        f
+        for f in opening_fc.get("features", [])
+        if f.get("properties", {}).get("level_id") == level_id
+    ]
+    level_amenities = [
+        f
+        for f in amenity_fc.get("features", [])
+        if f.get("properties", {}).get("level_id") == level_id
+    ]
+
+    for feat in level_units:
+        u_geom = shape(feat["geometry"])
+        if isinstance(u_geom, (Polygon, MultiPolygon)):
+            draw_polygonal_px(
+                canvas,
+                u_geom,
+                tf,
+                stroke_bgr=(148, 156, 166),
+                fill_bgr=(215, 222, 230),
+                fill_alpha=0.18,
+                thickness=1,
+            )
+
+    # Build NetworkX graph for A* smoke-test routes.
+    nx_graph = nx.Graph()
+    node_pos: dict[str, tuple[float, float]] = {}
+    node_px: dict[str, tuple[int, int]] = {}
+    for node in graph_raw.get("nodes", []):
+        if node.get("level_id") != level_id:
+            continue
+        nid = node["id"]
+        x, y = float(node["x"]), float(node["y"])
+        nx_graph.add_node(nid, x=x, y=y, kind=node.get("kind"))
+        node_pos[nid] = (x, y)
+        px, py = tf.m_to_px(x, y)
+        node_px[nid] = (round(px), round(py))
+
+    for edge in graph_raw.get("edges", []):
+        src, dst = edge["source"], edge["target"]
+        if src in node_pos and dst in node_pos:
+            nx_graph.add_edge(src, dst, weight=float(edge["weight_m"]), kind=edge.get("kind"))
+
+    # Draw underlying exported corridor graph softly.
+    for src, dst, data in nx_graph.edges(data=True):
+        if data.get("kind") == "corridor":
+            cv2.line(canvas, node_px[src], node_px[dst], (200, 180, 150), 1, cv2.LINE_AA)
+
+    def _heuristic(a: str, b: str) -> float:
+        ax, ay = node_pos[a]
+        bx, by = node_pos[b]
+        return math.hypot(bx - ax, by - ay)
+
+    route_colors = [
+        (190, 45, 195),  # magenta
+        (55, 160, 45),   # emerald
+        (215, 95, 20),   # royal blue
+        (35, 85, 225),   # orange-red
+    ]
+    route_pairs = _pick_sample_route_pairs(
+        nx_graph, level_openings, level_units, level_amenities, node_pos
+    )
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    legend: list[tuple[str, tuple[int, int, int]]] = []
+    drawn_routes = 0
+
+    # Solve all candidate routes first, then draw longest -> shortest so overlapping
+    # shorter routes remain clearly visible on top instead of hidden underneath.
+    solved_routes: list[tuple[float, list[str], str, tuple[int, int, int]]] = []
+    for idx, (src, dst, label) in enumerate(route_pairs):
+        if not nx.has_path(nx_graph, src, dst):
+            continue
+        path = nx.astar_path(nx_graph, src, dst, heuristic=_heuristic, weight="weight")
+        dist_m = float(nx.path_weight(nx_graph, path, weight="weight"))
+        solved_routes.append((dist_m, path, label, route_colors[idx % len(route_colors)]))
+    solved_routes.sort(key=lambda item: item[0], reverse=True)
+
+    for idx, (dist_m, path, label, color) in enumerate(solved_routes):
+        pts = np.array([node_px[nid] for nid in path], dtype=np.int32)
+        stroke_w = max(3, 6 - idx)
+        # White halo under bold colored route ribbon for crisp contrast.
+        cv2.polylines(
+            canvas,
+            [pts],
+            isClosed=False,
+            color=(255, 255, 255),
+            thickness=stroke_w + 3,
+            lineType=cv2.LINE_AA,
+        )
+        cv2.polylines(
+            canvas,
+            [pts],
+            isClosed=False,
+            color=color,
+            thickness=stroke_w,
+            lineType=cv2.LINE_AA,
+        )
+
+        src, dst = path[0], path[-1]
+        for end_nid in (src, dst):
+            ex, ey = node_px[end_nid]
+            cv2.circle(canvas, (ex, ey), 7, color, thickness=-1, lineType=cv2.LINE_AA)
+            cv2.circle(canvas, (ex, ey), 7, (255, 255, 255), thickness=2, lineType=cv2.LINE_AA)
+
+        anchor_idx = min(len(path) - 1, max(1, int(len(path) * (0.25 + 0.2 * idx))))
+        mid_pt = node_px[path[anchor_idx]]
+        badge = f"{dist_m:.0f} m"
+        (tw, th), _ = cv2.getTextSize(badge, font, 0.44, 1)
+        bx = max(4, min(width - tw - 12, mid_pt[0] - tw // 2))
+        by = max(th + 8, min(height - 8, mid_pt[1] - 8))
+        cv2.rectangle(canvas, (bx - 4, by - th - 4), (bx + tw + 4, by + 4), color, thickness=-1)
+        cv2.rectangle(
+            canvas,
+            (bx - 4, by - th - 4),
+            (bx + tw + 4, by + 4),
+            (255, 255, 255),
+            thickness=1,
+        )
+        cv2.putText(canvas, badge, (bx, by), font, 0.44, (255, 255, 255), 1, cv2.LINE_AA)
+
+        short_label = (
+            f"{label} ({dist_m:.0f}m)" if len(label) <= 18 else f"Route {idx + 1} ({dist_m:.0f}m)"
+        )
+        legend.append((short_label, color))
+        drawn_routes += 1
+
+    # Compute bundle size from viewer files.
+    bundle_bytes = sum(
+        (bundle_dir / name).stat().st_size
+        for name in ["manifest.json", *files_map.values()]
+        if (bundle_dir / name).is_file()
+    )
+    bundle_kb = round(bundle_bytes / 1024.0, 1)
+    status_str = "VALID"
+    if validation_report is not None and not validation_report.ok:
+        status_str = f"{len(validation_report.errors)} ERRORS"
+
+    subtitle = (
+        f"bundle: {bundle_kb:.1f} KB | "
+        f"{len(level_units)} units, {len(level_openings)} openings, {len(level_amenities)} amenities | "
+        f"A* routes: {drawn_routes} | status: {status_str}"
+    )
+    out_img = add_header_banner(
+        canvas,
+        title=f"Stage 5: Export & A* Routing Validation - {venue_id} ({level_id})",
+        subtitle=subtitle,
+        legend_items=legend[:4],
+    )
+    out_path = out_dir / debug_filename(
+        level_id,
+        "05_routing_validation.png",
         multi_level=multi_level,
     )
     cv2.imwrite(str(out_path), out_img)
