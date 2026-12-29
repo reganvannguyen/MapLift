@@ -56,6 +56,14 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Filling pixels outside each unit polygon with its own median interior color prevents neighboring text from bleeding across ~1px dividers without creating harsh black/white borders for DBNet. Capping cubic upscaling (`min(3.0, 220 / short_side)`) keeps tiny 6–10px shops crisp while finishing all 155 Orchard Park units in ~39s on CPU (`75.5%` confident / `18.7%` review / `5.8%` missing). Adding a `1.08×` tie-break bias for `0°` on non-vertical crops avoids `90°` reversing multi-line store names (e.g., `"PLANET URBAN"` → `"URBAN PLANET"`).
 - **Trade-off:** Units whose Stage 1 polygon merged multiple adjacent storefronts (or contain stylized logos) still route to the HITL review queue in Issues #8–#9 rather than adding brittle text-splitting heuristics.
 
+### D-14: Pixel-space `split_lines` polylines & `added_units` polygons (+ selective re-OCR)
+- **Why:** Thin anti-aliased dividers or 1 px corner leaks occasionally merge adjacent inline stores into one polygon (e.g., Orchard Park's 8-store Zumiez/Cora/Rogers/GameStop cluster), while tiny center-aisle kiosks (e.g., Phantom Guard) can fall below Stage 1's minimum area. Saving raw pixel-space `split_lines` and `added_units` in `overrides.yaml` completes bidirectional HITL geometry repair (`merge_into` + `split_lines` + `added_units`) without brittle raster edits, and running noded `polygonize` + appending `added_units` in Stage 3 keeps every fix repeatable across CV re-runs.
+- **Trade-off:** Selective re-OCR runs only on newly split pieces or unnamed added units (lazy-loaded only when needed), adding a brief pause on wall/unnamed-store saves while keeping normal label and named-kiosk saves instant.
+
+### D-15: Stage 1 logo-hole fix & spatial-keyed `fill_holes` HITL overrides
+- **Why:** In Stage 1, building `all_pure` before filtering `min_unit_area_px` let sub-threshold logo letter specks block `_fill_component_holes()`, punching ~35 tiny donut holes into anchors (e.g., Leon's, Best Buy, Indigo, Sport Chek), while large hollow letters (Sport Chek's `O`) became fake nested units of the same color cluster. Restricting `all_pure` to surviving units, absorbing tiny same-color enclosed islands (`<= 800 px`, `<= 10%` of parent area, `>= 75%` surrounded), and adding `fill_holes` pixel-anchor overrides (with click-to-erase, Box Wipe Holes, and auto-healing enclosed units in the review UI) handles both automatic cleanup and future arbitrary floorplans.
+- **Trade-off:** Real inset kiosks inside an anchor are preserved as long as they differ in color cluster or exceed the tiny-island ratio/area cap; any rare ambiguous hole can still be filled or restored cleanly via `overrides.yaml`.
+
 ---
 
 ## Template for New Entries

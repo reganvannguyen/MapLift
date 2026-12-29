@@ -1,0 +1,4282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MapLift — HITL Review & Scale Calibration</title>
+  <style>
+    :root {
+      --bg: #f3f2ee;
+      --panel: #ffffff;
+      --border: #d4d8df;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --green: #2d9137;
+      --amber: #e18c14;
+      --red: #d03732;
+      --blue: #1e6ec3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+    .brand { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; margin-right: 4px; }
+    .metrics { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .conf-bar {
+      width: 136px;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      flex-shrink: 0;
+    }
+    .conf-seg { height: 100%; transition: width 180ms ease; }
+    .conf-seg.green { background: var(--green); }
+    .conf-seg.amber { background: var(--amber); }
+    .conf-seg.red { background: var(--red); }
+    .conf-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stat-item { display: inline-flex; align-items: center; gap: 4px; }
+    .stat-item b { color: var(--text); font-weight: 600; }
+    .stat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .stat-dot.green { background: var(--green); }
+    .stat-dot.amber { background: var(--amber); }
+    .stat-dot.red { background: var(--red); }
+    .stat-dot.blue { background: var(--blue); }
+    .stat-dot.grey { background: #94a3b8; }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: #334155;
+      white-space: nowrap;
+    }
+    .badge.green { background: #ecfdf3; color: #166534; border-color: #bbf7d0; }
+    .badge.amber { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .badge.red { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .badge.blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .spacer { flex: 1; }
+    .btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: #1d4ed8; }
+    .btn.verify { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn.verify:hover { background: #185aa1; border-color: #185aa1; }
+    .btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .btn.warn { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .btn.icon-btn {
+      padding: 3px 8px;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+    .left-sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      transition: width 180ms ease;
+      overflow: hidden;
+    }
+    .left-sidebar.collapsed {
+      width: 28px;
+    }
+    .sidebar-rail {
+      display: none;
+      width: 28px;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 10px;
+      border: none;
+      background: #fafbfc;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sidebar-rail:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .rail-arrow { font-size: 13px; font-weight: 700; line-height: 1; }
+    .rail-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sidebar-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      width: 280px;
+    }
+    .sidebar-pane {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .edit-sidebar-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .left-sidebar.collapsed .sidebar-rail { display: flex; }
+    .left-sidebar.collapsed .sidebar-content { display: none; }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .filter-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.1s, border-color 0.1s;
+    }
+    .filter-chip:hover { background: #f1f5f9; }
+    .filter-chip.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+    .chip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .chip-count {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+      font-size: 11px;
+    }
+    .filter-chip.active .chip-count { opacity: 0.9; }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .sidebar-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #fafbfc;
+      flex-shrink: 0;
+    }
+    .sidebar-controls input[type="text"],
+    .sidebar-controls select {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .store-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .store-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-left: 4px solid #94a3b8;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font-size: 12px;
+      font-family: inherit;
+      transition: filter 0.1s, box-shadow 0.1s;
+    }
+    .store-row:hover { filter: brightness(0.97); }
+    .store-row.active {
+      outline: 2px solid #0f172a;
+      outline-offset: -1px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10);
+    }
+    .store-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: #94a3b8;
+    }
+    .store-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .store-meta {
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .store-row.status-confident {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-left-color: #2d9137;
+    }
+    .store-row.status-confident .store-dot { background: #2d9137; }
+    .store-row.status-confident .store-meta { color: #166534; }
+    .store-row.status-needs_review {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-color: #e18c14;
+    }
+    .store-row.status-needs_review .store-dot { background: #e18c14; }
+    .store-row.status-needs_review .store-meta { color: #92400e; }
+    .store-row.status-missing {
+      background: #fef2f2;
+      border-color: #fecaca;
+      border-left-color: #d03732;
+    }
+    .store-row.status-missing .store-dot { background: #d03732; }
+    .store-row.status-missing .store-meta { color: #991b1b; }
+    .store-row.status-verified {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      border-left-color: #1e6ec3;
+    }
+    .store-row.status-verified .store-dot { background: #1e6ec3; }
+    .store-row.status-verified .store-meta { color: #1d4ed8; }
+    .store-row.status-ignored {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      border-left-color: #94a3b8;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .store-row.status-ignored .store-dot { background: #94a3b8; }
+    .store-row.status-ignored .store-meta { color: #64748b; }
+    .viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #eae8e1;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .viewport.dragging { cursor: grabbing; }
+    .viewport.ruler-active { cursor: crosshair; }
+    .viewport.edit-wall { cursor: crosshair; }
+    .viewport.edit-store { cursor: crosshair; }
+    .viewport.edit-pin { cursor: crosshair; }
+    .viewport.edit-remove { cursor: pointer; }
+    .viewport.edit-merge { cursor: crosshair; }
+    .viewport.ruler-active.dragging,
+    .viewport.edit-wall.dragging,
+    .viewport.edit-store.dragging,
+    .viewport.edit-pin.dragging,
+    .viewport.edit-remove.dragging,
+    .viewport.edit-merge.dragging { cursor: grabbing; }
+    .viewport.edit-wall .unit-poly:hover,
+    .viewport.edit-store .unit-poly:hover,
+    .viewport.edit-pin .unit-poly:hover { fill-opacity: 0.18 !important; }
+    .viewport.edit-remove .unit-poly:hover {
+      fill: #fca5a5 !important;
+      fill-opacity: 0.45 !important;
+      stroke: #dc2626 !important;
+      stroke-width: 3 !important;
+      stroke-dasharray: none !important;
+    }
+    .viewport.edit-remove.remove-box .unit-poly:hover,
+    .viewport.edit-remove.remove-box .marker-hit:hover {
+      fill: inherit;
+      fill-opacity: inherit;
+      stroke: inherit;
+      stroke-width: inherit;
+      stroke-dasharray: inherit;
+    }
+    .hole-hit {
+      fill: #f43f5e;
+      fill-opacity: 0.22;
+      stroke: #be123c;
+      stroke-width: 1.8;
+      stroke-dasharray: 3,2;
+      cursor: pointer;
+    }
+    .hole-hit:hover {
+      fill: #e11d48;
+      fill-opacity: 0.65;
+      stroke: #881337;
+      stroke-width: 2.8;
+      stroke-dasharray: none;
+    }
+    .viewport.edit-remove.remove-box .hole-hit {
+      pointer-events: none;
+    }
+    .viewport.edit-remove.remove-box { cursor: crosshair; }
+    .viewport.edit-remove .marker-hit:hover {
+      stroke: #dc2626 !important;
+      stroke-width: 3.5 !important;
+      fill-opacity: 0.7 !important;
+    }
+    .viewport.edit-merge .unit-poly:hover {
+      fill-opacity: 0.36 !important;
+      stroke: #d97706 !important;
+      stroke-width: 2.8 !important;
+    }
+    .wall-group.removable,
+    .pin-group.removable,
+    .added-store-group.removable { cursor: pointer; }
+    .wall-group.removable:hover .wall-vis {
+      stroke: #dc2626 !important;
+      stroke-width: 5 !important;
+      stroke-dasharray: none !important;
+    }
+    .pin-group.removable:hover .pin-shape {
+      stroke: #dc2626 !important;
+      stroke-width: 3.5 !important;
+      fill: #ef4444 !important;
+    }
+    .added-store-group.removable:hover .added-store-shape {
+      fill: #fca5a5 !important;
+      fill-opacity: 0.5 !important;
+      stroke: #dc2626 !important;
+      stroke-width: 3 !important;
+      stroke-dasharray: none !important;
+    }
+    .angle-badge {
+      position: absolute;
+      pointer-events: none;
+      z-index: 35;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: #1e293b;
+      color: #f8fafc;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+      display: none;
+      white-space: nowrap;
+    }
+    .angle-badge.snapped {
+      background: #2563eb;
+      color: #fff;
+    }
+    .edit-section { margin-bottom: 10px; }
+    .edit-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .edit-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .edit-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .btn.danger-tool {
+      width: 100%;
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .btn.danger-tool:hover { background: #fee2e2; }
+    .btn.danger-tool.active {
+      background: #b91c1c;
+      color: #fff;
+      border-color: #991b1b;
+    }
+    .tool-options-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .staged-section {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .snap-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .snap-toggle input { width: auto; margin: 0; }
+    .staged-list-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 6px;
+      flex: 1;
+      min-height: 80px;
+      overflow-y: auto;
+    }
+    .wall-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 0;
+    }
+    .wall-list:empty { display: none; }
+    .wall-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #881337;
+    }
+    .pin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid #bbf7d0;
+      background: #ecfdf3;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #166534;
+    }
+    .ignored-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .merge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #92400e;
+    }
+    .hole-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid #ddd6fe;
+      background: #f5f3ff;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #5b21b6;
+    }
+    .shape-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .added-editor {
+      border: 1px solid #93c5fd;
+      background: #eff6ff;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+    .store-added-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #1e40af;
+    }
+    .staged-item-label {
+      cursor: pointer;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      font-weight: 500;
+    }
+    .staged-item-label:hover {
+      text-decoration: underline;
+    }
+    .store-added-name {
+      text-decoration: underline dotted;
+    }
+    .wall-row .btn,
+    .pin-row .btn,
+    .ignored-row .btn,
+    .merge-row .btn,
+    .hole-row .btn,
+    .store-added-row .btn {
+      padding: 2px 7px;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    @keyframes focusPulseRing {
+      0%   { r: 8px; opacity: 0.95; stroke-width: 4; }
+      65%  { r: 28px; opacity: 0.25; stroke-width: 2; }
+      100% { r: 34px; opacity: 0; stroke-width: 1; }
+    }
+    @keyframes focusPulseShape {
+      0%, 100% { opacity: 0.95; }
+      50%      { opacity: 0.35; }
+    }
+    .focus-pulse-ring {
+      fill: none;
+      stroke: #2563eb;
+      animation: focusPulseRing 0.8s ease-out 2;
+    }
+    .focus-pulse-shape {
+      animation: focusPulseShape 0.55s ease-in-out 3;
+    }
+    .canvas-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+      background: #fff;
+    }
+    .canvas-wrap img { display: block; user-select: none; -webkit-user-drag: none; }
+    .canvas-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .unit-poly {
+      cursor: pointer;
+      transition: fill-opacity 0.1s, stroke 0.1s;
+    }
+    .unit-poly:hover { fill-opacity: 0.56 !important; }
+    .unit-poly.muted-poly:hover {
+      fill-opacity: 0.50 !important;
+      stroke: #64748b !important;
+    }
+    .marker-hit { cursor: pointer; transition: opacity 0.12s; }
+    .right-inspector {
+      width: 340px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px;
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fafbfc;
+    }
+    .crop-box {
+      width: 100%;
+      min-height: 120px;
+      max-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .crop-box img { max-width: 100%; max-height: 218px; object-fit: contain; }
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .label-row label { margin-bottom: 0; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .action-with-tip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-with-tip > .btn { flex: 1; }
+    .help-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: help;
+      flex-shrink: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      outline: none;
+    }
+    .help-tip:hover, .help-tip:focus {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .help-tip .help-pop {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 6px);
+      width: 245px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-transform: none;
+      letter-spacing: 0;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .help-tip.tip-down .help-pop {
+      bottom: auto;
+      top: calc(100% + 6px);
+    }
+    .help-tip.tip-left .help-pop {
+      right: auto;
+      left: 0;
+    }
+    .edit-ribbon {
+      display: none;
+      align-items: stretch;
+      gap: 0;
+      padding: 6px 14px 8px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      z-index: 25;
+      overflow: visible;
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+    .edit-ribbon.open { display: flex; }
+    .ribbon-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 0 12px;
+      border-right: 1px solid var(--border);
+    }
+    .ribbon-group:first-child { padding-left: 0; }
+    .ribbon-group.no-divider { border-right: none; }
+    .ribbon-group-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ribbon-group-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ribbon-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ribbon-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 74px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.15;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+      white-space: nowrap;
+    }
+    .ribbon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .ribbon-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .ribbon-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .ribbon-btn.danger-tool {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .ribbon-btn.danger-tool:hover { background: #fee2e2; }
+    .ribbon-btn.danger-tool.active {
+      background: #b91c1c;
+      color: #fff;
+      border-color: #991b1b;
+    }
+    .ribbon-options-slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 44px;
+    }
+    .ribbon-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ribbon-seg .btn {
+      padding: 5px 9px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .ribbon-snap-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      margin: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .ribbon-snap-toggle input { width: auto; margin: 0; }
+    .ribbon-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 12px;
+    }
+    .ribbon-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ribbon-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .ribbon-icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .help-tip:hover .help-pop,
+    .help-tip:focus .help-pop {
+      display: block;
+    }
+    .heading-group { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .mode-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #1e293b;
+      color: #fff;
+      z-index: 30;
+      display: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    .mode-banner.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="venueTitle">MapLift Review</div>
+    <div class="metrics" id="metricsBar"></div>
+    <div class="spacer"></div>
+    <button class="btn" id="editMapBtn" title="Edit floorplan geometry: draw walls, remove/ignore units, or merge (E)">Edit Map</button>
+    <button class="btn" id="rulerBtn" title="Click two points to calibrate meters_per_pixel">Ruler (Scale)</button>
+    <button class="btn" id="zoomOutBtn" title="Zoom out">-</button>
+    <button class="btn" id="zoomFitBtn" title="Fit map to viewport">Fit</button>
+    <button class="btn" id="zoomInBtn" title="Zoom in">+</button>
+    <button class="btn primary" id="saveBtn">Save overrides.yaml</button>
+  </header>
+
+  <div class="edit-ribbon" id="editRibbon" role="toolbar" aria-label="Edit Map tools">
+    <div class="ribbon-group">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Fix Boundaries</span>
+        <span class="help-tip tip-down tip-left" tabindex="0" aria-label="Fix Boundaries help">?<span class="help-pop">Fix store boundaries the pipeline got wrong. <strong>Split Store</strong> draws a dividing wall across stores that merged together; <strong>Merge Stores</strong> combines two pieces of one store that got split apart.</span></span>
+      </div>
+      <div class="ribbon-controls">
+        <button type="button" class="ribbon-btn" id="toolWallBtn" data-subtool="wall" title="Draw a dividing wall across a merged store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="3 2.5" />
+          </svg>
+          <span>Split Store</span>
+        </button>
+        <button type="button" class="ribbon-btn" id="toolMergeBtn" data-subtool="merge" title="Combine two pieces of one store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="7" height="12" rx="1.5" />
+            <rect x="14" y="6" width="7" height="12" rx="1.5" />
+            <path d="M10 12h4" />
+            <path d="M12.5 9.5L14 12l-1.5 2.5" />
+            <path d="M11.5 9.5L10 12l1.5 2.5" />
+          </svg>
+          <span>Merge Stores</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-group">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Add Missing</span>
+        <span class="help-tip tip-down tip-left" tabindex="0" aria-label="Add Missing help">?<span class="help-pop">Add things the pipeline missed completely. <strong>Add Store</strong> outlines a missed kiosk or shop (with 3D walls &amp; search); <strong>Add Pin</strong> drops an entrance, restroom, ATM, or food court marker.</span></span>
+      </div>
+      <div class="ribbon-controls">
+        <button type="button" class="ribbon-btn" id="toolStoreBtn" data-subtool="store" title="Outline a missed kiosk or store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3.5 2.5" />
+            <line x1="12" y1="9" x2="12" y2="15" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+          </svg>
+          <span>Add Store</span>
+        </button>
+        <button type="button" class="ribbon-btn" id="toolPinBtn" data-subtool="pin" title="Drop an entrance, restroom, ATM, or food court marker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>Add Pin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-group">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Cleanup</span>
+        <span class="help-tip tip-down tip-left" tabindex="0" aria-label="Cleanup help">?<span class="help-pop">Erase unwanted interior letter holes, click a store/marker to Ignore or Restore it, click custom walls/stores/pins to delete them, or switch to <strong>Box Wipe Holes</strong> to clear a messy logo in one swipe.</span></span>
+      </div>
+      <div class="ribbon-controls">
+        <button type="button" class="ribbon-btn danger-tool" id="toolRemoveBtn" data-subtool="remove" title="Fill interior holes, ignore clutter, or delete custom edits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 21h10" />
+            <path d="M5.5 14.5l6.8-6.8a2.1 2.1 0 0 1 3 0l3 3a2.1 2.1 0 0 1 0 3L12 20H8l-2.5-2.5a2.1 2.1 0 0 1 0-3z" />
+            <path d="M10.5 9.5l4 4" />
+          </svg>
+          <span>Remove / Ignore</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-group no-divider">
+      <div class="ribbon-group-head">
+        <span class="ribbon-group-title">Options</span>
+      </div>
+      <div class="ribbon-options-slot" id="ribbonOptionsSlot">
+        <div class="ribbon-seg" id="ribbonStoreShapeRow" style="display:none;">
+          <button type="button" class="btn active" id="storeShapeBoxBtn">Box (2-click)</button>
+          <button type="button" class="btn" id="storeShapePolyBtn">Polygon</button>
+        </div>
+        <div class="ribbon-seg" id="ribbonRemoveModeRow" style="display:none;">
+          <button type="button" class="btn active" id="removeClickModeBtn">Click</button>
+          <button type="button" class="btn" id="removeBoxModeBtn">Box Wipe Holes</button>
+        </div>
+        <span class="muted" id="ribbonIdleHint">Select a tool to see options</span>
+        <label class="ribbon-snap-toggle" id="snapControlRow" style="display:none;">
+          <input type="checkbox" id="snapToggle" checked />
+          Snap <span class="muted" style="font-weight:400;">(Alt bypass)</span>
+        </label>
+        <div class="ribbon-seg" id="ribbonWallActions" style="display:none;">
+          <button type="button" class="btn" id="wallUndoBtn" disabled>Undo Point</button>
+          <button type="button" class="btn primary" id="wallFinishBtn" disabled>Finish Wall</button>
+        </div>
+        <div class="ribbon-seg" id="storePolyActions" style="display:none;">
+          <button type="button" class="btn" id="storeUndoBtn" disabled>Undo Corner</button>
+          <button type="button" class="btn primary" id="storeFinishBtn" disabled>Close Store</button>
+        </div>
+        <div class="ribbon-seg" id="ribbonMergeActions" style="display:none;">
+          <button type="button" class="btn" id="mergeResetBtn" style="display:none;">Cancel Selection</button>
+        </div>
+        <span class="muted" id="ribbonPinHint" style="display:none;">← Fill pin details in left panel</span>
+      </div>
+    </div>
+
+    <div class="ribbon-actions">
+      <button type="button" class="btn ribbon-icon-btn" id="ribbonUndoBtn" title="Undo (Cmd/Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5" />
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+        </svg>
+        <span>Undo</span>
+      </button>
+      <button type="button" class="btn ribbon-icon-btn" id="ribbonRedoBtn" title="Redo (Cmd/Ctrl+Shift+Z)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 14l5-5-5-5" />
+          <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+        </svg>
+        <span>Redo</span>
+      </button>
+      <button type="button" class="btn primary" id="exitEditMapBtn">Done</button>
+    </div>
+  </div>
+
+  <main>
+    <aside class="left-sidebar" id="storeSidebar">
+      <button type="button" class="sidebar-rail" id="expandSidebarBtn" title="Expand store list">
+        <span class="rail-arrow">»</span>
+        <span class="rail-text" id="railLabel">Stores</span>
+      </button>
+      <div class="sidebar-content" id="sidebarContent">
+        <div class="sidebar-pane" id="storeSidebarContent">
+          <div class="sidebar-header">
+            <div class="heading-group">
+              <strong style="font-size:13px;">Stores</strong>
+              <span class="badge" id="listCountBadge">0</span>
+            </div>
+            <button class="btn icon-btn" id="collapseSidebarBtn" title="Collapse store list">«</button>
+          </div>
+          <div class="filter-grid" id="filterBar">
+            <button type="button" class="filter-chip active" data-filter="all">
+              <span class="chip-label">All</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="attention">
+              <span class="chip-label">Attention</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="missing">
+              <span class="chip-label"><i class="stat-dot red"></i>Missing</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="needs_review">
+              <span class="chip-label"><i class="stat-dot amber"></i>Review</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="verified">
+              <span class="chip-label"><i class="stat-dot blue"></i>Verified</span>
+              <span class="chip-count">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="ignored">
+              <span class="chip-label"><i class="stat-dot grey"></i>Ignored</span>
+              <span class="chip-count">0</span>
+            </button>
+          </div>
+          <div class="sidebar-controls">
+            <input type="text" id="storeSearchInput" placeholder="Search name or #id…" />
+            <select id="storeSortSelect" aria-label="Sort stores">
+              <option value="status">Sort: Status</option>
+              <option value="az">Sort: A → Z</option>
+              <option value="id">Sort: Unit #</option>
+            </select>
+          </div>
+          <div class="store-list" id="storeList"></div>
+        </div>
+
+        <div class="sidebar-pane" id="editMapCard" style="display:none;">
+          <div class="sidebar-header">
+            <div class="heading-group">
+              <strong style="font-size:13px;">Edit Map</strong>
+              <span class="badge" id="activeEditToolBadge">No Tool</span>
+            </div>
+            <button type="button" class="btn icon-btn" id="collapseEditSidebarBtn" title="Collapse Edit Map panel">«</button>
+          </div>
+          <div class="edit-sidebar-body">
+            <div class="tool-options-card" style="margin:0;">
+              <div id="subIdlePanel">
+                <p class="muted" style="margin:0;">Choose a tool from the top ribbon to split/merge stores, add a missing store or pin, or clean up holes and clutter.</p>
+              </div>
+
+              <div id="subWallPanel" style="display:none;">
+                <p class="muted" style="margin:0 0 6px;">Draw a dividing wall across a merged store. Double-click or press <code>Enter</code> to finish, <code>Backspace</code> to undo.</p>
+                <p class="muted" id="wallInfo" style="margin:0;font-weight:600;color:#1d4ed8;">Click Point 1 on the map to start a wall.</p>
+              </div>
+
+              <div id="subStorePanel" style="display:none;">
+                <p class="muted" id="storeDrawInfo" style="margin:0;font-weight:600;color:#1d4ed8;">Click Corner 1 on the map to start a rectangle.</p>
+                <div class="added-editor" id="addedStoreEditor" style="display:none;margin-top:8px;margin-bottom:0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                    <strong id="addedEditorTitle" style="font-size:12px;color:#1e3a8a;">Name New Store</strong>
+                    <button type="button" class="btn icon-btn" id="doneNamingStoreBtn">Done</button>
+                  </div>
+                  <div style="margin-bottom:6px;">
+                    <label for="newStoreName">Store / Kiosk Name</label>
+                    <input type="text" id="newStoreName" placeholder="e.g. Phantom Guard" />
+                  </div>
+                  <div>
+                    <label for="newStoreCategory">Category</label>
+                    <select id="newStoreCategory">
+                      <option value="kiosk" selected>kiosk</option>
+                      <option value="inline">inline</option>
+                      <option value="anchor">anchor</option>
+                      <option value="food_court">food_court</option>
+                      <option value="room">room</option>
+                      <option value="restroom">restroom</option>
+                      <option value="service">service</option>
+                      <option value="unoccupied">unoccupied</option>
+                    </select>
+                  </div>
+                  <p class="muted" style="margin:6px 0 0;font-size:11px;">Updates live as blue Verified. Press <code>Enter</code> when done, or click the map to draw the next store.</p>
+                </div>
+              </div>
+
+              <div id="subPinPanel" style="display:none;">
+                <div style="margin-bottom:8px;">
+                  <label for="newPinName">Pin Name</label>
+                  <input type="text" id="newPinName" placeholder="e.g. Pear Entrance or Restrooms" />
+                </div>
+                <div style="margin-bottom:8px;">
+                  <label for="newPinCategory">Category</label>
+                  <select id="newPinCategory">
+                    <option value="entrance">entrance</option>
+                    <option value="restroom">restroom</option>
+                    <option value="food_court">food_court</option>
+                    <option value="info">info</option>
+                    <option value="atm">atm</option>
+                    <option value="stairs">stairs</option>
+                    <option value="elevator">elevator</option>
+                    <option value="unknown">unknown</option>
+                  </select>
+                </div>
+                <p class="muted" style="margin:0;">Enter a name &amp; category, then click anywhere on the map to place the pin.</p>
+              </div>
+
+              <div id="subRemovePanel" style="display:none;">
+                <p class="muted" id="removeInfo" style="margin:0;">Click an interior letter hole to fill it, click a store/marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.</p>
+              </div>
+
+              <div id="subMergePanel" style="display:none;">
+                <p class="muted" id="mergeInfo" style="margin:0;">Click the first store fragment to merge, then click the target neighbor store.</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn verify" id="editApplyBtn" style="width:100%;">Apply Map Edits &amp; Save</button>
+
+            <div class="staged-section" id="stagedChangesSection" style="display:none;">
+              <div class="edit-section-title" style="margin-bottom:4px;">Staged Changes</div>
+              <div class="muted" id="editSummary"></div>
+              <div class="staged-list-scroll">
+                <div class="wall-list" id="wallList"></div>
+                <div class="wall-list" id="addedStoreList"></div>
+                <div class="wall-list" id="pinList"></div>
+                <div class="wall-list" id="ignoredList"></div>
+                <div class="wall-list" id="mergeList"></div>
+                <div class="wall-list" id="holeList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="viewport" id="viewport">
+      <div class="mode-banner" id="modeBanner"></div>
+      <div class="angle-badge" id="angleBadge"></div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <img id="floorplan" alt="Floorplan" />
+        <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <aside class="right-inspector" id="rightInspector">
+
+      <div class="card" id="rulerCard" style="display:none;">
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">2-Click Scale Calibration</div>
+        <p class="muted" id="rulerInfo" style="margin:0 0 8px;">Click two known endpoints on the map (e.g., opposite ends of a measured exterior wall).</p>
+        <div style="margin-bottom:8px;">
+          <label for="rulerDistInput">Real-world distance (meters)</label>
+          <input type="number" id="rulerDistInput" min="0.1" step="0.1" placeholder="e.g. 60.0" />
+        </div>
+        <div class="row">
+          <button class="btn" id="rulerResetBtn">Reset</button>
+          <button class="btn primary" id="rulerSaveBtn">Save Scale</button>
+        </div>
+      </div>
+
+      <div id="inspectorEmpty" class="card muted">
+        Click any store polygon, row in the store list, entrance diamond, or amenity icon to inspect its crop and edit overrides.<br /><br />
+        <strong>Shortcuts:</strong> <code>Drag</code> pan · <code>Scroll</code> zoom · <code>E</code> Edit Map · <code>Cmd/Ctrl+Z</code> Undo · <code>[</code> / <code>]</code> Prev/Next · <code>Enter</code> / <code>V</code> Verify · <code>Esc</code> Cancel
+      </div>
+
+      <div id="unitInspector" style="display:none;flex-direction:column;gap:12px;">
+        <div class="nav-row">
+          <button class="btn" id="prevBtn" title="Previous unit ([)">← Prev</button>
+          <span class="badge" id="unitQueueBadge" style="display:none;"></span>
+          <button class="btn" id="nextBtn" title="Next unit (])">Next →</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong id="unitHeading" style="font-size:14px;">Unit</strong>
+          <span class="badge" id="unitStatusBadge"></span>
+        </div>
+        <div class="crop-box"><img id="unitCrop" alt="Unit crop" /></div>
+        <div class="muted" id="unitMeta"></div>
+        <div>
+          <label for="unitName">Name</label>
+          <input type="text" id="unitName" placeholder="Store or room name" />
+        </div>
+        <div>
+          <div class="label-row">
+            <label for="unitCategory">Category</label>
+            <span class="help-tip" tabindex="0" aria-label="Category help">?<span class="help-pop">Store type for 3D map styling. &ldquo;anchor&rdquo; = large flagship/department store (e.g., Best Buy, Sport Chek), &ldquo;inline&rdquo; = regular hallway shop, &ldquo;kiosk&rdquo; = small center-aisle booth.</span></span>
+          </div>
+          <select id="unitCategory">
+            <option value="inline">inline</option>
+            <option value="anchor">anchor</option>
+            <option value="kiosk">kiosk</option>
+            <option value="room">room</option>
+            <option value="food_court">food_court</option>
+            <option value="restroom">restroom</option>
+            <option value="service">service</option>
+            <option value="unoccupied">unoccupied</option>
+          </select>
+        </div>
+        <div>
+          <div class="label-row">
+            <label for="unitAliases">Aliases (comma-separated)</label>
+            <span class="help-tip" tabindex="0" aria-label="Aliases help">?<span class="help-pop">Alternate names, spellings, or nicknames people might search for (e.g., &ldquo;SportChek, Sporting Goods&rdquo; for Sport Chek, or &ldquo;The Bay, HBC&rdquo; for Hudson&rsquo;s Bay).</span></span>
+          </div>
+          <input type="text" id="unitAliases" placeholder="e.g. SportChek, Sporting Goods" />
+        </div>
+        <div class="row">
+          <button class="btn verify" id="verifyBtn" title="Mark unit as verified (Enter / V)">Verify ✓</button>
+        </div>
+        <div class="action-with-tip">
+          <button class="btn" id="clearUnitOvrBtn">Clear Override</button>
+          <span class="help-tip" tabindex="0" aria-label="Clear Override help">?<span class="help-pop">Undoes your manual edit for this unit and resets it back to the original automated OCR output.</span></span>
+        </div>
+      </div>
+
+      <div id="markerInspector" style="display:none;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong id="markerHeading" style="font-size:14px;">Marker</strong>
+          <span class="badge blue" id="markerKindBadge"></span>
+        </div>
+        <div>
+          <label for="markerName">Name</label>
+          <input type="text" id="markerName" placeholder="e.g. Pear Entrance or Restroom" />
+        </div>
+        <div>
+          <label for="markerCategory">Category</label>
+          <select id="markerCategory">
+            <option value="entrance">entrance</option>
+            <option value="restroom">restroom</option>
+            <option value="food_court">food_court</option>
+            <option value="info">info</option>
+            <option value="atm">atm</option>
+            <option value="stairs">stairs</option>
+            <option value="elevator">elevator</option>
+            <option value="unknown">unknown</option>
+          </select>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="applyMarkerBtn">Apply Marker</button>
+          <button class="btn danger" id="ignoreMarkerBtn">Ignore Marker</button>
+        </div>
+      </div>
+
+      <div class="card muted" style="margin-top:auto;">
+        <strong>Current scale:</strong> <span id="currentMpp">—</span> m/px<br />
+        <strong>Pending overrides:</strong> <span id="overrideCount">0</span> units / markers
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STATUS_COLORS = {
+      confident:    { stroke: "#2d9137", fill: "#5ac364" },
+      needs_review: { stroke: "#e18c14", fill: "#f5b950" },
+      missing:      { stroke: "#d03732", fill: "#eb695f" },
+      verified:     { stroke: "#1e6ec3", fill: "#5aa5e1" },
+      ignored:      { stroke: "#94a3b8", fill: "#cbd5e1" },
+    };
+
+    const FILTER_LABELS = {
+      all: "All",
+      attention: "Attention",
+      missing: "Missing",
+      needs_review: "Review",
+      verified: "Verified",
+      ignored: "Ignored",
+    };
+
+    const STATUS_SORT_ORDER = {
+      missing: 0,
+      needs_review: 1,
+      confident: 2,
+      verified: 3,
+      ignored: 4,
+    };
+
+    let state = null;
+    let draftOverrides = { schema_version: "1.0.0", venue_id: "", units: [], amenities: [], entrances: [], split_lines: [], added_units: [], fill_holes: [] };
+    const pendingFieldEdits = new Map(); // instance_id -> { name, category, aliases }
+    let activeFilter = "all";
+    let selectedUnitId = null;
+    let selectedMarker = null; // { section: 'entrances'|'amenities', idx }
+    let rulerMode = false;
+    let rulerPts = [];
+    let editMapMode = false;
+    let savedStoresCollapsed = false;
+    let editSubTool = null; // null | 'wall' | 'store' | 'pin' | 'remove' | 'merge'
+    let removeSubMode = "click"; // 'click' | 'box'
+    let wipeBoxStart = null;
+    let mergeSourceId = null;
+    let wallPts = [];
+    let storePts = [];
+    let storeShapeMode = "box"; // 'box' | 'poly'
+    let storeBoxStart = null;
+    let editingAddedIdx = null;
+    let alignGuideLine = null;
+    let wallCursorPx = null;
+    let snapTargetPx = null;
+    let pulseTarget = null;
+    let pulseTimer = null;
+    const undoStack = [];
+    const redoStack = [];
+    const MAX_HISTORY = 40;
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let pointerDown = null;
+    let isDragging = false;
+    let suppressNextClick = false;
+    let dirty = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function markDirty() {
+      dirty = true;
+      $("saveBtn").textContent = "Save overrides.yaml *";
+      updateOverrideCount();
+    }
+
+    function clearDirty() {
+      dirty = false;
+      $("saveBtn").textContent = "Save overrides.yaml";
+      updateOverrideCount();
+    }
+
+    function updateOverrideCount() {
+      const total =
+        (draftOverrides.units?.length || 0) +
+        (draftOverrides.amenities?.length || 0) +
+        (draftOverrides.entrances?.length || 0) +
+        (draftOverrides.split_lines?.length || 0) +
+        (draftOverrides.added_units?.length || 0) +
+        (draftOverrides.fill_holes?.length || 0) +
+        pendingFieldEdits.size;
+      $("overrideCount").textContent = String(total);
+    }
+
+    function sameAnchor(a, b, tol = 2.0) {
+      return a && b && Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
+    }
+
+    function findUnitOverride(unit) {
+      return draftOverrides.units.find((o) => sameAnchor(o.anchor_px, unit.label_point_px));
+    }
+
+    function effectiveUnit(unit) {
+      const ovr = findUnitOverride(unit);
+      if (ovr) {
+        if (ovr.ignore || ovr.merge_into) {
+          return { ...unit, ignored: true, hasOverride: true, mergedInto: ovr.merge_into || null };
+        }
+        return {
+          ...unit,
+          name: ovr.name ?? unit.name,
+          category: ovr.category ?? unit.category,
+          aliases: ovr.aliases?.length ? ovr.aliases : unit.aliases,
+          review_status: "verified",
+          source: "manual_override",
+          confidence: 1.0,
+          hasOverride: true,
+        };
+      }
+      const pending = pendingFieldEdits.get(unit.instance_id);
+      if (pending) {
+        return {
+          ...unit,
+          name: pending.name,
+          category: pending.category,
+          aliases: pending.aliases,
+          hasPendingEdit: true,
+          hasOverride: false,
+        };
+      }
+      return { ...unit, hasOverride: false };
+    }
+
+    function findMarkerOverride(section, m) {
+      const arr = draftOverrides[section] || [];
+      return arr.find((o) => sameAnchor(o.anchor_px, [m.x_px, m.y_px], 20));
+    }
+
+    function effectiveMarker(section, m) {
+      const ovr = findMarkerOverride(section, m);
+      if (!ovr) return { ...m, ignored: false, hasOverride: false };
+      if (ovr.ignore) {
+        return { ...m, ignored: true, hasOverride: true };
+      }
+      return {
+        ...m,
+        label_hint: ovr.name ?? m.label_hint,
+        kind: ovr.category ?? m.kind,
+        ignored: false,
+        hasOverride: true,
+      };
+    }
+
+    function matchesFilterFor(filter, eff) {
+      if (filter === "all") return !eff.ignored;
+      if (filter === "ignored") return eff.ignored;
+      if (eff.ignored) return false;
+      if (filter === "attention") return eff.review_status === "missing" || eff.review_status === "needs_review";
+      return eff.review_status === filter;
+    }
+
+    function matchesFilter(eff) {
+      return matchesFilterFor(activeFilter, eff);
+    }
+
+    function stagedAddedAsUnits() {
+      const out = [];
+      (draftOverrides.added_units || []).forEach((entry, idx) => {
+        if (isAddedUnitInState(entry)) return;
+        const pts = entry.polygon_px || [];
+        if (pts.length < 3) return;
+        const hasName = Boolean(entry.name && entry.name.trim());
+        out.push({
+          instance_id: -(idx + 1),
+          isStagedAdded: true,
+          addedIdx: idx,
+          kind: entry.category || "kiosk",
+          category: entry.category || "kiosk",
+          name: hasName ? entry.name.trim() : null,
+          aliases: entry.aliases || [],
+          review_status: hasName ? "verified" : "missing",
+          confidence: hasName ? 1.0 : 0.0,
+          ignored: false,
+          hasOverride: true,
+          label_point_px: polygonCentroidPx(pts),
+          polygons_px: [[pts]],
+        });
+      });
+      return out;
+    }
+
+    function allEffectiveUnits() {
+      return [...state.units.map(effectiveUnit), ...stagedAddedAsUnits()];
+    }
+
+    function filteredUnits() {
+      return allEffectiveUnits().filter(matchesFilter);
+    }
+
+    function visibleListUnits() {
+      const q = $("storeSearchInput").value.trim().toLowerCase();
+      const sortMode = $("storeSortSelect").value;
+      const list = filteredUnits().filter((u) => {
+        if (!q) return true;
+        if ((u.name || "").toLowerCase().includes(q)) return true;
+        if ((u.aliases || []).some((a) => String(a).toLowerCase().includes(q))) return true;
+        const idStr = String(u.instance_id);
+        return idStr.includes(q) || `#${idStr}`.includes(q);
+      });
+
+      const compareNames = (a, b) => {
+        const an = (a.name || "").trim().toLowerCase();
+        const bn = (b.name || "").trim().toLowerCase();
+        if (!an && bn) return 1;
+        if (an && !bn) return -1;
+        if (an !== bn) return an.localeCompare(bn);
+        return a.instance_id - b.instance_id;
+      };
+
+      list.sort((a, b) => {
+        if (sortMode === "id") return a.instance_id - b.instance_id;
+        if (sortMode === "az") return compareNames(a, b);
+        const sa = STATUS_SORT_ORDER[a.ignored ? "ignored" : a.review_status] ?? 99;
+        const sb = STATUS_SORT_ORDER[b.ignored ? "ignored" : b.review_status] ?? 99;
+        if (sa !== sb) return sa - sb;
+        if (a.confidence !== b.confidence) return a.confidence - b.confidence;
+        return compareNames(a, b);
+      });
+      return list;
+    }
+
+    function renderStoreList({ scrollActive = false } = {}) {
+      const list = visibleListUnits();
+      $("listCountBadge").textContent = String(list.length);
+      updateSidebarRailLabel(list.length);
+      const container = $("storeList");
+      if (!list.length) {
+        container.innerHTML = `<div class="muted" style="padding:12px;text-align:center;">No matching stores</div>`;
+        return;
+      }
+      container.innerHTML = list.map((u) => {
+        const stKey = u.ignored ? "ignored" : u.review_status;
+        const isAct = u.instance_id === selectedUnitId;
+        const displayName = u.isStagedAdded
+          ? (u.name ? escapeHtml(u.name) : "(New Store — unsaved)")
+          : (u.name ? escapeHtml(u.name) : `(Unnamed #${u.instance_id})`);
+        const meta = u.ignored
+          ? "ign"
+          : u.review_status === "verified"
+            ? "✓"
+            : u.review_status === "missing"
+              ? "—"
+              : `${Math.round(u.confidence * 100)}%`;
+        const title = u.isStagedAdded
+          ? `${u.name || "New Store"} — staged (save to finalize)`
+          : `${u.name || "Unnamed"} — #${u.instance_id} (${stKey})`;
+        return `<button type="button" class="store-row status-${stKey}${isAct ? " active" : ""}" data-uid="${u.instance_id}" title="${escapeHtml(title)}"><span class="store-dot"></span><span class="store-name">${displayName}</span><span class="store-meta">${meta}</span></button>`;
+      }).join("");
+
+      container.querySelectorAll(".store-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const uid = Number(btn.dataset.uid);
+          if (uid < 0) {
+            const staged = stagedAddedAsUnits().find((u) => u.instance_id === uid);
+            if (staged) {
+              focusUnit(staged);
+              showToast("Click Save overrides.yaml to finalize & edit crop");
+            }
+            return;
+          }
+          selectUnit(uid, { focus: true, autoFocusInput: false });
+        });
+      });
+
+      if (scrollActive) {
+        const activeEl = container.querySelector(".store-row.active");
+        if (activeEl) activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    function renderFilterCounts() {
+      const effs = allEffectiveUnits();
+      $("filterBar").querySelectorAll(".filter-chip").forEach((btn) => {
+        const key = btn.dataset.filter;
+        const count = effs.filter((e) => matchesFilterFor(key, e)).length;
+        const countEl = btn.querySelector(".chip-count");
+        if (countEl) countEl.textContent = String(count);
+        else btn.textContent = `${FILTER_LABELS[key] || key} (${count})`;
+      });
+    }
+
+    function renderMetrics() {
+      const effs = allEffectiveUnits();
+      const active = effs.filter((u) => !u.ignored);
+      const total = active.length;
+      const rawPct = (n) => (total > 0 ? (n / total) * 100 : 0);
+      const confidentCount = active.filter((u) => u.review_status === "confident" || u.review_status === "verified").length;
+      const reviewCount = active.filter((u) => u.review_status === "needs_review").length;
+      const missingCount = active.filter((u) => u.review_status === "missing").length;
+      const ovrCount =
+        (draftOverrides.units?.length || 0) +
+        (draftOverrides.amenities?.length || 0) +
+        (draftOverrides.entrances?.length || 0) +
+        (draftOverrides.split_lines?.length || 0) +
+        (draftOverrides.added_units?.length || 0) +
+        (draftOverrides.fill_holes?.length || 0) +
+        pendingFieldEdits.size;
+
+      const okW = rawPct(confidentCount);
+      const revW = rawPct(reviewCount);
+      const misW = rawPct(missingCount);
+      const okPct = Math.round(okW);
+      const revPct = Math.round(revW);
+      const misPct = Math.round(misW);
+      const barTitle = `${confidentCount} ok (${okPct}%), ${reviewCount} review (${revPct}%), ${missingCount} missing (${misPct}%) of ${total} active units`;
+
+      $("venueTitle").textContent = `MapLift Review — ${state.venue_name}`;
+      $("currentMpp").textContent = String(state.meters_per_pixel);
+      $("metricsBar").innerHTML = `
+        <div class="conf-bar" title="${escapeHtml(barTitle)}">
+          <span class="conf-seg green" style="width:${okW.toFixed(2)}%"></span>
+          <span class="conf-seg amber" style="width:${revW.toFixed(2)}%"></span>
+          <span class="conf-seg red" style="width:${misW.toFixed(2)}%"></span>
+        </div>
+        <div class="conf-stats">
+          <span class="stat-item"><i class="stat-dot green"></i><b>${okPct}%</b> ok</span>
+          <span class="stat-item"><i class="stat-dot amber"></i><b>${revPct}%</b> review</span>
+          <span class="stat-item"><i class="stat-dot red"></i><b>${misPct}%</b> missing</span>
+          ${ovrCount > 0 ? `<span class="stat-item"><i class="stat-dot blue"></i><b>${ovrCount}</b> edited</span>` : ""}
+        </div>
+      `;
+      updateOverrideCount();
+      renderFilterCounts();
+      renderStoreList();
+    }
+
+    function updateQueueBadge() {
+      const badge = $("unitQueueBadge");
+      if (selectedUnitId === null) {
+        badge.style.display = "none";
+        return;
+      }
+      const list = visibleListUnits();
+      const idx = list.findIndex((u) => u.instance_id === selectedUnitId);
+      if (idx >= 0 && list.length > 0) {
+        badge.textContent = `${idx + 1} / ${list.length}`;
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function polygonToPathD(polysPx) {
+      let d = "";
+      for (const poly of polysPx) {
+        for (const ring of poly) {
+          if (!ring.length) continue;
+          d += `M ${ring[0][0]} ${ring[0][1]} `;
+          for (let i = 1; i < ring.length; i++) d += `L ${ring[i][0]} ${ring[i][1]} `;
+          d += "Z ";
+        }
+      }
+      return d;
+    }
+
+    function ringToPathD(ring) {
+      if (!ring || !ring.length) return "";
+      let d = `M ${ring[0][0]} ${ring[0][1]} `;
+      for (let i = 1; i < ring.length; i++) d += `L ${ring[i][0]} ${ring[i][1]} `;
+      return d + "Z ";
+    }
+
+    function pointInRingPx(pt, ring) {
+      if (!pt || !ring || ring.length < 3) return false;
+      const [px, py] = pt;
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        const intersect = (yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-12) + xi;
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function isHoleFilled(holeRingPx) {
+      const fills = draftOverrides.fill_holes || [];
+      if (!fills.length) return false;
+      const center = polylineCenterPx(holeRingPx);
+      return fills.some(
+        (entry) => pointInRingPx(entry.anchor_px, holeRingPx) || sameAnchor(entry.anchor_px, center, 6)
+      );
+    }
+
+    function unitVisiblePolygonsPx(u) {
+      return (u.polygons_px || []).map((poly) => {
+        if (poly.length <= 1) return poly;
+        const keptHoles = poly.slice(1).filter((ring) => !isHoleFilled(ring));
+        return [poly[0], ...keptHoles];
+      });
+    }
+
+    function findEnclosingHoleForPoint(ptPx, excludeUid) {
+      for (const candidate of state?.units || []) {
+        if (candidate.instance_id === excludeUid) continue;
+        const eff = effectiveUnit(candidate);
+        if (eff.ignored) continue;
+        for (const poly of candidate.polygons_px || []) {
+          for (let h = 1; h < poly.length; h++) {
+            const ring = poly[h];
+            if (isHoleFilled(ring)) continue;
+            if (pointInRingPx(ptPx, ring)) {
+              return { unit: candidate, ring, center: polylineCenterPx(ring) };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function unitPathHtml(u, opts) {
+      const { fill, fillOpacity, stroke, strokeWidth, dash = "", extraClass = "" } = opts;
+      return `<path class="unit-poly ${extraClass}" data-uid="${u.instance_id}" d="${polygonToPathD(unitVisiblePolygonsPx(u))}" fill="${fill}" fill-opacity="${fillOpacity}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round" ${dash} />`;
+    }
+
+    function renderOverlay() {
+      const svg = $("overlay");
+      svg.setAttribute("viewBox", `0 0 ${state.image_width} ${state.image_height}`);
+      const isFiltered = activeFilter !== "all";
+
+      const dimmedLayer = [];
+      const matchingLayer = [];
+      const selectedLayer = [];
+
+      for (const rawUnit of state.units) {
+        const u = effectiveUnit(rawUnit);
+        const isSel = u.instance_id === selectedUnitId;
+
+        if (editMapMode) {
+          if (u.ignored) {
+            dimmedLayer.push(
+              unitPathHtml(u, {
+                fill: "#cbd5e1",
+                fillOpacity: 0.62,
+                stroke: "#94a3b8",
+                strokeWidth: 1.5,
+                dash: 'stroke-dasharray="5,4"',
+                extraClass: "muted-poly",
+              })
+            );
+          } else if (editSubTool === "merge" && u.instance_id === mergeSourceId) {
+            selectedLayer.push(
+              unitPathHtml(u, {
+                fill: "#f5b950",
+                fillOpacity: 0.45,
+                stroke: "#b45309",
+                strokeWidth: 3.5,
+              })
+            );
+          } else {
+            matchingLayer.push(
+              unitPathHtml(u, {
+                fill: "#f8fafc",
+                fillOpacity: 0.18,
+                stroke: "#e11d48",
+                strokeWidth: 2,
+                dash: 'stroke-dasharray="4,4"',
+              })
+            );
+          }
+          continue;
+        }
+
+        const stKey = u.ignored ? "ignored" : u.review_status;
+        const col = STATUS_COLORS[stKey] || STATUS_COLORS.missing;
+
+        if (isSel) {
+          const halo = `<path d="${polygonToPathD(u.polygons_px)}" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="7.5" stroke-linejoin="round" pointer-events="none" />`;
+          const main = unitPathHtml(u, {
+            fill: col.fill,
+            fillOpacity: 0.52,
+            stroke: "#0f172a",
+            strokeWidth: 4.5,
+            dash: u.ignored ? 'stroke-dasharray="6,4"' : "",
+          });
+          selectedLayer.push(halo + main);
+          continue;
+        }
+
+        if (isFiltered) {
+          if (!matchesFilter(u)) {
+            dimmedLayer.push(
+              unitPathHtml(u, {
+                fill: "#e2e8f0",
+                fillOpacity: 0.72,
+                stroke: "#cbd5e1",
+                strokeWidth: 1,
+                extraClass: "muted-poly",
+              })
+            );
+          } else {
+            matchingLayer.push(
+              unitPathHtml(u, {
+                fill: col.fill,
+                fillOpacity: 0.42,
+                stroke: col.stroke,
+                strokeWidth: 2.8,
+                dash: u.ignored ? 'stroke-dasharray="6,4"' : "",
+              })
+            );
+          }
+        } else {
+          if (u.ignored) {
+            dimmedLayer.push(
+              unitPathHtml(u, {
+                fill: "#cbd5e1",
+                fillOpacity: 0.58,
+                stroke: "#94a3b8",
+                strokeWidth: 1.5,
+                dash: 'stroke-dasharray="6,4"',
+                extraClass: "muted-poly",
+              })
+            );
+          } else {
+            matchingLayer.push(
+              unitPathHtml(u, {
+                fill: col.fill,
+                fillOpacity: 0.24,
+                stroke: col.stroke,
+                strokeWidth: 2,
+              })
+            );
+          }
+        }
+      }
+
+      let html = dimmedLayer.join("") + matchingLayer.join("") + selectedLayer.join("");
+
+      const removeMarkersActive = editMapMode && editSubTool === "remove";
+      const markerPointer = editMapMode && !removeMarkersActive ? 'pointer-events="none"' : "";
+      state.pois.forEach((rawP, idx) => {
+        const p = effectiveMarker("amenities", rawP);
+        const isSel = !editMapMode && selectedMarker && selectedMarker.section === "amenities" && selectedMarker.idx === idx;
+        const opacity = editMapMode ? (removeMarkersActive ? 1.0 : 0.25) : isFiltered && !isSel ? 0.32 : 1.0;
+        const stroke = p.ignored ? "#94a3b8" : p.hasOverride ? "#16a34a" : "#0f172a";
+        const fill = p.ignored ? "#cbd5e1" : p.hasOverride ? "#16a34a" : "#0f172a";
+        const fillOp = p.ignored ? 0.2 : isSel ? 0.85 : 0.35;
+        const dash = p.ignored ? 'stroke-dasharray="4,3"' : "";
+        html += `<circle class="marker-hit" data-section="amenities" data-idx="${idx}" cx="${p.x_px}" cy="${p.y_px}" r="${isSel ? 15 : 12}" fill="${fill}" fill-opacity="${fillOp}" stroke="${isSel ? "#0f172a" : stroke}" stroke-width="${isSel ? 3 : 2.5}" opacity="${opacity}" ${dash} ${markerPointer} />`;
+      });
+
+      state.entrances.forEach((rawE, idx) => {
+        const e = effectiveMarker("entrances", rawE);
+        const isSel = !editMapMode && selectedMarker && selectedMarker.section === "entrances" && selectedMarker.idx === idx;
+        const opacity = editMapMode ? (removeMarkersActive ? 1.0 : 0.25) : isFiltered && !isSel ? 0.32 : 1.0;
+        const stroke = e.ignored ? "#94a3b8" : e.hasOverride ? "#16a34a" : "#1d4ed8";
+        const fill = e.ignored ? "#cbd5e1" : e.hasOverride ? "#22c55e" : "#2563eb";
+        const fillOp = e.ignored ? 0.2 : isSel ? 0.9 : 0.38;
+        const dash = e.ignored ? 'stroke-dasharray="4,3"' : "";
+        const r = isSel ? 15 : 12;
+        const pts = `${e.x_px},${e.y_px - r} ${e.x_px + r},${e.y_px} ${e.x_px},${e.y_px + r} ${e.x_px - r},${e.y_px}`;
+        html += `<polygon class="marker-hit" data-section="entrances" data-idx="${idx}" points="${pts}" fill="${fill}" fill-opacity="${fillOp}" stroke="${isSel ? "#0f172a" : stroke}" stroke-width="${isSel ? 3 : 2.5}" opacity="${opacity}" ${dash} ${markerPointer} />`;
+      });
+
+      const addedUnits = draftOverrides.added_units || [];
+      addedUnits.forEach((entry, idx) => {
+        if (isAddedUnitInState(entry)) return;
+        const pts = entry.polygon_px || [];
+        if (pts.length < 3) return;
+        const pStr = pts.map((p) => `${p[0]},${p[1]}`).join(" ");
+        const [cx, cy] = polygonCentroidPx(pts);
+        const label = escapeHtml(entry.name || entry.category || "New Store");
+        const fill = editMapMode ? "#34d399" : entry.name ? "#5aa5e1" : "#eb695f";
+        const stroke = editMapMode ? "#e11d48" : entry.name ? "#1e6ec3" : "#d03732";
+        const dash = editMapMode ? 'stroke-dasharray="4,4"' : "";
+        const shape = `<polygon class="added-store-shape" points="${pStr}" fill="${fill}" fill-opacity="0.32" stroke="${stroke}" stroke-width="2.2" ${dash} />`;
+        const tag = `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" style="paint-order:stroke fill;" pointer-events="none">${label}</text>`;
+        if (editMapMode && editSubTool === "remove") {
+          html += `<g class="added-store-group removable" data-added-idx="${idx}">${shape}${tag}</g>`;
+        } else {
+          html += `<g pointer-events="none">${shape}${tag}</g>`;
+        }
+      });
+
+      const customPins = getCustomPins();
+      customPins.forEach(({ section, idx, entry }) => {
+        const [px, py] = entry.anchor_px;
+        const label = escapeHtml(entry.name || entry.category || "Pin");
+        const shape = section === "entrances"
+          ? `<polygon class="pin-shape" points="${px},${py - 12} ${px + 12},${py} ${px},${py + 12} ${px - 12},${py}" fill="#22c55e" fill-opacity="0.72" stroke="#15803d" stroke-width="2.5" />`
+          : `<circle class="pin-shape" cx="${px}" cy="${py}" r="10" fill="#22c55e" fill-opacity="0.72" stroke="#15803d" stroke-width="2.5" />`;
+        const tag = `<text x="${px}" y="${py - 16}" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" style="paint-order:stroke fill;" pointer-events="none">${label}</text>`;
+        if (editMapMode && editSubTool === "remove") {
+          html += `<g class="pin-group removable" data-pin-section="${section}" data-pin-idx="${idx}">${shape}${tag}</g>`;
+        } else {
+          html += `<g pointer-events="none">${shape}${tag}</g>`;
+        }
+      });
+
+      const splitLines = draftOverrides.split_lines || [];
+      splitLines.forEach((wall, idx) => {
+        const pts = wall.points_px || [];
+        if (pts.length < 2) return;
+        const pStr = pts.map((p) => `${p[0]},${p[1]}`).join(" ");
+        if (editMapMode && editSubTool === "remove") {
+          html += `<g class="wall-group removable" data-wall-idx="${idx}">`;
+          html += `<polyline points="${pStr}" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />`;
+          html += `<polyline class="wall-vis" points="${pStr}" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4,4" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />`;
+          html += `</g>`;
+        } else {
+          const sw = editMapMode ? 2.2 : 2.5;
+          const dash = editMapMode ? "4,4" : "7,4";
+          html += `<polyline points="${pStr}" fill="none" stroke="#e11d48" stroke-width="${sw}" stroke-dasharray="${dash}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />`;
+          if (!editMapMode) {
+            for (const [wx, wy] of [pts[0], pts[pts.length - 1]]) {
+              html += `<circle cx="${wx}" cy="${wy}" r="3.5" fill="#e11d48" stroke="#fff" stroke-width="1.2" pointer-events="none" />`;
+            }
+          }
+        }
+      });
+
+      if (editMapMode && editSubTool === "wall") {
+        if (wallPts.length >= 1) {
+          const pStr = wallPts.map((p) => `${p[0]},${p[1]}`).join(" ");
+          if (wallPts.length >= 2) {
+            html += `<polyline points="${pStr}" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />`;
+          }
+          const [lx, ly] = wallPts[wallPts.length - 1];
+          const cx = wallCursorPx ? wallCursorPx[0] : lx;
+          const cy = wallCursorPx ? wallCursorPx[1] : ly;
+          const vis = wallCursorPx ? "visible" : "hidden";
+          html += `<line id="wallPreviewLine" x1="${lx}" y1="${ly}" x2="${cx}" y2="${cy}" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" visibility="${vis}" pointer-events="none" />`;
+          for (const [wx, wy] of wallPts) {
+            html += `<circle cx="${wx}" cy="${wy}" r="5.5" fill="#2563eb" stroke="#fff" stroke-width="2" pointer-events="none" />`;
+          }
+        }
+        const sx = snapTargetPx ? snapTargetPx[0] : 0;
+        const sy = snapTargetPx ? snapTargetPx[1] : 0;
+        const sVis = snapTargetPx ? "visible" : "hidden";
+        html += `<circle id="snapRing" cx="${sx}" cy="${sy}" r="7" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="2.5" visibility="${sVis}" pointer-events="none" />`;
+      }
+
+      if (editMapMode && editSubTool === "store") {
+        if (storeShapeMode === "box") {
+          if (storeBoxStart) {
+            const [bx1, by1] = storeBoxStart;
+            const bx2 = wallCursorPx ? wallCursorPx[0] : bx1;
+            const by2 = wallCursorPx ? wallCursorPx[1] : by1;
+            const rx = Math.min(bx1, bx2);
+            const ry = Math.min(by1, by2);
+            const rw = Math.abs(bx2 - bx1);
+            const rh = Math.abs(by2 - by1);
+            const vis = wallCursorPx ? "visible" : "hidden";
+            html += `<rect id="storeBoxPreview" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" visibility="${vis}" pointer-events="none" />`;
+            html += `<circle cx="${bx1}" cy="${by1}" r="5.5" fill="#2563eb" stroke="#fff" stroke-width="2" pointer-events="none" />`;
+          }
+        } else {
+          if (storePts.length >= 1) {
+            const pStr = storePts.map((p) => `${p[0]},${p[1]}`).join(" ");
+            if (storePts.length >= 3) {
+              html += `<polygon points="${pStr}" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" pointer-events="none" />`;
+            } else if (storePts.length === 2) {
+              html += `<polyline points="${pStr}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" pointer-events="none" />`;
+            }
+            const [lx, ly] = storePts[storePts.length - 1];
+            const [fx, fy] = storePts[0];
+            const cx = wallCursorPx ? wallCursorPx[0] : lx;
+            const cy = wallCursorPx ? wallCursorPx[1] : ly;
+            const vis = wallCursorPx ? "visible" : "hidden";
+            html += `<line id="wallPreviewLine" x1="${lx}" y1="${ly}" x2="${cx}" y2="${cy}" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" visibility="${vis}" pointer-events="none" />`;
+            if (storePts.length >= 2) {
+              html += `<line id="storeClosePreview" x1="${fx}" y1="${fy}" x2="${cx}" y2="${cy}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,4" opacity="0.65" visibility="${vis}" pointer-events="none" />`;
+            }
+            storePts.forEach(([wx, wy], idx) => {
+              const fill = idx === 0 && storePts.length >= 3 ? "#15803d" : "#2563eb";
+              html += `<circle cx="${wx}" cy="${wy}" r="${idx === 0 && storePts.length >= 3 ? 6.5 : 5.5}" fill="${fill}" stroke="#fff" stroke-width="2" pointer-events="none" />`;
+            });
+          }
+          const ag = alignGuideLine;
+          const agVis = ag ? "visible" : "hidden";
+          html += `<line id="alignGuideLine" x1="${ag ? ag[0][0] : 0}" y1="${ag ? ag[0][1] : 0}" x2="${ag ? ag[1][0] : 0}" y2="${ag ? ag[1][1] : 0}" stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="4,4" visibility="${agVis}" pointer-events="none" />`;
+        }
+        const sx = snapTargetPx ? snapTargetPx[0] : 0;
+        const sy = snapTargetPx ? snapTargetPx[1] : 0;
+        const sVis = snapTargetPx ? "visible" : "hidden";
+        html += `<circle id="snapRing" cx="${sx}" cy="${sy}" r="7" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="2.5" visibility="${sVis}" pointer-events="none" />`;
+      }
+
+      if (editMapMode && editSubTool === "remove") {
+        for (const rawUnit of state.units) {
+          const eff = effectiveUnit(rawUnit);
+          if (eff.ignored) continue;
+          (rawUnit.polygons_px || []).forEach((poly, polyIdx) => {
+            for (let holeIdx = 1; holeIdx < poly.length; holeIdx++) {
+              const ring = poly[holeIdx];
+              if (ring.length < 3 || isHoleFilled(ring)) continue;
+              html += `<path class="hole-hit" data-uid="${rawUnit.instance_id}" data-poly-idx="${polyIdx}" data-hole-idx="${holeIdx}" d="${ringToPathD(ring)}" />`;
+            }
+          });
+        }
+        if (removeSubMode === "box" && wipeBoxStart) {
+          const [bx1, by1] = wipeBoxStart;
+          const bx2 = wallCursorPx ? wallCursorPx[0] : bx1;
+          const by2 = wallCursorPx ? wallCursorPx[1] : by1;
+          const rx = Math.min(bx1, bx2);
+          const ry = Math.min(by1, by2);
+          const rw = Math.abs(bx2 - bx1);
+          const rh = Math.abs(by2 - by1);
+          const vis = wallCursorPx ? "visible" : "hidden";
+          html += `<rect id="wipeBoxPreview" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#e11d48" fill-opacity="0.16" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6,4" visibility="${vis}" pointer-events="none" />`;
+          html += `<circle cx="${bx1}" cy="${by1}" r="5" fill="#e11d48" stroke="#fff" stroke-width="1.8" pointer-events="none" />`;
+        }
+      }
+
+      if (rulerPts.length >= 1) {
+        const [x1, y1] = rulerPts[0];
+        html += `<circle cx="${x1}" cy="${y1}" r="7" fill="#dc2626" stroke="#fff" stroke-width="2" />`;
+      }
+      if (rulerPts.length === 2) {
+        const [x1, y1] = rulerPts[0];
+        const [x2, y2] = rulerPts[1];
+        html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#dc2626" stroke-width="3" stroke-dasharray="8,5" />`;
+        html += `<circle cx="${x2}" cy="${y2}" r="7" fill="#dc2626" stroke="#fff" stroke-width="2" />`;
+      }
+
+      if (pulseTarget) {
+        const [pcx, pcy] = pulseTarget.center || [0, 0];
+        html += `<g id="focusPulseGroup" pointer-events="none">`;
+        if (pulseTarget.kind === "wall" && pulseTarget.pts?.length >= 2) {
+          const pStr = pulseTarget.pts.map((p) => `${p[0]},${p[1]}`).join(" ");
+          html += `<polyline class="focus-pulse-shape" points="${pStr}" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />`;
+        } else if (pulseTarget.kind === "polygon" && pulseTarget.d) {
+          html += `<path class="focus-pulse-shape" d="${pulseTarget.d}" fill="#2563eb" fill-opacity="0.22" fill-rule="evenodd" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" />`;
+        } else if (pulseTarget.kind === "merge") {
+          if (pulseTarget.srcD) {
+            html += `<path class="focus-pulse-shape" d="${pulseTarget.srcD}" fill="#f59e0b" fill-opacity="0.26" fill-rule="evenodd" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" />`;
+          }
+          if (pulseTarget.srcCenter && pulseTarget.dstCenter) {
+            const [sx, sy] = pulseTarget.srcCenter;
+            const [dx, dy] = pulseTarget.dstCenter;
+            html += `<line class="focus-pulse-shape" x1="${sx}" y1="${sy}" x2="${dx}" y2="${dy}" stroke="#2563eb" stroke-width="3" stroke-dasharray="6,4" />`;
+            html += `<circle cx="${dx}" cy="${dy}" r="5.5" fill="#2563eb" stroke="#fff" stroke-width="1.5" class="focus-pulse-shape" />`;
+          }
+        } else if (pulseTarget.kind === "point") {
+          html += `<circle cx="${pcx}" cy="${pcy}" r="6" fill="#2563eb" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.5" class="focus-pulse-shape" />`;
+        }
+        html += `<circle class="focus-pulse-ring" cx="${pcx}" cy="${pcy}" r="10" />`;
+        html += `</g>`;
+      }
+
+      svg.innerHTML = html;
+      svg.querySelectorAll(".unit-poly").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (suppressNextClick || rulerMode) return;
+          if (
+            editMapMode &&
+            (editSubTool === "wall" ||
+              editSubTool === "store" ||
+              editSubTool === "pin" ||
+              (editSubTool === "remove" && removeSubMode === "box"))
+          ) return; // let click bubble to #overlay
+          ev.stopPropagation();
+          onUnitClick(Number(el.dataset.uid));
+        });
+      });
+      svg.querySelectorAll(".hole-hit").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (suppressNextClick || rulerMode || !editMapMode || editSubTool !== "remove" || removeSubMode !== "click") return;
+          ev.stopPropagation();
+          const rawUnit = state.units.find((u) => u.instance_id === Number(el.dataset.uid));
+          if (!rawUnit) return;
+          const ring = rawUnit.polygons_px?.[Number(el.dataset.polyIdx)]?.[Number(el.dataset.holeIdx)];
+          if (!ring) return;
+          fillHoleRing(rawUnit, ring);
+        });
+      });
+      svg.querySelectorAll(".added-store-group.removable").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (suppressNextClick) return;
+          ev.stopPropagation();
+          deleteAddedStoreAt(Number(el.dataset.addedIdx));
+        });
+      });
+      svg.querySelectorAll(".wall-group.removable").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (suppressNextClick) return;
+          ev.stopPropagation();
+          deleteWallAt(Number(el.dataset.wallIdx));
+        });
+      });
+      svg.querySelectorAll(".pin-group.removable").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (suppressNextClick) return;
+          ev.stopPropagation();
+          deleteCustomPin(el.dataset.pinSection, Number(el.dataset.pinIdx));
+        });
+      });
+      svg.querySelectorAll(".marker-hit").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (suppressNextClick || rulerMode) return;
+          if (editMapMode) {
+            if (editSubTool !== "remove") return;
+            ev.stopPropagation();
+            const section = el.dataset.section;
+            const idx = Number(el.dataset.idx);
+            const rawM = state[section === "entrances" ? "entrances" : "pois"][idx];
+            if (!rawM) return;
+            const eff = effectiveMarker(section, rawM);
+            pushUndoSnapshot();
+            upsertMarkerOverride(section, rawM, { ignore: !eff.ignored });
+            renderStagedChanges();
+            showToast(eff.ignored ? "Restored marker" : "Ignored marker");
+            return;
+          }
+          ev.stopPropagation();
+          selectMarker(el.dataset.section, Number(el.dataset.idx));
+        });
+      });
+      updateQueueBadge();
+    }
+
+    function applyTransform(animate = false) {
+      const wrap = $("canvasWrap");
+      wrap.style.transition = animate ? "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+      wrap.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    }
+
+    function clientToImagePx(clientX, clientY) {
+      const rect = $("viewport").getBoundingClientRect();
+      return [
+        (clientX - rect.left - panX) / zoom,
+        (clientY - rect.top - panY) / zoom,
+      ];
+    }
+
+    function fitZoom(animate = false) {
+      const vp = $("viewport");
+      const vpW = vp.clientWidth;
+      const vpH = vp.clientHeight;
+      const rawZoom = Math.min((vpW - 48) / state.image_width, (vpH - 48) / state.image_height, 1.5);
+      zoom = Math.max(0.2, Math.min(5.0, rawZoom));
+      panX = (vpW - state.image_width * zoom) / 2;
+      panY = (vpH - state.image_height * zoom) / 2;
+      applyTransform(animate);
+    }
+
+    function zoomAtPoint(nextZoom, vpX, vpY, animate = false) {
+      const clamped = Math.max(0.2, Math.min(5.0, nextZoom));
+      const imgX = (vpX - panX) / zoom;
+      const imgY = (vpY - panY) / zoom;
+      panX = vpX - imgX * clamped;
+      panY = vpY - imgY * clamped;
+      zoom = clamped;
+      applyTransform(animate);
+    }
+
+    function unitBoundsPx(rawUnit) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const poly of rawUnit.polygons_px || []) {
+        for (const ring of poly) {
+          for (const pt of ring) {
+            if (pt[0] < minX) minX = pt[0];
+            if (pt[0] > maxX) maxX = pt[0];
+            if (pt[1] < minY) minY = pt[1];
+            if (pt[1] > maxY) maxY = pt[1];
+          }
+        }
+      }
+      if (isFinite(minX) && isFinite(maxX) && isFinite(minY) && isFinite(maxY)) {
+        return {
+          minX,
+          minY,
+          maxX,
+          maxY,
+          width: maxX - minX,
+          height: maxY - minY,
+          cx: (minX + maxX) / 2,
+          cy: (minY + maxY) / 2,
+        };
+      }
+      return null;
+    }
+
+    function unitCenterPx(rawUnit) {
+      const bounds = unitBoundsPx(rawUnit);
+      return bounds ? [bounds.cx, bounds.cy] : rawUnit.label_point_px;
+    }
+
+    function polylineCenterPx(pts) {
+      if (!pts || !pts.length) return [0, 0];
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const [x, y] of pts) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+      return [(minX + maxX) / 2, (minY + maxY) / 2];
+    }
+
+    function focusPointPx(xPx, yPx, { minZoom = 1.35 } = {}) {
+      const vp = $("viewport");
+      if (zoom < minZoom) {
+        zoom = Math.min(5.0, minZoom);
+      }
+      panX = vp.clientWidth / 2 - xPx * zoom;
+      panY = vp.clientHeight / 2 - yPx * zoom;
+      applyTransform(true);
+    }
+
+    function flashMapTarget(target) {
+      if (pulseTimer) {
+        clearTimeout(pulseTimer);
+        pulseTimer = null;
+      }
+      pulseTarget = target;
+      renderOverlay();
+      pulseTimer = setTimeout(() => {
+        pulseTarget = null;
+        pulseTimer = null;
+        const g = document.getElementById("focusPulseGroup");
+        if (g) g.remove();
+      }, 1650);
+    }
+
+    function isOverrideEmpty(ovr) {
+      return (
+        !ovr.name &&
+        !ovr.category &&
+        !(ovr.aliases && ovr.aliases.length) &&
+        !ovr.ignore &&
+        !ovr.merge_into
+      );
+    }
+
+    function focusUnit(rawUnit) {
+      const vp = $("viewport");
+      const bounds = unitBoundsPx(rawUnit);
+      if (bounds && bounds.width > 0 && bounds.height > 0) {
+        const maxFitZoom = Math.min(
+          (vp.clientWidth * 0.8) / bounds.width,
+          (vp.clientHeight * 0.8) / bounds.height
+        );
+        if (zoom > maxFitZoom) {
+          zoom = Math.max(0.2, maxFitZoom);
+        }
+        panX = vp.clientWidth / 2 - bounds.cx * zoom;
+        panY = vp.clientHeight / 2 - bounds.cy * zoom;
+        applyTransform(true);
+        flashMapTarget({
+          kind: "polygon",
+          d: polygonToPathD(rawUnit.polygons_px),
+          center: [bounds.cx, bounds.cy],
+        });
+        return;
+      }
+      const [cx, cy] = rawUnit.label_point_px;
+      panX = vp.clientWidth / 2 - cx * zoom;
+      panY = vp.clientHeight / 2 - cy * zoom;
+      applyTransform(true);
+      flashMapTarget({ kind: "point", center: [cx, cy] });
+    }
+
+    function setModeBanner(msg) {
+      const b = $("modeBanner");
+      if (msg) { b.textContent = msg; b.classList.add("show"); }
+      else { b.classList.remove("show"); }
+    }
+
+    function setSidebarCollapsed(collapsed) {
+      $("storeSidebar").classList.toggle("collapsed", collapsed);
+    }
+
+    function updateUndoRedoButtons() {
+      const undoBtn = $("ribbonUndoBtn");
+      const redoBtn = $("ribbonRedoBtn");
+      const hasMidDraw =
+        editMapMode &&
+        (wallPts.length > 0 || storePts.length > 0 || storeBoxStart !== null || wipeBoxStart !== null);
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0 && !hasMidDraw;
+      if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function updateSidebarRailLabel(visibleStoreCount) {
+      const railLabel = $("railLabel");
+      const expandBtn = $("expandSidebarBtn");
+      if (!railLabel) return;
+      if (editMapMode) {
+        const stagedTotal =
+          (draftOverrides.split_lines?.length || 0) +
+          (draftOverrides.added_units?.length || 0) +
+          getCustomPins().length +
+          getIgnoredEntries().length +
+          getMergeEntries().length +
+          (draftOverrides.fill_holes || []).length;
+        railLabel.textContent = stagedTotal ? `Edit Map (${stagedTotal})` : "Edit Map";
+        if (expandBtn) expandBtn.title = "Expand Edit Map panel";
+      } else {
+        const count =
+          typeof visibleStoreCount === "number"
+            ? visibleStoreCount
+            : state
+              ? visibleListUnits().length
+              : 0;
+        railLabel.textContent = `Stores (${count})`;
+        if (expandBtn) expandBtn.title = "Expand store list";
+      }
+    }
+
+    function syncInspectorVisibility() {
+      $("editRibbon").classList.toggle("open", editMapMode);
+      if (editMapMode) {
+        $("rightInspector").style.display = "none";
+        $("storeSidebarContent").style.display = "none";
+        $("editMapCard").style.display = "flex";
+        updateSidebarRailLabel();
+        return;
+      }
+      $("rightInspector").style.display = "flex";
+      $("storeSidebarContent").style.display = "flex";
+      $("editMapCard").style.display = "none";
+      updateSidebarRailLabel();
+      if (selectedUnitId !== null && state?.units?.some((u) => u.instance_id === selectedUnitId)) {
+        $("inspectorEmpty").style.display = "none";
+        $("markerInspector").style.display = "none";
+        $("unitInspector").style.display = "flex";
+      } else if (selectedMarker !== null) {
+        $("inspectorEmpty").style.display = "none";
+        $("unitInspector").style.display = "none";
+        $("markerInspector").style.display = "flex";
+      } else {
+        $("inspectorEmpty").style.display = "block";
+        $("unitInspector").style.display = "none";
+        $("markerInspector").style.display = "none";
+      }
+    }
+
+    function takeSnapshot() {
+      return {
+        overrides: JSON.parse(JSON.stringify(draftOverrides)),
+        pending: Array.from(pendingFieldEdits.entries()).map(([k, v]) => [
+          k,
+          { name: v.name, category: v.category, aliases: [...v.aliases] },
+        ]),
+      };
+    }
+
+    function pushUndoSnapshot() {
+      undoStack.push(takeSnapshot());
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+      redoStack.length = 0;
+      updateUndoRedoButtons();
+    }
+
+    function restoreSnapshot(snap) {
+      draftOverrides = snap.overrides || { schema_version: "1.0.0", venue_id: state?.venue_id || "", units: [], amenities: [], entrances: [], split_lines: [], added_units: [], fill_holes: [] };
+      draftOverrides.units = draftOverrides.units || [];
+      draftOverrides.amenities = draftOverrides.amenities || [];
+      draftOverrides.entrances = draftOverrides.entrances || [];
+      draftOverrides.split_lines = draftOverrides.split_lines || [];
+      draftOverrides.added_units = draftOverrides.added_units || [];
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+      pendingFieldEdits.clear();
+      for (const [k, v] of snap.pending || []) pendingFieldEdits.set(k, v);
+      if (editingAddedIdx !== null && editingAddedIdx >= draftOverrides.added_units.length) {
+        closeAddedStoreEditor();
+      }
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      updateUndoRedoButtons();
+      if (!editMapMode) {
+        if (selectedUnitId !== null && state.units.some((u) => u.instance_id === selectedUnitId)) {
+          selectUnit(selectedUnitId);
+        } else if (selectedMarker !== null) {
+          selectMarker(selectedMarker.section, selectedMarker.idx);
+        }
+      }
+    }
+
+    function undoAction() {
+      if (editMapMode && editSubTool === "wall" && wallPts.length > 0) {
+        wallPts.pop();
+        if (wallPts.length === 0) $("angleBadge").style.display = "none";
+        updateWallInfo();
+        renderOverlay();
+        showToast("Undid wall point");
+        return;
+      }
+      if (editMapMode && editSubTool === "store") {
+        if (storeShapeMode === "box" && storeBoxStart !== null) {
+          storeBoxStart = null;
+          $("angleBadge").style.display = "none";
+          updateStoreDrawInfo();
+          renderOverlay();
+          showToast("Cancelled rectangle");
+          return;
+        }
+        if (storePts.length > 0) {
+          storePts.pop();
+          alignGuideLine = null;
+          if (storePts.length === 0) $("angleBadge").style.display = "none";
+          updateStoreDrawInfo();
+          renderOverlay();
+          showToast("Undid corner");
+          return;
+        }
+      }
+      if (editMapMode && editSubTool === "remove" && removeSubMode === "box" && wipeBoxStart !== null) {
+        wipeBoxStart = null;
+        wallCursorPx = null;
+        updateRemoveInfo();
+        renderOverlay();
+        showToast("Cancelled wipe box");
+        return;
+      }
+      if (!undoStack.length) {
+        showToast("Nothing to undo");
+        return;
+      }
+      redoStack.push(takeSnapshot());
+      restoreSnapshot(undoStack.pop());
+      updateUndoRedoButtons();
+      showToast("Undid last change");
+    }
+
+    function redoAction() {
+      if (!redoStack.length) {
+        showToast("Nothing to redo");
+        return;
+      }
+      undoStack.push(takeSnapshot());
+      restoreSnapshot(redoStack.pop());
+      updateUndoRedoButtons();
+      showToast("Redid change");
+    }
+
+    function getCustomPins() {
+      const out = [];
+      for (const [section, stateKey] of [["entrances", "entrances"], ["amenities", "pois"]]) {
+        const list = draftOverrides[section] || [];
+        const baseList = state?.[stateKey] || [];
+        list.forEach((entry, idx) => {
+          if (entry.ignore) return;
+          const matchesBase = baseList.some((m) => sameAnchor(entry.anchor_px, [m.x_px, m.y_px], 20));
+          if (!matchesBase) out.push({ section, idx, entry });
+        });
+      }
+      return out;
+    }
+
+    function polygonCentroidPx(pts) {
+      if (!pts || !pts.length) return [0, 0];
+      let sx = 0, sy = 0;
+      for (const [x, y] of pts) { sx += x; sy += y; }
+      return [sx / pts.length, sy / pts.length];
+    }
+
+    function isAddedUnitInState(entry) {
+      const c = polygonCentroidPx(entry.polygon_px);
+      return (state?.units || []).some((u) => !u.ignored && sameAnchor(u.label_point_px, c, 10));
+    }
+
+    function findAddedUnitIndexForUnit(rawUnit) {
+      const list = draftOverrides.added_units || [];
+      return list.findIndex((entry) => sameAnchor(polygonCentroidPx(entry.polygon_px), rawUnit.label_point_px, 10));
+    }
+
+    function onUnitClick(uid) {
+      if (editMapMode) {
+        const raw = state.units.find((u) => u.instance_id === uid);
+        if (!raw) return;
+        if (editSubTool === "remove") {
+          const addedIdx = findAddedUnitIndexForUnit(raw);
+          if (addedIdx >= 0) {
+            deleteAddedStoreAt(addedIdx);
+            return;
+          }
+          const eff = effectiveUnit(raw);
+          pushUndoSnapshot();
+          pendingFieldEdits.delete(raw.instance_id);
+          upsertUnitOverride(raw, { ignore: !eff.ignored, merge_into: null });
+          let healedHole = false;
+          if (!eff.ignored) {
+            const enc = findEnclosingHoleForPoint(unitCenterPx(raw), raw.instance_id);
+            if (enc) {
+              draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+              const anchor = [Math.round(enc.center[0] * 10) / 10, Math.round(enc.center[1] * 10) / 10];
+              if (!draftOverrides.fill_holes.some((h) => sameAnchor(h.anchor_px, anchor, 4))) {
+                draftOverrides.fill_holes.push({ anchor_px: anchor });
+                healedHole = true;
+              }
+            }
+          }
+          renderStagedChanges();
+          renderOverlay();
+          showToast(
+            eff.ignored
+              ? `Restored #${raw.instance_id}`
+              : healedHole
+                ? `Ignored #${raw.instance_id} & filled enclosing hole`
+                : `Ignored #${raw.instance_id}`
+          );
+          return;
+        }
+        if (editSubTool === "merge") {
+          if (mergeSourceId === null) {
+            mergeSourceId = uid;
+            updateMergeInfo();
+            renderOverlay();
+            return;
+          }
+          if (mergeSourceId === uid) {
+            mergeSourceId = null;
+            updateMergeInfo();
+            renderOverlay();
+            return;
+          }
+          const src = state.units.find((u) => u.instance_id === mergeSourceId);
+          if (src) {
+            pushUndoSnapshot();
+            pendingFieldEdits.delete(src.instance_id);
+            upsertUnitOverride(src, { merge_into: raw.label_point_px });
+            renderStagedChanges();
+            showToast(`Queued merge #${src.instance_id} → #${raw.instance_id}`);
+          }
+          mergeSourceId = null;
+          updateMergeInfo();
+          renderOverlay();
+          return;
+        }
+        return;
+      }
+      selectUnit(uid);
+    }
+
+    function selectUnit(uid, opts = {}) {
+      selectedUnitId = uid;
+      selectedMarker = null;
+      const raw = state.units.find((u) => u.instance_id === uid);
+      if (!raw) return;
+      const u = effectiveUnit(raw);
+
+      syncInspectorVisibility();
+      $("unitHeading").textContent = `Unit #${u.instance_id} (${u.kind})`;
+      const badge = $("unitStatusBadge");
+      badge.textContent = u.ignored ? "ignored" : u.review_status;
+      badge.className = "badge " + (u.ignored ? "" : u.review_status === "confident" ? "green" : u.review_status === "needs_review" ? "amber" : u.review_status === "verified" ? "blue" : "red");
+      $("unitCrop").src = `/api/crop/${u.instance_id}?t=${Date.now()}`;
+      $("unitMeta").textContent = `OCR: ${raw.name ?? "(none)"} · conf ${(raw.confidence * 100).toFixed(0)}% · rot ${raw.ocr_rotation_deg ?? "—"}° · ${raw.area_m2} m²`;
+      $("unitName").value = u.name ?? "";
+      $("unitCategory").value = u.category ?? u.kind;
+      $("unitAliases").value = (u.aliases || []).join(", ");
+      renderOverlay();
+      renderStoreList({ scrollActive: true });
+      if (opts.focus) focusUnit(raw);
+      if (opts.autoFocusInput && !editMapMode && (u.review_status === "missing" || !u.name)) {
+        requestAnimationFrame(() => {
+          $("unitName").focus();
+          $("unitName").select();
+        });
+      }
+    }
+
+    function selectMarker(section, idx) {
+      selectedUnitId = null;
+      selectedMarker = { section, idx };
+      const rawM = state[section === "entrances" ? "entrances" : "pois"][idx];
+      if (!rawM) return;
+      const m = effectiveMarker(section, rawM);
+      syncInspectorVisibility();
+      $("markerHeading").textContent = section === "entrances" ? `Entrance #${idx + 1}` : `Amenity #${idx + 1}`;
+      const badge = $("markerKindBadge");
+      badge.textContent = m.ignored ? "ignored" : m.kind;
+      badge.className = "badge " + (m.ignored ? "" : m.hasOverride ? "green" : "blue");
+      $("markerName").value = m.label_hint ?? "";
+      $("markerCategory").value = m.kind;
+      $("ignoreMarkerBtn").textContent = m.ignored ? "Unignore Marker" : "Ignore Marker";
+      renderOverlay();
+      renderStoreList();
+    }
+
+    function upsertUnitOverride(rawUnit, patch) {
+      const idx = draftOverrides.units.findIndex((o) => sameAnchor(o.anchor_px, rawUnit.label_point_px));
+      const base = idx >= 0 ? draftOverrides.units[idx] : { anchor_px: [...rawUnit.label_point_px] };
+      const next = { ...base, ...patch };
+      if (idx >= 0) draftOverrides.units[idx] = next;
+      else draftOverrides.units.push(next);
+      markDirty();
+      renderMetrics();
+      renderOverlay();
+    }
+
+    function upsertMarkerOverride(section, rawM, patch) {
+      const arr = draftOverrides[section];
+      const idx = arr.findIndex((o) => sameAnchor(o.anchor_px, [rawM.x_px, rawM.y_px], 20));
+      const base = idx >= 0 ? arr[idx] : { anchor_px: [rawM.x_px, rawM.y_px] };
+      const next = { ...base, ...patch };
+      if (idx >= 0) arr[idx] = next;
+      else arr.push(next);
+      markDirty();
+      renderMetrics();
+      renderOverlay();
+    }
+
+    function syncLiveUnitFields() {
+      if (selectedUnitId === null) return;
+      const raw = state.units.find((u) => u.instance_id === selectedUnitId);
+      if (!raw) return;
+
+      const name = $("unitName").value.trim() || null;
+      const category = $("unitCategory").value;
+      const aliases = $("unitAliases").value.split(",").map((s) => s.trim()).filter(Boolean);
+
+      const ovr = findUnitOverride(raw);
+      if (ovr && !ovr.ignore && !ovr.merge_into) {
+        ovr.name = name;
+        ovr.category = category;
+        ovr.aliases = aliases;
+        markDirty();
+      } else {
+        const rawName = raw.name ?? null;
+        const rawCat = raw.category ?? raw.kind;
+        const rawAliases = (raw.aliases || []).join("\n");
+        const nextAliases = aliases.join("\n");
+        if (name === rawName && category === rawCat && nextAliases === rawAliases) {
+          pendingFieldEdits.delete(raw.instance_id);
+        } else {
+          pendingFieldEdits.set(raw.instance_id, { name, category, aliases });
+          markDirty();
+        }
+      }
+
+      renderStoreList();
+      updateOverrideCount();
+    }
+
+    function verifyCurrentUnit() {
+      if (selectedUnitId === null) return;
+      const raw = state.units.find((u) => u.instance_id === selectedUnitId);
+      if (!raw) return;
+
+      const name = $("unitName").value.trim();
+      if (!name) {
+        $("unitName").focus();
+        showToast("Enter a name first, or click Ignore");
+        return;
+      }
+
+      const category = $("unitCategory").value;
+      const aliases = $("unitAliases").value.split(",").map((s) => s.trim()).filter(Boolean);
+
+      pushUndoSnapshot();
+      pendingFieldEdits.delete(raw.instance_id);
+      upsertUnitOverride(raw, { name, category, aliases, ignore: false });
+      renderStagedChanges();
+      selectUnit(raw.instance_id);
+      showToast(`Verified #${raw.instance_id}`);
+    }
+
+    function stepUnit(delta) {
+      const list = visibleListUnits().filter((u) => !u.isStagedAdded);
+      if (!list.length) return;
+      const idx = list.findIndex((u) => u.instance_id === selectedUnitId);
+      const nextIdx = idx < 0 ? 0 : (idx + delta + list.length) % list.length;
+      selectUnit(list[nextIdx].instance_id, { focus: true, autoFocusInput: true });
+    }
+
+    function toggleRulerMode(force) {
+      rulerMode = typeof force === "boolean" ? force : !rulerMode;
+      if (rulerMode && editMapMode) {
+        toggleEditMapMode(false);
+      }
+      rulerPts = [];
+      $("rulerBtn").classList.toggle("active", rulerMode);
+      $("rulerCard").style.display = rulerMode ? "block" : "none";
+      $("viewport").classList.toggle("ruler-active", rulerMode);
+      $("rulerInfo").textContent = "Click two known endpoints on the map (e.g., opposite ends of a measured wall).";
+      setModeBanner(rulerMode ? "Ruler Mode: click Point 1 on the floorplan" : "");
+      renderOverlay();
+    }
+
+    function updateWallInfo() {
+      const finishBtn = $("wallFinishBtn");
+      const undoBtn = $("wallUndoBtn");
+      finishBtn.disabled = wallPts.length < 2;
+      undoBtn.disabled = wallPts.length === 0;
+      if (wallPts.length === 0) {
+        $("wallInfo").textContent = "Click Point 1 on the map to start a wall.";
+      } else if (wallPts.length === 1) {
+        $("wallInfo").textContent = "1 point placed — click Point 2 (or more for corners).";
+      } else {
+        $("wallInfo").textContent = `${wallPts.length} points placed — double-click, press Enter, or click Finish Wall.`;
+      }
+      updateUndoRedoButtons();
+    }
+
+    function updateMergeInfo() {
+      const resetBtn = $("mergeResetBtn");
+      if (mergeSourceId === null) {
+        $("mergeInfo").textContent = "Click the first store fragment to merge, then click the target neighbor store.";
+        resetBtn.style.display = "none";
+      } else {
+        $("mergeInfo").textContent = `Selected Unit #${mergeSourceId} — now click the neighbor store to merge it into.`;
+        resetBtn.style.display = "block";
+      }
+    }
+
+    function setStoreShapeMode(mode) {
+      storeShapeMode = mode;
+      storePts = [];
+      storeBoxStart = null;
+      alignGuideLine = null;
+      wallCursorPx = null;
+      snapTargetPx = null;
+      $("angleBadge").style.display = "none";
+      $("storeShapeBoxBtn").classList.toggle("active", mode === "box");
+      $("storeShapePolyBtn").classList.toggle("active", mode === "poly");
+      $("storePolyActions").style.display = editSubTool === "store" && mode === "poly" ? "inline-flex" : "none";
+      updateStoreDrawInfo();
+      renderOverlay();
+    }
+
+    function openAddedStoreEditor(idx) {
+      const entry = (draftOverrides.added_units || [])[idx];
+      if (!entry) return;
+      editingAddedIdx = idx;
+      $("newStoreName").value = entry.name || "";
+      $("newStoreCategory").value = entry.category || "kiosk";
+      $("addedEditorTitle").textContent = entry.name ? `Editing: ${entry.name}` : "Name New Store";
+      $("addedStoreEditor").style.display = "block";
+      setSidebarCollapsed(false);
+      requestAnimationFrame(() => {
+        $("newStoreName").focus();
+        $("newStoreName").select();
+      });
+    }
+
+    function closeAddedStoreEditor() {
+      editingAddedIdx = null;
+      const ed = $("addedStoreEditor");
+      if (ed) ed.style.display = "none";
+      const inp = $("newStoreName");
+      if (inp) inp.value = "";
+    }
+
+    function syncLiveAddedStoreFields() {
+      if (editingAddedIdx === null) return;
+      const entry = (draftOverrides.added_units || [])[editingAddedIdx];
+      if (!entry) return;
+      entry.name = $("newStoreName").value.trim() || null;
+      entry.category = $("newStoreCategory").value || "kiosk";
+      $("addedEditorTitle").textContent = entry.name ? `Editing: ${entry.name}` : "Name New Store";
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+    }
+
+    function updateStoreDrawInfo() {
+      const finishBtn = $("storeFinishBtn");
+      const undoBtn = $("storeUndoBtn");
+      finishBtn.disabled = storePts.length < 3;
+      undoBtn.disabled = storePts.length === 0;
+      if (storeShapeMode === "box") {
+        $("storeDrawInfo").textContent = storeBoxStart
+          ? "Corner 1 placed — click opposite corner to finish rectangle."
+          : "Click Corner 1 on the map to start a rectangle.";
+        return;
+      }
+      if (storePts.length === 0) {
+        $("storeDrawInfo").textContent = "Click Corner 1 on the map to outline a store/kiosk.";
+      } else if (storePts.length < 3) {
+        $("storeDrawInfo").textContent = `${storePts.length} corner${storePts.length === 1 ? "" : "s"} placed — click at least ${3 - storePts.length} more.`;
+      } else {
+        $("storeDrawInfo").textContent = `${storePts.length} corners placed — click Corner 1 (green), double-click, or press Enter to close.`;
+      }
+      updateUndoRedoButtons();
+    }
+
+    function deleteAddedStoreAt(idx) {
+      const arr = draftOverrides.added_units;
+      if (!arr || idx < 0 || idx >= arr.length) return;
+      pushUndoSnapshot();
+      arr.splice(idx, 1);
+      if (editingAddedIdx === idx) closeAddedStoreEditor();
+      else if (editingAddedIdx !== null && editingAddedIdx > idx) editingAddedIdx -= 1;
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Removed custom store — save to update map");
+    }
+
+    function renderAddedStoreList() {
+      const list = draftOverrides.added_units || [];
+      const container = $("addedStoreList");
+      if (!list.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = list.map((entry, idx) => {
+        const label = escapeHtml(entry.name || "(Unnamed — click to name)");
+        const cat = escapeHtml(entry.category || "kiosk");
+        return `<div class="store-added-row"><span class="staged-item-label store-added-name" data-edit-added-idx="${idx}" title="Click to locate & rename">${label} (${cat})</span><button type="button" class="btn danger" data-added-idx="${idx}">Delete</button></div>`;
+      }).join("");
+      container.querySelectorAll("[data-edit-added-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.dataset.editAddedIdx);
+          const entry = (draftOverrides.added_units || [])[idx];
+          if (entry && entry.polygon_px?.length) {
+            const center = polylineCenterPx(entry.polygon_px);
+            focusPointPx(center[0], center[1]);
+            flashMapTarget({
+              kind: "polygon",
+              d: polygonToPathD([[entry.polygon_px]]),
+              center,
+            });
+          }
+          if (!editMapMode) toggleEditMapMode(true);
+          setEditSubTool("store");
+          openAddedStoreEditor(idx);
+        });
+      });
+      container.querySelectorAll("button[data-added-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => deleteAddedStoreAt(Number(btn.dataset.addedIdx)));
+      });
+    }
+
+    function getIgnoredEntries() {
+      const out = [];
+      (draftOverrides.units || []).forEach((entry, idx) => {
+        if (!entry.ignore) return;
+        const raw = (state?.units || []).find((u) => sameAnchor(entry.anchor_px, u.label_point_px));
+        const label = raw
+          ? `Ignored: #${raw.instance_id}${raw.name ? ` ${raw.name}` : ""}`
+          : "Ignored: Shape";
+        const center = raw ? unitCenterPx(raw) : entry.anchor_px;
+        out.push({ kind: "unit", idx, entry, raw, label, center });
+      });
+      for (const [section, stateKey, fallback] of [
+        ["entrances", "entrances", "Entrance"],
+        ["amenities", "pois", "Amenity"],
+      ]) {
+        (draftOverrides[section] || []).forEach((entry, idx) => {
+          if (!entry.ignore) return;
+          const baseList = state?.[stateKey] || [];
+          const rawIdx = baseList.findIndex((m) => sameAnchor(entry.anchor_px, [m.x_px, m.y_px], 20));
+          const raw = rawIdx >= 0 ? baseList[rawIdx] : null;
+          const hint = raw?.label_hint || entry.name || raw?.kind || entry.category || `${fallback}${rawIdx >= 0 ? ` #${rawIdx + 1}` : ""}`;
+          const center = raw ? [raw.x_px, raw.y_px] : entry.anchor_px;
+          out.push({ kind: section, idx, entry, raw, label: `Ignored: ${hint}`, center });
+        });
+      }
+      return out;
+    }
+
+    function restoreIgnoredEntry(kind, idx) {
+      const arrKey = kind === "unit" ? "units" : kind;
+      const arr = draftOverrides[arrKey];
+      if (!arr || idx < 0 || idx >= arr.length) return;
+      pushUndoSnapshot();
+      const next = { ...arr[idx], ignore: false };
+      if (isOverrideEmpty(next)) arr.splice(idx, 1);
+      else arr[idx] = next;
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Restored ignored item");
+    }
+
+    function renderIgnoredList() {
+      const items = getIgnoredEntries();
+      const container = $("ignoredList");
+      if (!items.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = items.map((item, i) => {
+        return `<div class="ignored-row"><span class="staged-item-label" data-jump-ignored="${i}" title="Click to locate on map">${escapeHtml(item.label)}</span><button type="button" class="btn" data-restore-kind="${item.kind}" data-restore-idx="${item.idx}">Restore</button></div>`;
+      }).join("");
+      container.querySelectorAll("[data-jump-ignored]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = items[Number(el.dataset.jumpIgnored)];
+          if (!item || !item.center) return;
+          const [cx, cy] = item.center;
+          focusPointPx(cx, cy);
+          if (item.kind === "unit" && item.raw?.polygons_px) {
+            flashMapTarget({
+              kind: "polygon",
+              d: polygonToPathD(item.raw.polygons_px),
+              center: [cx, cy],
+            });
+          } else {
+            flashMapTarget({ kind: "point", center: [cx, cy] });
+          }
+        });
+      });
+      container.querySelectorAll("button[data-restore-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => restoreIgnoredEntry(btn.dataset.restoreKind, Number(btn.dataset.restoreIdx)));
+      });
+    }
+
+    function getMergeEntries() {
+      const out = [];
+      (draftOverrides.units || []).forEach((entry, idx) => {
+        if (!entry.merge_into) return;
+        const src = (state?.units || []).find((u) => sameAnchor(entry.anchor_px, u.label_point_px));
+        const dst = (state?.units || []).find((u) => sameAnchor(entry.merge_into, u.label_point_px));
+        const srcLabel = src ? `#${src.instance_id}` : "Unit";
+        const dstLabel = dst ? `#${dst.instance_id}${dst.name ? ` ${dst.name}` : ""}` : "Target";
+        const srcCenter = src ? unitCenterPx(src) : entry.anchor_px;
+        const dstCenter = dst ? unitCenterPx(dst) : entry.merge_into;
+        const center = [(srcCenter[0] + dstCenter[0]) / 2, (srcCenter[1] + dstCenter[1]) / 2];
+        out.push({ idx, entry, src, dst, srcCenter, dstCenter, center, label: `Merge: ${srcLabel} → ${dstLabel}` });
+      });
+      return out;
+    }
+
+    function cancelMergeAt(idx) {
+      const arr = draftOverrides.units;
+      if (!arr || idx < 0 || idx >= arr.length) return;
+      pushUndoSnapshot();
+      const next = { ...arr[idx] };
+      delete next.merge_into;
+      if (isOverrideEmpty(next)) arr.splice(idx, 1);
+      else arr[idx] = next;
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Cancelled queued merge");
+    }
+
+    function renderMergeList() {
+      const items = getMergeEntries();
+      const container = $("mergeList");
+      if (!items.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = items.map((item, i) => {
+        return `<div class="merge-row"><span class="staged-item-label" data-jump-merge="${i}" title="Click to locate on map">${escapeHtml(item.label)}</span><button type="button" class="btn" data-cancel-merge-idx="${item.idx}">Cancel</button></div>`;
+      }).join("");
+      container.querySelectorAll("[data-jump-merge]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = items[Number(el.dataset.jumpMerge)];
+          if (!item) return;
+          focusPointPx(item.center[0], item.center[1]);
+          flashMapTarget({
+            kind: "merge",
+            srcD: item.src?.polygons_px ? polygonToPathD(item.src.polygons_px) : null,
+            srcCenter: item.srcCenter,
+            dstCenter: item.dstCenter,
+            center: item.center,
+          });
+        });
+      });
+      container.querySelectorAll("button[data-cancel-merge-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => cancelMergeAt(Number(btn.dataset.cancelMergeIdx)));
+      });
+    }
+
+    function fillHoleRing(rawUnit, ring) {
+      const center = polylineCenterPx(ring);
+      const anchor = [Math.round(center[0] * 10) / 10, Math.round(center[1] * 10) / 10];
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+      if (draftOverrides.fill_holes.some((h) => pointInRingPx(h.anchor_px, ring) || sameAnchor(h.anchor_px, anchor, 4))) {
+        showToast("That hole is already staged for removal");
+        return;
+      }
+      pushUndoSnapshot();
+      draftOverrides.fill_holes.push({ anchor_px: anchor });
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast(`Filled hole in #${rawUnit.instance_id}`);
+    }
+
+    function removeFillHoleAt(idx) {
+      const arr = draftOverrides.fill_holes;
+      if (!arr || idx < 0 || idx >= arr.length) return;
+      pushUndoSnapshot();
+      arr.splice(idx, 1);
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Restored interior hole");
+    }
+
+    function renderHoleList() {
+      const list = draftOverrides.fill_holes || [];
+      const container = $("holeList");
+      if (!container) return;
+      if (!list.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = list.map((entry, idx) => {
+        let ownerLabel = `Hole #${idx + 1}`;
+        for (const u of state?.units || []) {
+          const hit = (u.polygons_px || []).some((poly) =>
+            poly.slice(1).some((ring) => pointInRingPx(entry.anchor_px, ring) || sameAnchor(entry.anchor_px, polylineCenterPx(ring), 6))
+          );
+          if (hit) {
+            ownerLabel = `Hole in #${u.instance_id}${u.name ? ` ${u.name}` : ""}`;
+            break;
+          }
+        }
+        return `<div class="hole-row"><span class="staged-item-label" data-jump-hole="${idx}" title="Click to locate on map">${escapeHtml(ownerLabel)}</span><button type="button" class="btn" data-restore-hole-idx="${idx}">Restore</button></div>`;
+      }).join("");
+      container.querySelectorAll("[data-jump-hole]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const entry = (draftOverrides.fill_holes || [])[Number(el.dataset.jumpHole)];
+          if (!entry?.anchor_px) return;
+          const [hx, hy] = entry.anchor_px;
+          focusPointPx(hx, hy, { minZoom: 2.0 });
+          flashMapTarget({ kind: "point", center: [hx, hy] });
+        });
+      });
+      container.querySelectorAll("button[data-restore-hole-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => removeFillHoleAt(Number(btn.dataset.restoreHoleIdx)));
+      });
+    }
+
+    function renderEditSummary() {
+      const wallCount = draftOverrides.split_lines?.length || 0;
+      const storeCount = draftOverrides.added_units?.length || 0;
+      const pinCount = getCustomPins().length;
+      const ignoreCount = getIgnoredEntries().length;
+      const mergeCount = getMergeEntries().length;
+      const holeCount = (draftOverrides.fill_holes || []).length;
+      const parts = [];
+      if (wallCount) parts.push(`${wallCount} wall${wallCount === 1 ? "" : "s"}`);
+      if (storeCount) parts.push(`${storeCount} store${storeCount === 1 ? "" : "s"}`);
+      if (pinCount) parts.push(`${pinCount} pin${pinCount === 1 ? "" : "s"}`);
+      if (ignoreCount) parts.push(`${ignoreCount} ignored`);
+      if (mergeCount) parts.push(`${mergeCount} merge${mergeCount === 1 ? "" : "s"}`);
+      if (holeCount) parts.push(`${holeCount} hole${holeCount === 1 ? "" : "s"} filled`);
+      const section = $("stagedChangesSection");
+      if (parts.length) {
+        $("editSummary").textContent = parts.join(" · ");
+        if (section) section.style.display = "flex";
+      } else {
+        $("editSummary").textContent = "";
+        if (section) section.style.display = "none";
+      }
+      updateSidebarRailLabel();
+    }
+
+    function renderStagedChanges() {
+      renderEditSummary();
+      renderWallList();
+      renderAddedStoreList();
+      renderPinList();
+      renderIgnoredList();
+      renderMergeList();
+      renderHoleList();
+    }
+
+    function deleteWallAt(idx) {
+      if (!draftOverrides.split_lines || idx < 0 || idx >= draftOverrides.split_lines.length) return;
+      pushUndoSnapshot();
+      draftOverrides.split_lines.splice(idx, 1);
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Removed wall — save to update polygons");
+    }
+
+    function deleteCustomPin(section, idx) {
+      const arr = draftOverrides[section];
+      if (!arr || idx < 0 || idx >= arr.length) return;
+      pushUndoSnapshot();
+      arr.splice(idx, 1);
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Removed custom pin");
+    }
+
+    function renderPinList() {
+      const pins = getCustomPins();
+      const container = $("pinList");
+      if (!pins.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = pins.map(({ section, idx, entry }, i) => {
+        const label = escapeHtml(entry.name || "Pin");
+        const cat = escapeHtml(entry.category || (section === "entrances" ? "entrance" : "amenity"));
+        return `<div class="pin-row"><span class="staged-item-label" data-jump-pin="${i}" title="Click to locate on map">${label} (${cat})</span><button type="button" class="btn danger" data-pin-section="${section}" data-pin-idx="${idx}">Delete</button></div>`;
+      }).join("");
+      container.querySelectorAll("[data-jump-pin]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const pin = pins[Number(el.dataset.jumpPin)];
+          if (!pin?.entry?.anchor_px) return;
+          const [px, py] = pin.entry.anchor_px;
+          focusPointPx(px, py);
+          flashMapTarget({ kind: "point", center: [px, py] });
+        });
+      });
+      container.querySelectorAll("button[data-pin-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => deleteCustomPin(btn.dataset.pinSection, Number(btn.dataset.pinIdx)));
+      });
+    }
+
+    function placeNewPin(ev) {
+      if (suppressNextClick || !editMapMode || editSubTool !== "pin") return;
+      const name = $("newPinName").value.trim();
+      if (!name) {
+        $("newPinName").focus();
+        showToast("Enter a pin name first (e.g. Restrooms or Pear Entrance)");
+        return;
+      }
+      const category = $("newPinCategory").value;
+      const [xPx, yPx] = clientToImagePx(ev.clientX, ev.clientY);
+      const pt = [Math.round(xPx * 10) / 10, Math.round(yPx * 10) / 10];
+      const section = category === "entrance" ? "entrances" : "amenities";
+      pushUndoSnapshot();
+      draftOverrides[section] = draftOverrides[section] || [];
+      draftOverrides[section].push({ anchor_px: pt, name, category, ignore: false });
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      $("newPinName").value = "";
+      $("newPinName").focus();
+      showToast(`Placed pin "${name}"`);
+    }
+
+    function renderWallList() {
+      const list = draftOverrides.split_lines || [];
+      const container = $("wallList");
+      if (!list.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = list.map((w, idx) => {
+        const count = w.points_px?.length || 0;
+        return `<div class="wall-row"><span class="staged-item-label" data-jump-wall="${idx}" title="Click to locate on map">Wall #${idx + 1} (${count} pts)</span><button type="button" class="btn danger" data-wall-idx="${idx}">Delete</button></div>`;
+      }).join("");
+      container.querySelectorAll("[data-jump-wall]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.dataset.jumpWall);
+          const w = (draftOverrides.split_lines || [])[idx];
+          if (!w?.points_px?.length) return;
+          const center = polylineCenterPx(w.points_px);
+          focusPointPx(center[0], center[1]);
+          flashMapTarget({ kind: "wall", pts: w.points_px, center });
+        });
+      });
+      container.querySelectorAll("button[data-wall-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => deleteWallAt(Number(btn.dataset.wallIdx)));
+      });
+    }
+
+    function updateRemoveInfo() {
+      const info = $("removeInfo");
+      if (!info) return;
+      if (removeSubMode === "box") {
+        info.textContent = wipeBoxStart
+          ? "Click the opposite corner to wipe all interior holes & trapped specks inside that rectangle."
+          : "Click two opposite corners around a word/logo to wipe all interior holes inside that box.";
+      } else {
+        info.innerHTML = "Click an interior letter hole to fill it, click a store/marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.";
+      }
+      updateUndoRedoButtons();
+    }
+
+    function setRemoveSubMode(mode) {
+      removeSubMode = mode;
+      wipeBoxStart = null;
+      wallCursorPx = null;
+      $("removeClickModeBtn").classList.toggle("active", mode === "click");
+      $("removeBoxModeBtn").classList.toggle("active", mode === "box");
+      updateRemoveInfo();
+      updateEditViewportClassAndBanner();
+      renderOverlay();
+    }
+
+    function handleWipeBoxClick(ev) {
+      if (suppressNextClick || !editMapMode || editSubTool !== "remove" || removeSubMode !== "box") return;
+      const pt = clientToImagePx(ev.clientX, ev.clientY);
+      if (!wipeBoxStart) {
+        wipeBoxStart = pt;
+        wallCursorPx = pt;
+        updateRemoveInfo();
+        renderOverlay();
+        return;
+      }
+      const minX = Math.min(wipeBoxStart[0], pt[0]);
+      const maxX = Math.max(wipeBoxStart[0], pt[0]);
+      const minY = Math.min(wipeBoxStart[1], pt[1]);
+      const maxY = Math.max(wipeBoxStart[1], pt[1]);
+      wipeBoxStart = null;
+      wallCursorPx = null;
+      updateRemoveInfo();
+
+      const inBox = ([x, y]) => x >= minX && x <= maxX && y >= minY && y <= maxY;
+      const holesToAdd = [];
+      const matchedRings = [];
+      for (const u of state?.units || []) {
+        const eff = effectiveUnit(u);
+        if (eff.ignored) continue;
+        for (const poly of u.polygons_px || []) {
+          for (let h = 1; h < poly.length; h++) {
+            const ring = poly[h];
+            if (ring.length < 3 || isHoleFilled(ring)) continue;
+            const c = polylineCenterPx(ring);
+            if (inBox(c)) {
+              holesToAdd.push([Math.round(c[0] * 10) / 10, Math.round(c[1] * 10) / 10]);
+              matchedRings.push(ring);
+            }
+          }
+        }
+      }
+      const nestedToIgnore = [];
+      for (const u of state?.units || []) {
+        const eff = effectiveUnit(u);
+        if (eff.ignored) continue;
+        const c = unitCenterPx(u);
+        if (!inBox(c)) continue;
+        const insideMatchedHole = matchedRings.some((ring) => pointInRingPx(c, ring));
+        if (u.parent_instance_id !== null || insideMatchedHole) {
+          nestedToIgnore.push(u);
+        }
+      }
+      if (!holesToAdd.length && !nestedToIgnore.length) {
+        renderOverlay();
+        showToast("No interior holes found in that box");
+        return;
+      }
+      pushUndoSnapshot();
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+      let addedHoles = 0;
+      for (const anchor of holesToAdd) {
+        if (!draftOverrides.fill_holes.some((h) => sameAnchor(h.anchor_px, anchor, 4))) {
+          draftOverrides.fill_holes.push({ anchor_px: anchor });
+          addedHoles += 1;
+        }
+      }
+      for (const u of nestedToIgnore) {
+        pendingFieldEdits.delete(u.instance_id);
+        upsertUnitOverride(u, { ignore: true, merge_into: null });
+      }
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      const parts = [];
+      if (addedHoles) parts.push(`filled ${addedHoles} hole${addedHoles === 1 ? "" : "s"}`);
+      if (nestedToIgnore.length) parts.push(`ignored ${nestedToIgnore.length} trapped unit${nestedToIgnore.length === 1 ? "" : "s"}`);
+      showToast(`Box wipe: ${parts.join(" & ")}`);
+    }
+
+    function updateEditViewportClassAndBanner() {
+      const vp = $("viewport");
+      vp.classList.remove("edit-wall", "edit-store", "edit-pin", "edit-remove", "edit-merge", "remove-box");
+      if (!editMapMode) {
+        $("angleBadge").style.display = "none";
+        setModeBanner(rulerMode ? "Ruler Mode: click Point 1 on the floorplan" : "");
+        return;
+      }
+      setModeBanner("");
+      if (!editSubTool) {
+        $("angleBadge").style.display = "none";
+        return;
+      }
+      vp.classList.add(`edit-${editSubTool}`);
+      if (editSubTool === "remove" && removeSubMode === "box") {
+        vp.classList.add("remove-box");
+      }
+      if (editSubTool === "pin" || editSubTool === "remove" || editSubTool === "merge") {
+        $("angleBadge").style.display = "none";
+      }
+    }
+
+    const EDIT_TOOL_LABELS = {
+      wall: "Split Store",
+      merge: "Merge Stores",
+      store: "Add Store",
+      pin: "Add Pin",
+      remove: "Remove / Ignore",
+    };
+
+    function setEditSubTool(tool) {
+      editSubTool = tool;
+      wallPts = [];
+      storePts = [];
+      storeBoxStart = null;
+      wipeBoxStart = null;
+      alignGuideLine = null;
+      wallCursorPx = null;
+      snapTargetPx = null;
+      mergeSourceId = null;
+      if (tool !== "store") closeAddedStoreEditor();
+      $("angleBadge").style.display = "none";
+      $("toolWallBtn").classList.toggle("active", tool === "wall");
+      $("toolStoreBtn").classList.toggle("active", tool === "store");
+      $("toolPinBtn").classList.toggle("active", tool === "pin");
+      $("toolRemoveBtn").classList.toggle("active", tool === "remove");
+      $("toolMergeBtn").classList.toggle("active", tool === "merge");
+      const badge = $("activeEditToolBadge");
+      if (badge) {
+        badge.textContent = tool ? (EDIT_TOOL_LABELS[tool] || tool) : "No Tool";
+        badge.className = tool ? "badge blue" : "badge";
+      }
+      $("ribbonIdleHint").style.display = !tool ? "inline" : "none";
+      $("snapControlRow").style.display = tool === "wall" || tool === "store" ? "inline-flex" : "none";
+      $("ribbonWallActions").style.display = tool === "wall" ? "inline-flex" : "none";
+      $("ribbonStoreShapeRow").style.display = tool === "store" ? "inline-flex" : "none";
+      $("storePolyActions").style.display = tool === "store" && storeShapeMode === "poly" ? "inline-flex" : "none";
+      $("ribbonRemoveModeRow").style.display = tool === "remove" ? "inline-flex" : "none";
+      $("ribbonMergeActions").style.display = tool === "merge" ? "inline-flex" : "none";
+      $("ribbonPinHint").style.display = tool === "pin" ? "inline" : "none";
+      $("subIdlePanel").style.display = !tool ? "block" : "none";
+      $("subWallPanel").style.display = tool === "wall" ? "block" : "none";
+      $("subStorePanel").style.display = tool === "store" ? "block" : "none";
+      $("subPinPanel").style.display = tool === "pin" ? "block" : "none";
+      $("subRemovePanel").style.display = tool === "remove" ? "block" : "none";
+      $("subMergePanel").style.display = tool === "merge" ? "block" : "none";
+      updateWallInfo();
+      updateStoreDrawInfo();
+      updateRemoveInfo();
+      updateMergeInfo();
+      updateEditViewportClassAndBanner();
+      updateUndoRedoButtons();
+      renderOverlay();
+    }
+
+    function toggleEditMapMode(force) {
+      const prevEditMode = editMapMode;
+      editMapMode = typeof force === "boolean" ? force : !editMapMode;
+      if (!prevEditMode && editMapMode) {
+        savedStoresCollapsed = $("storeSidebar").classList.contains("collapsed");
+        setSidebarCollapsed(false);
+      } else if (prevEditMode && !editMapMode) {
+        setSidebarCollapsed(savedStoresCollapsed);
+      }
+      if (editMapMode && rulerMode) {
+        rulerMode = false;
+        rulerPts = [];
+        $("viewport").classList.remove("ruler-active");
+        $("rulerBtn").classList.remove("active");
+        $("rulerCard").style.display = "none";
+      }
+      wallPts = [];
+      storePts = [];
+      storeBoxStart = null;
+      wipeBoxStart = null;
+      alignGuideLine = null;
+      wallCursorPx = null;
+      snapTargetPx = null;
+      mergeSourceId = null;
+      closeAddedStoreEditor();
+      $("angleBadge").style.display = "none";
+      $("editMapBtn").classList.toggle("active", editMapMode);
+      syncInspectorVisibility();
+      if (editMapMode) {
+        setEditSubTool(null);
+        renderStagedChanges();
+      } else {
+        updateEditViewportClassAndBanner();
+        renderOverlay();
+      }
+    }
+
+    function projectPointToSegment(px, py, ax, ay, bx, by) {
+      const dx = bx - ax;
+      const dy = by - ay;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq < 1e-9) return [ax, ay];
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+      return [ax + t * dx, ay + t * dy];
+    }
+
+    function findSnapPoint(rawPt, altKey) {
+      const toggle = $("snapToggle");
+      if (!toggle || !toggle.checked || altKey) return null;
+      const tolPx = 10.0 / Math.max(zoom, 0.2);
+      const [rx, ry] = rawPt;
+
+      let bestVert = null;
+      let bestVertDist = tolPx;
+      let bestEdge = null;
+      let bestEdgeDist = tolPx;
+
+      const considerVert = (vx, vy) => {
+        const d = Math.hypot(rx - vx, ry - vy);
+        if (d < bestVertDist) {
+          bestVertDist = d;
+          bestVert = [Math.round(vx * 10) / 10, Math.round(vy * 10) / 10];
+        }
+      };
+
+      const considerEdge = (ax, ay, bx, by) => {
+        const [qx, qy] = projectPointToSegment(rx, ry, ax, ay, bx, by);
+        const d = Math.hypot(rx - qx, ry - qy);
+        if (d < bestEdgeDist) {
+          bestEdgeDist = d;
+          bestEdge = [Math.round(qx * 10) / 10, Math.round(qy * 10) / 10];
+        }
+      };
+
+      for (const rawUnit of state.units) {
+        const u = effectiveUnit(rawUnit);
+        if (u.ignored) continue;
+        for (const poly of u.polygons_px || []) {
+          for (const ring of poly) {
+            for (let i = 0; i < ring.length; i++) {
+              const a = ring[i];
+              considerVert(a[0], a[1]);
+              if (i + 1 < ring.length) {
+                const b = ring[i + 1];
+                considerEdge(a[0], a[1], b[0], b[1]);
+              }
+            }
+          }
+        }
+      }
+
+      for (const wall of draftOverrides.split_lines || []) {
+        const pts = wall.points_px || [];
+        for (let i = 0; i < pts.length; i++) {
+          considerVert(pts[i][0], pts[i][1]);
+          if (i + 1 < pts.length) {
+            considerEdge(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+          }
+        }
+      }
+
+      for (let i = 0; i < wallPts.length - 1; i++) {
+        considerVert(wallPts[i][0], wallPts[i][1]);
+      }
+
+      return bestVert || bestEdge;
+    }
+
+    function normalizeAxisDeg(deg) {
+      return ((Math.round(deg) % 180) + 180) % 180;
+    }
+
+    function computeSegmentDeg(a, b) {
+      return normalizeAxisDeg((Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI);
+    }
+
+    function resolveDrawCursor(rawPt, altKey, activePts = wallPts, allowCloseFirst = false) {
+      const snapOn = Boolean($("snapToggle")?.checked) && !altKey;
+      const anchor = activePts.length > 0 ? activePts[activePts.length - 1] : null;
+      const roundPt = (p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
+
+      if (snapOn) {
+        if (allowCloseFirst && activePts.length >= 3) {
+          const [fx, fy] = activePts[0];
+          const tolClose = 10.0 / Math.max(zoom, 0.2);
+          if (Math.hypot(rawPt[0] - fx, rawPt[1] - fy) <= tolClose) {
+            return {
+              pt: [fx, fy],
+              wallSnapped: true,
+              angleSnapped: false,
+              angleDeg: anchor ? computeSegmentDeg(anchor, [fx, fy]) : null,
+              closeFirst: true,
+            };
+          }
+        }
+        const wallSnap = findSnapPoint(rawPt, false);
+        if (wallSnap) {
+          return {
+            pt: wallSnap,
+            wallSnapped: true,
+            angleSnapped: false,
+            angleDeg: anchor ? computeSegmentDeg(anchor, wallSnap) : null,
+            closeFirst: false,
+            alignGuide: null,
+          };
+        }
+        if (anchor) {
+          const dx = rawPt[0] - anchor[0];
+          const dy = rawPt[1] - anchor[1];
+          const len = Math.hypot(dx, dy);
+          const tolAlign = 8.0 / Math.max(zoom, 0.2);
+          if (len >= 4.0 / Math.max(zoom, 0.2)) {
+            const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+            const targetDeg = Math.round(deg / 45) * 45;
+            if (Math.abs(deg - targetDeg) <= 6.0) {
+              const rad = (targetDeg * Math.PI) / 180;
+              const ux = Math.cos(rad);
+              const uy = Math.sin(rad);
+              const proj = dx * ux + dy * uy;
+              let finalPt = [anchor[0] + proj * ux, anchor[1] + proj * uy];
+              let wallSnapped = false;
+              let alignGuide = null;
+
+              if (allowCloseFirst && activePts.length >= 2) {
+                const [fx, fy] = activePts[0];
+                const t = (fx - anchor[0]) * ux + (fy - anchor[1]) * uy;
+                const inter = [anchor[0] + t * ux, anchor[1] + t * uy];
+                if (Math.hypot(finalPt[0] - inter[0], finalPt[1] - inter[1]) <= tolAlign) {
+                  finalPt = inter;
+                  alignGuide = [[fx, fy], roundPt(inter)];
+                }
+              }
+
+              if (!alignGuide) {
+                const rayWallSnap = findSnapPoint(finalPt, false);
+                if (rayWallSnap) {
+                  const snapDeg = (Math.atan2(rayWallSnap[1] - anchor[1], rayWallSnap[0] - anchor[0]) * 180) / Math.PI;
+                  if (Math.abs(snapDeg - targetDeg) <= 1.5) {
+                    finalPt = rayWallSnap;
+                    wallSnapped = true;
+                  }
+                }
+              }
+              return {
+                pt: roundPt(finalPt),
+                wallSnapped,
+                angleSnapped: true,
+                angleDeg: normalizeAxisDeg(targetDeg),
+                closeFirst: false,
+                alignGuide,
+              };
+            }
+          }
+
+          if (allowCloseFirst && activePts.length >= 2) {
+            const [fx, fy] = activePts[0];
+            const pt = roundPt(rawPt);
+            if (Math.abs(pt[0] - fx) <= tolAlign) {
+              const snappedPt = [fx, pt[1]];
+              return {
+                pt: snappedPt,
+                wallSnapped: false,
+                angleSnapped: false,
+                angleDeg: computeSegmentDeg(anchor, snappedPt),
+                closeFirst: false,
+                alignGuide: [[fx, fy], snappedPt],
+              };
+            }
+            if (Math.abs(pt[1] - fy) <= tolAlign) {
+              const snappedPt = [pt[0], fy];
+              return {
+                pt: snappedPt,
+                wallSnapped: false,
+                angleSnapped: false,
+                angleDeg: computeSegmentDeg(anchor, snappedPt),
+                closeFirst: false,
+                alignGuide: [[fx, fy], snappedPt],
+              };
+            }
+          }
+        }
+      }
+
+      const pt = roundPt(rawPt);
+      return {
+        pt,
+        wallSnapped: false,
+        angleSnapped: false,
+        angleDeg: anchor ? computeSegmentDeg(anchor, pt) : null,
+        closeFirst: false,
+        alignGuide: null,
+      };
+    }
+
+    function handleWallClick(ev) {
+      if (suppressNextClick || !editMapMode || editSubTool !== "wall") return;
+      const rawPt = clientToImagePx(ev.clientX, ev.clientY);
+      const res = resolveDrawCursor(rawPt, ev.altKey, wallPts, false);
+      const pt = res.pt;
+      if (wallPts.length > 0) {
+        const prev = wallPts[wallPts.length - 1];
+        if (Math.hypot(pt[0] - prev[0], pt[1] - prev[1]) < 3.0) return;
+      }
+      wallPts.push(pt);
+      wallCursorPx = pt;
+      updateWallInfo();
+      renderOverlay();
+    }
+
+    function commitNewAddedStore(polyPts) {
+      pushUndoSnapshot();
+      draftOverrides.added_units = draftOverrides.added_units || [];
+      draftOverrides.added_units.push({
+        polygon_px: polyPts,
+        name: null,
+        category: $("newStoreCategory").value || "kiosk",
+      });
+      storePts = [];
+      storeBoxStart = null;
+      alignGuideLine = null;
+      wallCursorPx = null;
+      snapTargetPx = null;
+      $("angleBadge").style.display = "none";
+      markDirty();
+      updateStoreDrawInfo();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      openAddedStoreEditor(draftOverrides.added_units.length - 1);
+      showToast("Store outlined — type its name to verify");
+    }
+
+    function handleStoreClick(ev) {
+      if (suppressNextClick || !editMapMode || editSubTool !== "store") return;
+      const rawPt = clientToImagePx(ev.clientX, ev.clientY);
+
+      if (storeShapeMode === "box") {
+        const res = resolveDrawCursor(rawPt, ev.altKey, [], false);
+        if (storeBoxStart === null) {
+          closeAddedStoreEditor();
+          storeBoxStart = res.pt;
+          wallCursorPx = res.pt;
+          updateStoreDrawInfo();
+          renderOverlay();
+        } else {
+          const x0 = Math.min(storeBoxStart[0], res.pt[0]);
+          const y0 = Math.min(storeBoxStart[1], res.pt[1]);
+          const x1 = Math.max(storeBoxStart[0], res.pt[0]);
+          const y1 = Math.max(storeBoxStart[1], res.pt[1]);
+          if (x1 - x0 < 3 || y1 - y0 < 3) return;
+          commitNewAddedStore([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+        }
+        return;
+      }
+
+      if (storePts.length === 0) closeAddedStoreEditor();
+      if (storePts.length >= 3) {
+        const [fx, fy] = storePts[0];
+        if (Math.hypot(rawPt[0] - fx, rawPt[1] - fy) <= 10.0 / Math.max(zoom, 0.2)) {
+          finishStore();
+          return;
+        }
+      }
+      const res = resolveDrawCursor(rawPt, ev.altKey, storePts, true);
+      if (res.closeFirst) {
+        finishStore();
+        return;
+      }
+      const pt = res.pt;
+      if (storePts.length > 0) {
+        const prev = storePts[storePts.length - 1];
+        if (Math.hypot(pt[0] - prev[0], pt[1] - prev[1]) < 3.0) return;
+      }
+      storePts.push(pt);
+      wallCursorPx = pt;
+      alignGuideLine = null;
+      updateStoreDrawInfo();
+      renderOverlay();
+    }
+
+    function handleWallDblClick(ev) {
+      if (!editMapMode) return;
+      if (editSubTool === "wall") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (wallPts.length >= 2) finishWall();
+      } else if (editSubTool === "store" && storeShapeMode === "poly") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (storePts.length >= 3) finishStore();
+      }
+    }
+
+    function finishStore() {
+      if (storePts.length < 3) return;
+      commitNewAddedStore(storePts.map((p) => [...p]));
+    }
+
+    function finishWall() {
+      if (wallPts.length < 2) return;
+      pushUndoSnapshot();
+      draftOverrides.split_lines = draftOverrides.split_lines || [];
+      draftOverrides.split_lines.push({ points_px: wallPts.map((p) => [...p]) });
+      wallPts = [];
+      wallCursorPx = null;
+      $("angleBadge").style.display = "none";
+      markDirty();
+      updateWallInfo();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Wall staged — click Apply Map Edits & Save");
+    }
+
+    function handleRulerClick(ev) {
+      if (suppressNextClick || !rulerMode) return;
+      const [xPx, yPx] = clientToImagePx(ev.clientX, ev.clientY);
+      if (rulerPts.length >= 2) rulerPts = [];
+      rulerPts.push([Math.round(xPx * 10) / 10, Math.round(yPx * 10) / 10]);
+      if (rulerPts.length === 1) {
+        setModeBanner("Ruler Mode: click Point 2 on the floorplan");
+        $("rulerInfo").textContent = `Point 1: (${rulerPts[0][0]}, ${rulerPts[0][1]}) px — now click Point 2.`;
+      } else {
+        const pxDist = Math.hypot(rulerPts[1][0] - rulerPts[0][0], rulerPts[1][1] - rulerPts[0][1]);
+        setModeBanner(`Measured ${pxDist.toFixed(1)} px — enter meters and click Save Scale`);
+        $("rulerInfo").textContent = `Distance: ${pxDist.toFixed(1)} px. Enter the real length in meters below.`;
+        $("rulerDistInput").focus();
+      }
+      renderOverlay();
+    }
+
+    async function saveOverrides() {
+      for (const [uid, edit] of pendingFieldEdits.entries()) {
+        const raw = state.units.find((u) => u.instance_id === uid);
+        if (!raw) continue;
+        const idx = draftOverrides.units.findIndex((o) => sameAnchor(o.anchor_px, raw.label_point_px));
+        const base = idx >= 0 ? draftOverrides.units[idx] : { anchor_px: [...raw.label_point_px] };
+        const next = { ...base, ...edit, ignore: false };
+        if (idx >= 0) draftOverrides.units[idx] = next;
+        else draftOverrides.units.push(next);
+      }
+
+      const saveBtn = $("saveBtn");
+      const editApplyBtn = $("editApplyBtn");
+      const prevSaveText = saveBtn.textContent;
+      const prevApplyText = editApplyBtn.textContent;
+      const hasWalls = (draftOverrides.split_lines?.length || 0) > 0;
+      const hasUnnamedAdded = (draftOverrides.added_units || []).some((a) => !a.name || !a.name.trim());
+      saveBtn.disabled = true;
+      editApplyBtn.disabled = true;
+      const busyLabel = hasWalls || hasUnnamedAdded ? "Splitting & running OCR…" : "Saving…";
+      saveBtn.textContent = busyLabel;
+      editApplyBtn.textContent = busyLabel;
+
+      try {
+        const res = await fetch("/api/overrides", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(draftOverrides),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          saveBtn.textContent = prevSaveText;
+          showToast(`Error: ${data.error}`);
+          return;
+        }
+        pendingFieldEdits.clear();
+        closeAddedStoreEditor();
+        state = data.state;
+        draftOverrides = state.overrides;
+        draftOverrides.split_lines = draftOverrides.split_lines || [];
+        draftOverrides.added_units = draftOverrides.added_units || [];
+        draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+        clearDirty();
+        renderMetrics();
+        renderStagedChanges();
+        renderOverlay();
+        if (selectedUnitId !== null) {
+          if (state.units.some((u) => u.instance_id === selectedUnitId)) {
+            if (!editMapMode) selectUnit(selectedUnitId);
+          } else {
+            selectedUnitId = null;
+          }
+        }
+        syncInspectorVisibility();
+        const warnNote = data.warnings?.length ? ` (${data.warnings.length} warning(s))` : "";
+        showToast(`Saved overrides.yaml${warnNote}`);
+      } finally {
+        saveBtn.disabled = false;
+        editApplyBtn.disabled = false;
+        editApplyBtn.textContent = prevApplyText;
+        if (dirty) saveBtn.textContent = "Save overrides.yaml *";
+        else saveBtn.textContent = "Save overrides.yaml";
+      }
+    }
+
+    async function saveScale() {
+      if (rulerPts.length !== 2) { showToast("Click two points on the map first"); return; }
+      const distM = parseFloat($("rulerDistInput").value);
+      if (!(distM > 0)) { showToast("Enter a positive distance in meters"); return; }
+      const res = await fetch("/api/calibrate-scale", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ p1_px: rulerPts[0], p2_px: rulerPts[1], distance_m: distM }),
+      });
+      const data = await res.json();
+      if (!res.ok) { showToast(`Scale error: ${data.error}`); return; }
+      state.meters_per_pixel = data.meters_per_pixel;
+      $("currentMpp").textContent = String(data.meters_per_pixel);
+      showToast(`Updated config.yaml: ${data.meters_per_pixel} m/px`);
+      toggleRulerMode(false);
+    }
+
+    function wireViewportNavigation() {
+      const vp = $("viewport");
+
+      vp.addEventListener("wheel", (ev) => {
+        ev.preventDefault();
+        const rect = vp.getBoundingClientRect();
+        const factor = Math.exp(-ev.deltaY * 0.0018);
+        zoomAtPoint(zoom * factor, ev.clientX - rect.left, ev.clientY - rect.top, false);
+      }, { passive: false });
+
+      vp.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== 0) return;
+        pointerDown = {
+          id: ev.pointerId,
+          startX: ev.clientX,
+          startY: ev.clientY,
+          origPanX: panX,
+          origPanY: panY,
+        };
+        isDragging = false;
+      });
+
+      vp.addEventListener("pointermove", (ev) => {
+        if (editMapMode && editSubTool === "remove" && removeSubMode === "box" && wipeBoxStart && !isDragging) {
+          const rawPt = clientToImagePx(ev.clientX, ev.clientY);
+          wallCursorPx = rawPt;
+          const wipePrev = $("wipeBoxPreview");
+          if (wipePrev) {
+            wipePrev.setAttribute("x", String(Math.min(wipeBoxStart[0], rawPt[0])));
+            wipePrev.setAttribute("y", String(Math.min(wipeBoxStart[1], rawPt[1])));
+            wipePrev.setAttribute("width", String(Math.abs(rawPt[0] - wipeBoxStart[0])));
+            wipePrev.setAttribute("height", String(Math.abs(rawPt[1] - wipeBoxStart[1])));
+            wipePrev.setAttribute("visibility", "visible");
+          }
+          return;
+        }
+        if (editMapMode && (editSubTool === "wall" || editSubTool === "store") && !isDragging) {
+          const isStore = editSubTool === "store";
+          const isBox = isStore && storeShapeMode === "box";
+          const activePts = isStore ? (isBox ? [] : storePts) : wallPts;
+          const rawPt = clientToImagePx(ev.clientX, ev.clientY);
+          const res = resolveDrawCursor(rawPt, ev.altKey, activePts, isStore && !isBox);
+          snapTargetPx = res.wallSnapped ? res.pt : null;
+          alignGuideLine = res.alignGuide || null;
+          wallCursorPx = res.pt;
+          const ring = $("snapRing");
+          if (ring) {
+            if (res.wallSnapped) {
+              ring.setAttribute("cx", String(res.pt[0]));
+              ring.setAttribute("cy", String(res.pt[1]));
+              ring.setAttribute("visibility", "visible");
+            } else {
+              ring.setAttribute("visibility", "hidden");
+            }
+          }
+          if (isBox) {
+            const boxPrev = $("storeBoxPreview");
+            const angleBadge = $("angleBadge");
+            if (boxPrev && storeBoxStart) {
+              const bx = Math.min(storeBoxStart[0], res.pt[0]);
+              const by = Math.min(storeBoxStart[1], res.pt[1]);
+              const bw = Math.abs(res.pt[0] - storeBoxStart[0]);
+              const bh = Math.abs(res.pt[1] - storeBoxStart[1]);
+              boxPrev.setAttribute("x", String(bx));
+              boxPrev.setAttribute("y", String(by));
+              boxPrev.setAttribute("width", String(bw));
+              boxPrev.setAttribute("height", String(bh));
+              boxPrev.setAttribute("visibility", "visible");
+              if (angleBadge) {
+                const vpRect = vp.getBoundingClientRect();
+                const wm = (bw * state.meters_per_pixel).toFixed(1);
+                const hm = (bh * state.meters_per_pixel).toFixed(1);
+                angleBadge.textContent = `${Math.round(bw)} × ${Math.round(bh)} px (${wm} × ${hm} m)`;
+                angleBadge.classList.add("snapped");
+                angleBadge.style.left = `${ev.clientX - vpRect.left + 14}px`;
+                angleBadge.style.top = `${ev.clientY - vpRect.top - 26}px`;
+                angleBadge.style.display = "block";
+              }
+            } else if (angleBadge) {
+              angleBadge.style.display = "none";
+            }
+          } else {
+            const preview = $("wallPreviewLine");
+            if (preview && activePts.length >= 1) {
+              preview.setAttribute("x2", String(res.pt[0]));
+              preview.setAttribute("y2", String(res.pt[1]));
+              preview.setAttribute("visibility", "visible");
+            }
+            const closePrev = $("storeClosePreview");
+            if (closePrev && isStore && activePts.length >= 2) {
+              closePrev.setAttribute("x2", String(res.pt[0]));
+              closePrev.setAttribute("y2", String(res.pt[1]));
+              closePrev.setAttribute("visibility", "visible");
+            }
+            const agEl = $("alignGuideLine");
+            if (agEl) {
+              if (res.alignGuide) {
+                agEl.setAttribute("x1", String(res.alignGuide[0][0]));
+                agEl.setAttribute("y1", String(res.alignGuide[0][1]));
+                agEl.setAttribute("x2", String(res.alignGuide[1][0]));
+                agEl.setAttribute("y2", String(res.alignGuide[1][1]));
+                agEl.setAttribute("visibility", "visible");
+              } else {
+                agEl.setAttribute("visibility", "hidden");
+              }
+            }
+            const angleBadge = $("angleBadge");
+            if (angleBadge) {
+              if (activePts.length >= 1 && res.angleDeg !== null) {
+                const vpRect = vp.getBoundingClientRect();
+                angleBadge.textContent = res.closeFirst ? `Close (${res.angleDeg}°)` : `${res.angleDeg}°`;
+                angleBadge.classList.toggle("snapped", res.angleSnapped || Boolean(res.closeFirst) || Boolean(res.alignGuide));
+                angleBadge.style.left = `${ev.clientX - vpRect.left + 14}px`;
+                angleBadge.style.top = `${ev.clientY - vpRect.top - 26}px`;
+                angleBadge.style.display = "block";
+              } else {
+                angleBadge.style.display = "none";
+              }
+            }
+          }
+        }
+        if (!pointerDown || ev.pointerId !== pointerDown.id) return;
+        const dx = ev.clientX - pointerDown.startX;
+        const dy = ev.clientY - pointerDown.startY;
+        if (!isDragging && Math.hypot(dx, dy) > 4) {
+          isDragging = true;
+          vp.classList.add("dragging");
+          vp.setPointerCapture(pointerDown.id);
+        }
+        if (isDragging) {
+          panX = pointerDown.origPanX + dx;
+          panY = pointerDown.origPanY + dy;
+          applyTransform(false);
+        }
+      });
+
+      const endDrag = (ev) => {
+        if (!pointerDown || ev.pointerId !== pointerDown.id) return;
+        if (isDragging) {
+          suppressNextClick = true;
+          setTimeout(() => { suppressNextClick = false; }, 0);
+          if (vp.hasPointerCapture(pointerDown.id)) {
+            vp.releasePointerCapture(pointerDown.id);
+          }
+          vp.classList.remove("dragging");
+        }
+        pointerDown = null;
+        isDragging = false;
+      };
+
+      vp.addEventListener("pointerup", endDrag);
+      vp.addEventListener("pointercancel", endDrag);
+      vp.addEventListener("pointerleave", () => {
+        const angleBadge = $("angleBadge");
+        if (angleBadge) angleBadge.style.display = "none";
+      });
+    }
+
+    function wireEvents() {
+      wireViewportNavigation();
+
+      $("expandSidebarBtn").addEventListener("click", () => setSidebarCollapsed(false));
+      $("collapseSidebarBtn").addEventListener("click", () => setSidebarCollapsed(true));
+      $("collapseEditSidebarBtn").addEventListener("click", () => setSidebarCollapsed(true));
+      $("storeSearchInput").addEventListener("input", () => {
+        renderStoreList();
+        updateQueueBadge();
+      });
+      $("storeSortSelect").addEventListener("change", () => {
+        renderStoreList({ scrollActive: true });
+        updateQueueBadge();
+      });
+
+      $("filterBar").querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("filterBar").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderFilterCounts();
+          renderStoreList();
+          const list = visibleListUnits().filter((u) => !u.isStagedAdded);
+          if (activeFilter !== "all") {
+            if (!list.length) {
+              if (!visibleListUnits().length) showToast(`No units in "${activeFilter}"`);
+              renderOverlay();
+            } else if (selectedUnitId === null || !list.some((u) => u.instance_id === selectedUnitId)) {
+              selectUnit(list[0].instance_id, { focus: true, autoFocusInput: true });
+            } else {
+              renderOverlay();
+            }
+          } else {
+            renderOverlay();
+          }
+        });
+      });
+
+      const vp = $("viewport");
+      $("zoomInBtn").addEventListener("click", () => zoomAtPoint(zoom * 1.25, vp.clientWidth / 2, vp.clientHeight / 2, true));
+      $("zoomOutBtn").addEventListener("click", () => zoomAtPoint(zoom / 1.25, vp.clientWidth / 2, vp.clientHeight / 2, true));
+      $("zoomFitBtn").addEventListener("click", () => fitZoom(true));
+      $("saveBtn").addEventListener("click", saveOverrides);
+      $("editMapBtn").addEventListener("click", () => toggleEditMapMode());
+      $("exitEditMapBtn").addEventListener("click", () => toggleEditMapMode(false));
+      $("toolWallBtn").addEventListener("click", () => setEditSubTool(editSubTool === "wall" ? null : "wall"));
+      $("toolStoreBtn").addEventListener("click", () => setEditSubTool(editSubTool === "store" ? null : "store"));
+      $("toolPinBtn").addEventListener("click", () => setEditSubTool(editSubTool === "pin" ? null : "pin"));
+      $("toolRemoveBtn").addEventListener("click", () => setEditSubTool(editSubTool === "remove" ? null : "remove"));
+      $("removeClickModeBtn").addEventListener("click", () => setRemoveSubMode("click"));
+      $("removeBoxModeBtn").addEventListener("click", () => setRemoveSubMode("box"));
+      $("toolMergeBtn").addEventListener("click", () => setEditSubTool(editSubTool === "merge" ? null : "merge"));
+      $("ribbonUndoBtn").addEventListener("click", undoAction);
+      $("ribbonRedoBtn").addEventListener("click", redoAction);
+      $("mergeResetBtn").addEventListener("click", () => {
+        mergeSourceId = null;
+        updateMergeInfo();
+        renderOverlay();
+      });
+      $("wallUndoBtn").addEventListener("click", () => {
+        if (wallPts.length > 0) {
+          wallPts.pop();
+          if (wallPts.length === 0) $("angleBadge").style.display = "none";
+          updateWallInfo();
+          renderOverlay();
+        }
+      });
+      $("wallFinishBtn").addEventListener("click", finishWall);
+      $("storeUndoBtn").addEventListener("click", () => {
+        if (storePts.length > 0) {
+          storePts.pop();
+          alignGuideLine = null;
+          if (storePts.length === 0) $("angleBadge").style.display = "none";
+          updateStoreDrawInfo();
+          renderOverlay();
+        }
+      });
+      $("storeFinishBtn").addEventListener("click", finishStore);
+      $("storeShapeBoxBtn").addEventListener("click", () => setStoreShapeMode("box"));
+      $("storeShapePolyBtn").addEventListener("click", () => setStoreShapeMode("poly"));
+      $("newStoreName").addEventListener("input", syncLiveAddedStoreFields);
+      $("newStoreCategory").addEventListener("change", syncLiveAddedStoreFields);
+      $("newStoreName").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); closeAddedStoreEditor(); }
+      });
+      $("doneNamingStoreBtn").addEventListener("click", closeAddedStoreEditor);
+      $("editApplyBtn").addEventListener("click", saveOverrides);
+      $("rulerBtn").addEventListener("click", () => toggleRulerMode());
+      $("rulerResetBtn").addEventListener("click", () => toggleRulerMode(true));
+      $("rulerSaveBtn").addEventListener("click", saveScale);
+      $("overlay").addEventListener("click", (ev) => {
+        handleRulerClick(ev);
+        handleWallClick(ev);
+        handleStoreClick(ev);
+        handleWipeBoxClick(ev);
+        placeNewPin(ev);
+      });
+      $("overlay").addEventListener("dblclick", handleWallDblClick);
+      $("prevBtn").addEventListener("click", () => stepUnit(-1));
+      $("nextBtn").addEventListener("click", () => stepUnit(1));
+      $("verifyBtn").addEventListener("click", verifyCurrentUnit);
+      $("unitName").addEventListener("input", syncLiveUnitFields);
+      $("unitCategory").addEventListener("change", syncLiveUnitFields);
+      $("unitAliases").addEventListener("input", syncLiveUnitFields);
+      $("unitName").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); verifyCurrentUnit(); }
+      });
+      $("unitAliases").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); verifyCurrentUnit(); }
+      });
+      $("clearUnitOvrBtn").addEventListener("click", () => {
+        const raw = state.units.find((u) => u.instance_id === selectedUnitId);
+        if (!raw) return;
+        pushUndoSnapshot();
+        pendingFieldEdits.delete(raw.instance_id);
+        draftOverrides.units = draftOverrides.units.filter((o) => !sameAnchor(o.anchor_px, raw.label_point_px));
+        markDirty();
+        renderMetrics();
+        renderStagedChanges();
+        selectUnit(raw.instance_id);
+      });
+      $("applyMarkerBtn").addEventListener("click", () => {
+        if (!selectedMarker) return;
+        const { section, idx } = selectedMarker;
+        const rawM = state[section === "entrances" ? "entrances" : "pois"][idx];
+        pushUndoSnapshot();
+        upsertMarkerOverride(section, rawM, {
+          name: $("markerName").value.trim() || null,
+          category: $("markerCategory").value,
+          ignore: false,
+        });
+        selectMarker(section, idx);
+        showToast("Staged marker override");
+      });
+      $("ignoreMarkerBtn").addEventListener("click", () => {
+        if (!selectedMarker) return;
+        const { section, idx } = selectedMarker;
+        const rawM = state[section === "entrances" ? "entrances" : "pois"][idx];
+        const eff = effectiveMarker(section, rawM);
+        pushUndoSnapshot();
+        upsertMarkerOverride(section, rawM, { ignore: !eff.ignored });
+        renderStagedChanges();
+        selectMarker(section, idx);
+        showToast(eff.ignored ? "Restored marker" : "Staged marker ignore");
+      });
+      document.addEventListener("keydown", (ev) => {
+        const tag = document.activeElement?.tagName;
+        if ((ev.metaKey || ev.ctrlKey) && tag !== "INPUT" && tag !== "TEXTAREA") {
+          const lower = ev.key.toLowerCase();
+          if (lower === "z") {
+            ev.preventDefault();
+            if (ev.shiftKey) redoAction();
+            else undoAction();
+            return;
+          }
+          if (!ev.metaKey && lower === "y") {
+            ev.preventDefault();
+            redoAction();
+            return;
+          }
+        }
+        if (ev.key === "Escape") {
+          if (editMapMode && editSubTool === "wall" && wallPts.length > 0) {
+            wallPts = [];
+            wallCursorPx = null;
+            snapTargetPx = null;
+            $("angleBadge").style.display = "none";
+            updateWallInfo();
+            renderOverlay();
+            return;
+          }
+          if (editMapMode && editSubTool === "store" && (storePts.length > 0 || storeBoxStart !== null)) {
+            storePts = [];
+            storeBoxStart = null;
+            alignGuideLine = null;
+            wallCursorPx = null;
+            snapTargetPx = null;
+            $("angleBadge").style.display = "none";
+            updateStoreDrawInfo();
+            renderOverlay();
+            return;
+          }
+          if (editMapMode && editSubTool === "remove" && removeSubMode === "box" && wipeBoxStart !== null) {
+            wipeBoxStart = null;
+            wallCursorPx = null;
+            updateRemoveInfo();
+            renderOverlay();
+            return;
+          }
+          if (editMapMode && editSubTool === "merge" && mergeSourceId !== null) {
+            mergeSourceId = null;
+            updateMergeInfo();
+            renderOverlay();
+            return;
+          }
+          if (editMapMode) toggleEditMapMode(false);
+          if (rulerMode) toggleRulerMode(false);
+          setModeBanner("");
+          return;
+        }
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (editMapMode && editSubTool === "wall" && ev.key === "Enter" && wallPts.length >= 2) {
+          ev.preventDefault();
+          finishWall();
+          return;
+        }
+        if (editMapMode && editSubTool === "store" && ev.key === "Enter" && storePts.length >= 3) {
+          ev.preventDefault();
+          finishStore();
+          return;
+        }
+        if (editMapMode && editSubTool === "wall" && ev.key === "Backspace" && wallPts.length > 0) {
+          ev.preventDefault();
+          wallPts.pop();
+          if (wallPts.length === 0) $("angleBadge").style.display = "none";
+          updateWallInfo();
+          renderOverlay();
+          return;
+        }
+        if (editMapMode && editSubTool === "store" && ev.key === "Backspace" && storePts.length > 0) {
+          ev.preventDefault();
+          storePts.pop();
+          if (storePts.length === 0) $("angleBadge").style.display = "none";
+          updateStoreDrawInfo();
+          renderOverlay();
+          return;
+        }
+        if (ev.key === "e" || ev.key === "E") { toggleEditMapMode(); return; }
+        if (editMapMode) return;
+        if (ev.key === "[") stepUnit(-1);
+        if (ev.key === "]") stepUnit(1);
+        if (ev.key === "v" || ev.key === "V") verifyCurrentUnit();
+      });
+      window.addEventListener("beforeunload", (ev) => {
+        if (dirty) { ev.preventDefault(); ev.returnValue = ""; }
+      });
+    }
+
+    async function init() {
+      const res = await fetch("/api/state");
+      state = await res.json();
+      draftOverrides = state.overrides;
+      draftOverrides.split_lines = draftOverrides.split_lines || [];
+      draftOverrides.added_units = draftOverrides.added_units || [];
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+      $("floorplan").src = "/api/image";
+      $("floorplan").addEventListener("load", () => fitZoom(false), { once: true });
+      renderMetrics();
+      renderStagedChanges();
+      updateUndoRedoButtons();
+      renderOverlay();
+      wireEvents();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -5,6 +5,8 @@ Spatial-keyed ``overrides.yaml`` loading and merging will be added in Issue #8.
 
 from __future__ import annotations
 
+import math
+from itertools import pairwise
 from pathlib import Path
 
 import yaml
@@ -219,6 +221,66 @@ class MarkerOverride(BaseModel):
         return _validate_non_negative_point(value, "anchor_px")
 
 
+class SplitLineOverride(BaseModel):
+    """Spatial-keyed multi-point wall polyline used to split merged unit polygons."""
+
+    points_px: list[PointPx] = Field(min_length=2)
+    level_id: str | None = None
+
+    @field_validator("points_px")
+    @classmethod
+    def _check_points_px(cls, value: list[PointPx]) -> list[PointPx]:
+        for pt in value:
+            _validate_non_negative_point(pt, "points_px")
+        total_len = sum(
+            math.hypot(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in pairwise(value)
+        )
+        if total_len < 1.0:
+            raise ValueError(
+                f"split_lines points_px must have total length >= 1.0 px, got {total_len:.3f}"
+            )
+        return value
+
+
+class AddedUnitOverride(BaseModel):
+    """Spatial-keyed polygon override adding a missed store or kiosk unit."""
+
+    polygon_px: list[PointPx] = Field(min_length=3)
+    name: str | None = None
+    category: str = "kiosk"
+    aliases: list[str] = Field(default_factory=list)
+    level_id: str | None = None
+
+    @field_validator("polygon_px")
+    @classmethod
+    def _check_polygon_px(cls, value: list[PointPx]) -> list[PointPx]:
+        for pt in value:
+            _validate_non_negative_point(pt, "polygon_px")
+        n = len(value)
+        area2 = sum(
+            value[i][0] * value[(i + 1) % n][1] - value[(i + 1) % n][0] * value[i][1]
+            for i in range(n)
+        )
+        area_px2 = 0.5 * abs(area2)
+        if area_px2 < 4.0:
+            raise ValueError(
+                f"added_units polygon_px must have area >= 4.0 px^2, got {area_px2:.3f}"
+            )
+        return value
+
+
+class FillHoleOverride(BaseModel):
+    """Spatial-keyed override that fills/removes an unwanted interior hole ring."""
+
+    anchor_px: PointPx
+    level_id: str | None = None
+
+    @field_validator("anchor_px")
+    @classmethod
+    def _check_anchor_px(cls, value: PointPx) -> PointPx:
+        return _validate_non_negative_point(value, "anchor_px")
+
+
 class VenueOverrides(BaseModel):
     """Top-level model loaded from ``data/configs/<venue>/overrides.yaml``."""
 
@@ -227,6 +289,9 @@ class VenueOverrides(BaseModel):
     units: list[UnitOverride] = Field(default_factory=list)
     amenities: list[MarkerOverride] = Field(default_factory=list)
     entrances: list[MarkerOverride] = Field(default_factory=list)
+    split_lines: list[SplitLineOverride] = Field(default_factory=list)
+    added_units: list[AddedUnitOverride] = Field(default_factory=list)
+    fill_holes: list[FillHoleOverride] = Field(default_factory=list)
 
 
 def get_venue_overrides_path(venue: str, data_dir: Path = DEFAULT_DATA_DIR) -> Path:
@@ -277,6 +342,16 @@ def save_venue_overrides(
                 entry.pop("ignore", None)
             cleaned_entries.append(entry)
         payload[section] = cleaned_entries
+    if not payload.get("split_lines"):
+        payload.pop("split_lines", None)
+    if not payload.get("added_units"):
+        payload.pop("added_units", None)
+    else:
+        for entry in payload["added_units"]:
+            if not entry.get("aliases"):
+                entry.pop("aliases", None)
+    if not payload.get("fill_holes"):
+        payload.pop("fill_holes", None)
 
     out_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
     return out_path

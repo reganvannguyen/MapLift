@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -84,6 +85,7 @@ class Stage3Output:
     hitl_override_count: int = 0
     ignored_count: int = 0
     merged_count: int = 0
+    split_count: int = 0
 
 
 def _rasterize_polygonal(
@@ -116,7 +118,7 @@ def _rasterize_polygonal(
 
 
 def _unit_bbox_px(
-    unit: VectorizedUnit,
+    unit: VectorizedUnit | LabeledUnit,
     tf: PixelMetricTransform,
     *,
     img_w: int,
@@ -135,7 +137,7 @@ def _unit_bbox_px(
 
 def extract_unit_crop(
     image_bgr: np.ndarray,
-    unit: VectorizedUnit,
+    unit: VectorizedUnit | LabeledUnit,
     tf: PixelMetricTransform,
     *,
     pad_px: int = 4,
@@ -180,8 +182,8 @@ def extract_unit_crop(
 
 def _extract_nearby_kiosk_crop(
     image_bgr: np.ndarray,
-    unit: VectorizedUnit,
-    other_units: list[VectorizedUnit],
+    unit: VectorizedUnit | LabeledUnit,
+    other_units: Sequence[VectorizedUnit | LabeledUnit],
     tf: PixelMetricTransform,
     *,
     expand_px: int = 44,
@@ -318,6 +320,88 @@ def _classify_review_status(
     return "missing"
 
 
+def label_single_unit(
+    unit: VectorizedUnit | LabeledUnit,
+    all_units: Sequence[VectorizedUnit | LabeledUnit],
+    image_bgr: np.ndarray,
+    config: VenueConfig,
+    engine: OCREngine,
+    tf: PixelMetricTransform,
+) -> LabeledUnit:
+    """Run rotated local OCR and kiosk nearby-label fallback for one unit polygon."""
+    pad_px = config.stage3.ocr_crop_pad_px
+    min_scale = config.stage3.min_crop_scale
+    conf_thresh = config.stage3.confident_threshold
+    rev_thresh = config.stage3.review_threshold
+
+    crop, crop_w, crop_h = extract_unit_crop(
+        image_bgr,
+        unit,
+        tf,
+        pad_px=pad_px,
+        min_crop_scale=min_scale,
+    )
+    prefer_vertical = crop_h > 1.25 * crop_w
+    text, conf, rot, cands = recognize_crop_best_orientation(
+        crop,
+        engine,
+        confident_threshold=conf_thresh,
+        try_270_when_uncertain=True,
+        prefer_vertical=prefer_vertical,
+    )
+    source: LabelSource = "ocr" if text is not None else "unlabeled"
+
+    # Fallback: look into adjacent corridor text for small/blank kiosks.
+    if (unit.kind == "kiosk" or unit.area_m2 <= 30.0) and conf < conf_thresh:
+        nearby_crop = _extract_nearby_kiosk_crop(
+            image_bgr,
+            unit,
+            all_units,
+            tf,
+            expand_px=44,
+            min_crop_scale=min(min_scale, 2.5),
+        )
+        n_text, n_conf, n_rot, n_cands = recognize_crop_best_orientation(
+            nearby_crop,
+            engine,
+            confident_threshold=conf_thresh,
+            try_270_when_uncertain=False,
+            prefer_vertical=False,
+        )
+        if n_text is not None and (text is None or n_conf > conf + 0.05):
+            text = n_text
+            conf = round(min(n_conf, max(0.0, conf_thresh - 0.05)), 4)
+            rot = n_rot
+            cands = n_cands
+            source = "nearby_label"
+
+    review_status = _classify_review_status(
+        text,
+        conf,
+        source,
+        confident_threshold=conf_thresh,
+        review_threshold=rev_thresh,
+    )
+    category = unit.category if isinstance(unit, LabeledUnit) else unit.kind
+    return LabeledUnit(
+        instance_id=unit.instance_id,
+        kind=unit.kind,
+        category=category,
+        parent_instance_id=unit.parent_instance_id,
+        area_m2=unit.area_m2,
+        geometry_m=unit.geometry_m,
+        label_point_m=unit.label_point_m,
+        label_point_px=unit.label_point_px,
+        name=text,
+        aliases=[],
+        confidence=conf,
+        source=source,
+        review_status=review_status,
+        ocr_rotation_deg=rot,
+        raw_ocr_candidates=cands,
+    )
+
+
 def label_stage2_units(
     stage2_output: Stage2Output,
     image_bgr: np.ndarray,
@@ -331,80 +415,10 @@ def label_stage2_units(
         image_width=width,
         meters_per_pixel=stage2_output.meters_per_pixel,
     )
-    pad_px = config.stage3.ocr_crop_pad_px
-    min_scale = config.stage3.min_crop_scale
-    conf_thresh = config.stage3.confident_threshold
-    rev_thresh = config.stage3.review_threshold
-
-    labeled_units: list[LabeledUnit] = []
-    for unit in stage2_output.units:
-        crop, crop_w, crop_h = extract_unit_crop(
-            image_bgr,
-            unit,
-            tf,
-            pad_px=pad_px,
-            min_crop_scale=min_scale,
-        )
-        prefer_vertical = crop_h > 1.25 * crop_w
-        text, conf, rot, cands = recognize_crop_best_orientation(
-            crop,
-            engine,
-            confident_threshold=conf_thresh,
-            try_270_when_uncertain=True,
-            prefer_vertical=prefer_vertical,
-        )
-        source: LabelSource = "ocr" if text is not None else "unlabeled"
-
-        # Fallback: look into adjacent corridor text for small/blank kiosks.
-        if (unit.kind == "kiosk" or unit.area_m2 <= 30.0) and conf < conf_thresh:
-            nearby_crop = _extract_nearby_kiosk_crop(
-                image_bgr,
-                unit,
-                stage2_output.units,
-                tf,
-                expand_px=44,
-                min_crop_scale=min(min_scale, 2.5),
-            )
-            n_text, n_conf, n_rot, n_cands = recognize_crop_best_orientation(
-                nearby_crop,
-                engine,
-                confident_threshold=conf_thresh,
-                try_270_when_uncertain=False,
-                prefer_vertical=False,
-            )
-            if n_text is not None and (text is None or n_conf > conf + 0.05):
-                text = n_text
-                conf = round(min(n_conf, max(0.0, conf_thresh - 0.05)), 4)
-                rot = n_rot
-                cands = n_cands
-                source = "nearby_label"
-
-        review_status = _classify_review_status(
-            text,
-            conf,
-            source,
-            confident_threshold=conf_thresh,
-            review_threshold=rev_thresh,
-        )
-        labeled_units.append(
-            LabeledUnit(
-                instance_id=unit.instance_id,
-                kind=unit.kind,
-                category=unit.kind,
-                parent_instance_id=unit.parent_instance_id,
-                area_m2=unit.area_m2,
-                geometry_m=unit.geometry_m,
-                label_point_m=unit.label_point_m,
-                label_point_px=unit.label_point_px,
-                name=text,
-                aliases=[],
-                confidence=conf,
-                source=source,
-                review_status=review_status,
-                ocr_rotation_deg=rot,
-                raw_ocr_candidates=cands,
-            )
-        )
+    labeled_units = [
+        label_single_unit(unit, stage2_output.units, image_bgr, config, engine, tf)
+        for unit in stage2_output.units
+    ]
 
     return Stage3Output(
         venue_id=stage2_output.venue_id,
@@ -431,6 +445,7 @@ def compute_stage3_metrics(output: Stage3Output) -> dict[str, int | float]:
             "hitl_override_count": output.hitl_override_count,
             "ignored_count": output.ignored_count,
             "merged_count": output.merged_count,
+            "split_count": output.split_count,
         }
 
     auto_count = sum(1 for u in active if u.review_status in ("confident", "verified"))
@@ -443,6 +458,7 @@ def compute_stage3_metrics(output: Stage3Output) -> dict[str, int | float]:
         "hitl_override_count": output.hitl_override_count,
         "ignored_count": output.ignored_count,
         "merged_count": output.merged_count,
+        "split_count": output.split_count,
     }
 
 
@@ -491,6 +507,7 @@ def save_stage3_interim(
         "hitl_override_count": output.hitl_override_count,
         "ignored_count": output.ignored_count,
         "merged_count": output.merged_count,
+        "split_count": output.split_count,
         "metrics": compute_stage3_metrics(output),
     }
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -561,6 +578,7 @@ def load_stage3_interim(
         hitl_override_count=int(payload.get("hitl_override_count", 0)),
         ignored_count=int(payload.get("ignored_count", 0)),
         merged_count=int(payload.get("merged_count", 0)),
+        split_count=int(payload.get("split_count", 0)),
     )
 
 
@@ -587,7 +605,13 @@ def run_stage3(
         image_bgr = load_image_bgr(level.resolve_image_path(repo_root=repo_root))
         stage3_out = label_stage2_units(stage2_out, image_bgr, config, ocr_engine)
         if overrides is not None:
-            stage3_out, _report = apply_overrides(stage3_out, overrides)
+            stage3_out, _report = apply_overrides(
+                stage3_out,
+                overrides,
+                image_bgr=image_bgr,
+                config=config,
+                ocr_engine=ocr_engine,
+            )
         out_path = save_stage3_interim(stage3_out, data_dir=data_dir)
         if render_debug:
             render_stage3_debug(

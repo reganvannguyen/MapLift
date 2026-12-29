@@ -211,7 +211,6 @@ def _extract_seam_carved_instances(
         median_lab = np.median(lab_f[cluster_mask], axis=0)
         lab_dist = np.linalg.norm(lab_f - median_lab[None, None, :], axis=2)
         pure_fill = (cluster_mask & (lab_dist <= lab_tolerance)).astype(np.uint8)
-        all_pure |= pure_fill > 0
 
         num, cc, stats, _ = cv2.connectedComponentsWithStats(pure_fill, connectivity=4)
         for comp_id in range(1, num):
@@ -223,6 +222,9 @@ def _extract_seam_carved_instances(
             w = int(stats[comp_id, cv2.CC_STAT_WIDTH])
             h = int(stats[comp_id, cv2.CC_STAT_HEIGHT])
             comp_sub = ((cc[y : y + h, x : x + w] == comp_id).astype(np.uint8)) * 255
+            # Only protect surviving units so tiny specks inside closed logo letters
+            # (e.g., O, e, L, B, R) do not block hole filling.
+            all_pure[y : y + h, x : x + w] |= comp_sub > 0
             raw_components.append((area, k, (x, y, w, h), comp_sub))
 
     # Paint largest first so smaller nested units (e.g., inset kiosks inside anchors) survive.
@@ -256,6 +258,72 @@ def _extract_seam_carved_instances(
             indices[0][reclaim_mask],
             indices[1][reclaim_mask],
         ]
+
+    # Absorb tiny same-color islands enclosed inside a much larger parent unit
+    # (e.g., hollow centers of stylized anchor logo letters like Sport Chek's "O" or Leon's).
+    unique_ids, counts = np.unique(unit_instances[unit_instances > 0], return_counts=True)
+    area_map = {int(uid): int(cnt) for uid, cnt in zip(unique_ids, counts, strict=True)}
+    ring_kernel = np.ones((3, 3), dtype=np.uint8)
+    absorbed_parents: set[int] = set()
+    any_absorbed = False
+
+    for uid, area in sorted(area_map.items(), key=lambda item: item[1]):
+        if area > 800:
+            continue
+        ys, xs = np.where(unit_instances == uid)
+        if ys.size == 0:
+            continue
+        y0 = max(0, int(ys.min()) - 4)
+        y1 = min(height, int(ys.max()) + 5)
+        x0 = max(0, int(xs.min()) - 4)
+        x1 = min(width, int(xs.max()) + 5)
+        inst_roi = unit_instances[y0:y1, x0:x1]
+        self_mask = (inst_roi == uid).astype(np.uint8)
+        ring = (cv2.dilate(self_mask, ring_kernel) > 0) & (self_mask == 0)
+        other_labels = inst_roi[ring]
+        other_labels = other_labels[other_labels > 0]
+        if other_labels.size == 0:
+            continue
+        vals, cnts = np.unique(other_labels, return_counts=True)
+        best_idx = int(np.argmax(cnts))
+        parent_id = int(vals[best_idx])
+        parent_area = area_map.get(parent_id, 0)
+        if (
+            parent_id != uid
+            and (cnts[best_idx] / other_labels.size) >= 0.75
+            and instance_cluster.get(parent_id) == instance_cluster.get(uid)
+            and area <= 0.10 * parent_area
+        ):
+            unit_instances[unit_instances == uid] = parent_id
+            area_map[parent_id] = parent_area + area
+            instance_cluster.pop(uid, None)
+            absorbed_parents.add(parent_id)
+            any_absorbed = True
+
+    if any_absorbed:
+        # Heal any remaining enclosed ink ring left inside parent units after island absorption.
+        for parent_id in absorbed_parents:
+            ys, xs = np.where(unit_instances == parent_id)
+            if ys.size == 0:
+                continue
+            y0 = max(0, int(ys.min()) - 2)
+            y1 = min(height, int(ys.max()) + 3)
+            x0 = max(0, int(xs.min()) - 2)
+            x1 = min(width, int(xs.max()) + 3)
+            parent_roi = unit_instances[y0:y1, x0:x1]
+            parent_bin = ((parent_roi == parent_id).astype(np.uint8)) * 255
+            filled = _fill_component_holes(parent_bin) > 0
+            parent_roi[filled & (parent_roi == 0)] = parent_id
+
+        # Remap surviving positive IDs to contiguous 1..N preserving relative order.
+        old_ids = sorted(int(uid) for uid in np.unique(unit_instances) if uid > 0)
+        remap = np.zeros(int(unit_instances.max()) + 1, dtype=np.int32)
+        new_cluster: dict[int, int] = {}
+        for new_id, old_id in enumerate(old_ids, start=1):
+            remap[old_id] = new_id
+            new_cluster[new_id] = instance_cluster[old_id]
+        unit_instances = remap[unit_instances]
+        instance_cluster = new_cluster
 
     return unit_instances, instance_cluster
 
