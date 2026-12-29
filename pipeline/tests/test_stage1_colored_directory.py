@@ -168,6 +168,43 @@ def test_orchard_park_real_integration() -> None:
     assert output.corridor_mask[223, 818] == 0
     # Main indoor hallway must be walkable.
     assert output.corridor_mask[750, 1000] == 255
+    # Anchor logo holes (Leon's, Sport Chek, Best Buy, Indigo, etc.) must be filled automatically.
+    for uid, meta in output.unit_metadata.items():
+        if meta.kind == "anchor":
+            anchor_bin = (output.unit_instances == uid).astype(np.uint8)
+            _contours, hier = cv2.findContours(anchor_bin, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+            hole_count = sum(1 for h in hier[0] if h[3] != -1) if hier is not None else 0
+            assert hole_count == 0, f"Anchor #{uid} still has {hole_count} interior hole(s)"
+
+
+def test_stage1_fills_logo_specks_and_absorbs_same_color_logo_island() -> None:
+    """Sub-threshold specks and tiny same-color islands inside closed letters must fill solid."""
+    image = _draw_synthetic_mall(corridor_bgr=(243, 242, 242))
+    slate = (138, 115, 84)
+    dark = (15, 15, 15)
+
+    # Inside the large slate anchor (x=390..480, y=120..300):
+    # 1) A small closed ring mimicking a letter with a sub-threshold slate speck inside.
+    cv2.circle(image, (425, 165), 10, dark, thickness=3)
+    cv2.circle(image, (425, 165), 5, slate, thickness=-1)  # ~78 px < min_unit_area_px=120
+
+    # 2) A larger hollow "O" ring whose interior slate island exceeds min_unit_area_px (~250 px).
+    cv2.circle(image, (435, 240), 14, dark, thickness=4)
+    cv2.circle(image, (435, 240), 9, slate, thickness=-1)  # ~254 px > min_unit_area_px=120
+
+    cfg = _make_synthetic_config(palette_clusters=6)
+    output = create_adapter("colored_directory").extract(image, cfg, "syn-l1")
+    validate_stage1_output(output)
+
+    id_anchor = int(output.unit_instances[200, 440])
+    assert id_anchor > 0
+    # Both letter interiors must belong to the anchor, not holes or fake nested units.
+    assert int(output.unit_instances[165, 425]) == id_anchor
+    assert int(output.unit_instances[240, 435]) == id_anchor
+    anchor_bin = (output.unit_instances == id_anchor).astype(np.uint8)
+    _contours, hier = cv2.findContours(anchor_bin, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    hole_count = sum(1 for h in hier[0] if h[3] != -1) if hier is not None else 0
+    assert hole_count == 0
 
 
 def test_run_stage1_persists_interim_files(tmp_path: Path) -> None:

@@ -358,6 +358,33 @@
       stroke-width: 3 !important;
       stroke-dasharray: none !important;
     }
+    .viewport.edit-remove.remove-box .unit-poly:hover,
+    .viewport.edit-remove.remove-box .marker-hit:hover {
+      fill: inherit;
+      fill-opacity: inherit;
+      stroke: inherit;
+      stroke-width: inherit;
+      stroke-dasharray: inherit;
+    }
+    .hole-hit {
+      fill: #f43f5e;
+      fill-opacity: 0.22;
+      stroke: #be123c;
+      stroke-width: 1.8;
+      stroke-dasharray: 3,2;
+      cursor: pointer;
+    }
+    .hole-hit:hover {
+      fill: #e11d48;
+      fill-opacity: 0.65;
+      stroke: #881337;
+      stroke-width: 2.8;
+      stroke-dasharray: none;
+    }
+    .viewport.edit-remove.remove-box .hole-hit {
+      pointer-events: none;
+    }
+    .viewport.edit-remove.remove-box { cursor: crosshair; }
     .viewport.edit-remove .marker-hit:hover {
       stroke: #dc2626 !important;
       stroke-width: 3.5 !important;
@@ -526,6 +553,18 @@
       font-size: 12px;
       color: #92400e;
     }
+    .hole-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid #ddd6fe;
+      background: #f5f3ff;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #5b21b6;
+    }
     .shape-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -570,6 +609,7 @@
     .pin-row .btn,
     .ignored-row .btn,
     .merge-row .btn,
+    .hole-row .btn,
     .store-added-row .btn {
       padding: 2px 7px;
       font-size: 11px;
@@ -956,7 +996,11 @@
           </div>
 
           <div id="subRemovePanel" style="display:none;">
-            <p class="muted" style="margin:0;">Click any store polygon or marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.</p>
+            <div class="shape-tabs">
+              <button type="button" class="btn active" id="removeClickModeBtn">Click</button>
+              <button type="button" class="btn" id="removeBoxModeBtn">Box Wipe Holes</button>
+            </div>
+            <p class="muted" id="removeInfo" style="margin:0;">Click an interior letter hole to fill it, click a store/marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.</p>
           </div>
 
           <div id="subMergePanel" style="display:none;">
@@ -976,6 +1020,7 @@
             <div class="wall-list" id="pinList"></div>
             <div class="wall-list" id="ignoredList"></div>
             <div class="wall-list" id="mergeList"></div>
+            <div class="wall-list" id="holeList"></div>
           </div>
         </div>
       </div>
@@ -1110,7 +1155,7 @@
     };
 
     let state = null;
-    let draftOverrides = { schema_version: "1.0.0", venue_id: "", units: [], amenities: [], entrances: [], split_lines: [], added_units: [] };
+    let draftOverrides = { schema_version: "1.0.0", venue_id: "", units: [], amenities: [], entrances: [], split_lines: [], added_units: [], fill_holes: [] };
     const pendingFieldEdits = new Map(); // instance_id -> { name, category, aliases }
     let activeFilter = "all";
     let selectedUnitId = null;
@@ -1119,6 +1164,8 @@
     let rulerPts = [];
     let editMapMode = false;
     let editSubTool = "wall"; // 'wall' | 'store' | 'pin' | 'remove' | 'merge'
+    let removeSubMode = "click"; // 'click' | 'box'
+    let wipeBoxStart = null;
     let mergeSourceId = null;
     let wallPts = [];
     let storePts = [];
@@ -1178,6 +1225,7 @@
         (draftOverrides.entrances?.length || 0) +
         (draftOverrides.split_lines?.length || 0) +
         (draftOverrides.added_units?.length || 0) +
+        (draftOverrides.fill_holes?.length || 0) +
         pendingFieldEdits.size;
       $("overrideCount").textContent = String(total);
     }
@@ -1393,6 +1441,7 @@
         (draftOverrides.entrances?.length || 0) +
         (draftOverrides.split_lines?.length || 0) +
         (draftOverrides.added_units?.length || 0) +
+        (draftOverrides.fill_holes?.length || 0) +
         pendingFieldEdits.size;
 
       const okW = rawPct(confidentCount);
@@ -1452,9 +1501,64 @@
       return d;
     }
 
+    function ringToPathD(ring) {
+      if (!ring || !ring.length) return "";
+      let d = `M ${ring[0][0]} ${ring[0][1]} `;
+      for (let i = 1; i < ring.length; i++) d += `L ${ring[i][0]} ${ring[i][1]} `;
+      return d + "Z ";
+    }
+
+    function pointInRingPx(pt, ring) {
+      if (!pt || !ring || ring.length < 3) return false;
+      const [px, py] = pt;
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        const intersect = (yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-12) + xi;
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function isHoleFilled(holeRingPx) {
+      const fills = draftOverrides.fill_holes || [];
+      if (!fills.length) return false;
+      const center = polylineCenterPx(holeRingPx);
+      return fills.some(
+        (entry) => pointInRingPx(entry.anchor_px, holeRingPx) || sameAnchor(entry.anchor_px, center, 6)
+      );
+    }
+
+    function unitVisiblePolygonsPx(u) {
+      return (u.polygons_px || []).map((poly) => {
+        if (poly.length <= 1) return poly;
+        const keptHoles = poly.slice(1).filter((ring) => !isHoleFilled(ring));
+        return [poly[0], ...keptHoles];
+      });
+    }
+
+    function findEnclosingHoleForPoint(ptPx, excludeUid) {
+      for (const candidate of state?.units || []) {
+        if (candidate.instance_id === excludeUid) continue;
+        const eff = effectiveUnit(candidate);
+        if (eff.ignored) continue;
+        for (const poly of candidate.polygons_px || []) {
+          for (let h = 1; h < poly.length; h++) {
+            const ring = poly[h];
+            if (isHoleFilled(ring)) continue;
+            if (pointInRingPx(ptPx, ring)) {
+              return { unit: candidate, ring, center: polylineCenterPx(ring) };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
     function unitPathHtml(u, opts) {
       const { fill, fillOpacity, stroke, strokeWidth, dash = "", extraClass = "" } = opts;
-      return `<path class="unit-poly ${extraClass}" data-uid="${u.instance_id}" d="${polygonToPathD(u.polygons_px)}" fill="${fill}" fill-opacity="${fillOpacity}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round" ${dash} />`;
+      return `<path class="unit-poly ${extraClass}" data-uid="${u.instance_id}" d="${polygonToPathD(unitVisiblePolygonsPx(u))}" fill="${fill}" fill-opacity="${fillOpacity}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round" ${dash} />`;
     }
 
     function renderOverlay() {
@@ -1720,6 +1824,32 @@
         html += `<circle id="snapRing" cx="${sx}" cy="${sy}" r="7" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="2.5" visibility="${sVis}" pointer-events="none" />`;
       }
 
+      if (editMapMode && editSubTool === "remove") {
+        for (const rawUnit of state.units) {
+          const eff = effectiveUnit(rawUnit);
+          if (eff.ignored) continue;
+          (rawUnit.polygons_px || []).forEach((poly, polyIdx) => {
+            for (let holeIdx = 1; holeIdx < poly.length; holeIdx++) {
+              const ring = poly[holeIdx];
+              if (ring.length < 3 || isHoleFilled(ring)) continue;
+              html += `<path class="hole-hit" data-uid="${rawUnit.instance_id}" data-poly-idx="${polyIdx}" data-hole-idx="${holeIdx}" d="${ringToPathD(ring)}" />`;
+            }
+          });
+        }
+        if (removeSubMode === "box" && wipeBoxStart) {
+          const [bx1, by1] = wipeBoxStart;
+          const bx2 = wallCursorPx ? wallCursorPx[0] : bx1;
+          const by2 = wallCursorPx ? wallCursorPx[1] : by1;
+          const rx = Math.min(bx1, bx2);
+          const ry = Math.min(by1, by2);
+          const rw = Math.abs(bx2 - bx1);
+          const rh = Math.abs(by2 - by1);
+          const vis = wallCursorPx ? "visible" : "hidden";
+          html += `<rect id="wipeBoxPreview" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#e11d48" fill-opacity="0.16" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6,4" visibility="${vis}" pointer-events="none" />`;
+          html += `<circle cx="${bx1}" cy="${by1}" r="5" fill="#e11d48" stroke="#fff" stroke-width="1.8" pointer-events="none" />`;
+        }
+      }
+
       if (rulerPts.length >= 1) {
         const [x1, y1] = rulerPts[0];
         html += `<circle cx="${x1}" cy="${y1}" r="7" fill="#dc2626" stroke="#fff" stroke-width="2" />`;
@@ -1760,9 +1890,26 @@
       svg.querySelectorAll(".unit-poly").forEach((el) => {
         el.addEventListener("click", (ev) => {
           if (suppressNextClick || rulerMode) return;
-          if (editMapMode && (editSubTool === "wall" || editSubTool === "store" || editSubTool === "pin")) return; // let click bubble to #overlay
+          if (
+            editMapMode &&
+            (editSubTool === "wall" ||
+              editSubTool === "store" ||
+              editSubTool === "pin" ||
+              (editSubTool === "remove" && removeSubMode === "box"))
+          ) return; // let click bubble to #overlay
           ev.stopPropagation();
           onUnitClick(Number(el.dataset.uid));
+        });
+      });
+      svg.querySelectorAll(".hole-hit").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (suppressNextClick || rulerMode || !editMapMode || editSubTool !== "remove" || removeSubMode !== "click") return;
+          ev.stopPropagation();
+          const rawUnit = state.units.find((u) => u.instance_id === Number(el.dataset.uid));
+          if (!rawUnit) return;
+          const ring = rawUnit.polygons_px?.[Number(el.dataset.polyIdx)]?.[Number(el.dataset.holeIdx)];
+          if (!ring) return;
+          fillHoleRing(rawUnit, ring);
         });
       });
       svg.querySelectorAll(".added-store-group.removable").forEach((el) => {
@@ -2003,12 +2150,13 @@
     }
 
     function restoreSnapshot(snap) {
-      draftOverrides = snap.overrides || { schema_version: "1.0.0", venue_id: state?.venue_id || "", units: [], amenities: [], entrances: [], split_lines: [], added_units: [] };
+      draftOverrides = snap.overrides || { schema_version: "1.0.0", venue_id: state?.venue_id || "", units: [], amenities: [], entrances: [], split_lines: [], added_units: [], fill_holes: [] };
       draftOverrides.units = draftOverrides.units || [];
       draftOverrides.amenities = draftOverrides.amenities || [];
       draftOverrides.entrances = draftOverrides.entrances || [];
       draftOverrides.split_lines = draftOverrides.split_lines || [];
       draftOverrides.added_units = draftOverrides.added_units || [];
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
       pendingFieldEdits.clear();
       for (const [k, v] of snap.pending || []) pendingFieldEdits.set(k, v);
       if (editingAddedIdx !== null && editingAddedIdx >= draftOverrides.added_units.length) {
@@ -2054,6 +2202,14 @@
           showToast("Undid corner");
           return;
         }
+      }
+      if (editMapMode && editSubTool === "remove" && removeSubMode === "box" && wipeBoxStart !== null) {
+        wipeBoxStart = null;
+        wallCursorPx = null;
+        updateRemoveInfo();
+        renderOverlay();
+        showToast("Cancelled wipe box");
+        return;
       }
       if (!undoStack.length) {
         showToast("Nothing to undo");
@@ -2119,8 +2275,27 @@
           pushUndoSnapshot();
           pendingFieldEdits.delete(raw.instance_id);
           upsertUnitOverride(raw, { ignore: !eff.ignored, merge_into: null });
+          let healedHole = false;
+          if (!eff.ignored) {
+            const enc = findEnclosingHoleForPoint(unitCenterPx(raw), raw.instance_id);
+            if (enc) {
+              draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+              const anchor = [Math.round(enc.center[0] * 10) / 10, Math.round(enc.center[1] * 10) / 10];
+              if (!draftOverrides.fill_holes.some((h) => sameAnchor(h.anchor_px, anchor, 4))) {
+                draftOverrides.fill_holes.push({ anchor_px: anchor });
+                healedHole = true;
+              }
+            }
+          }
           renderStagedChanges();
-          showToast(eff.ignored ? `Restored #${raw.instance_id}` : `Ignored #${raw.instance_id}`);
+          renderOverlay();
+          showToast(
+            eff.ignored
+              ? `Restored #${raw.instance_id}`
+              : healedHole
+                ? `Ignored #${raw.instance_id} & filled enclosing hole`
+                : `Ignored #${raw.instance_id}`
+          );
           return;
         }
         if (editSubTool === "merge") {
@@ -2579,18 +2754,84 @@
       });
     }
 
+    function fillHoleRing(rawUnit, ring) {
+      const center = polylineCenterPx(ring);
+      const anchor = [Math.round(center[0] * 10) / 10, Math.round(center[1] * 10) / 10];
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+      if (draftOverrides.fill_holes.some((h) => pointInRingPx(h.anchor_px, ring) || sameAnchor(h.anchor_px, anchor, 4))) {
+        showToast("That hole is already staged for removal");
+        return;
+      }
+      pushUndoSnapshot();
+      draftOverrides.fill_holes.push({ anchor_px: anchor });
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast(`Filled hole in #${rawUnit.instance_id}`);
+    }
+
+    function removeFillHoleAt(idx) {
+      const arr = draftOverrides.fill_holes;
+      if (!arr || idx < 0 || idx >= arr.length) return;
+      pushUndoSnapshot();
+      arr.splice(idx, 1);
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      showToast("Restored interior hole");
+    }
+
+    function renderHoleList() {
+      const list = draftOverrides.fill_holes || [];
+      const container = $("holeList");
+      if (!container) return;
+      if (!list.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = list.map((entry, idx) => {
+        let ownerLabel = `Hole #${idx + 1}`;
+        for (const u of state?.units || []) {
+          const hit = (u.polygons_px || []).some((poly) =>
+            poly.slice(1).some((ring) => pointInRingPx(entry.anchor_px, ring) || sameAnchor(entry.anchor_px, polylineCenterPx(ring), 6))
+          );
+          if (hit) {
+            ownerLabel = `Hole in #${u.instance_id}${u.name ? ` ${u.name}` : ""}`;
+            break;
+          }
+        }
+        return `<div class="hole-row"><span class="staged-item-label" data-jump-hole="${idx}" title="Click to locate on map">${escapeHtml(ownerLabel)}</span><button type="button" class="btn" data-restore-hole-idx="${idx}">Restore</button></div>`;
+      }).join("");
+      container.querySelectorAll("[data-jump-hole]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const entry = (draftOverrides.fill_holes || [])[Number(el.dataset.jumpHole)];
+          if (!entry?.anchor_px) return;
+          const [hx, hy] = entry.anchor_px;
+          focusPointPx(hx, hy, { minZoom: 2.0 });
+          flashMapTarget({ kind: "point", center: [hx, hy] });
+        });
+      });
+      container.querySelectorAll("button[data-restore-hole-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => removeFillHoleAt(Number(btn.dataset.restoreHoleIdx)));
+      });
+    }
+
     function renderEditSummary() {
       const wallCount = draftOverrides.split_lines?.length || 0;
       const storeCount = draftOverrides.added_units?.length || 0;
       const pinCount = getCustomPins().length;
       const ignoreCount = getIgnoredEntries().length;
       const mergeCount = getMergeEntries().length;
+      const holeCount = (draftOverrides.fill_holes || []).length;
       const parts = [];
       if (wallCount) parts.push(`${wallCount} wall${wallCount === 1 ? "" : "s"}`);
       if (storeCount) parts.push(`${storeCount} store${storeCount === 1 ? "" : "s"}`);
       if (pinCount) parts.push(`${pinCount} pin${pinCount === 1 ? "" : "s"}`);
       if (ignoreCount) parts.push(`${ignoreCount} ignored`);
       if (mergeCount) parts.push(`${mergeCount} merge${mergeCount === 1 ? "" : "s"}`);
+      if (holeCount) parts.push(`${holeCount} hole${holeCount === 1 ? "" : "s"} filled`);
       const section = $("stagedChangesSection");
       if (parts.length) {
         $("editSummary").textContent = parts.join(" · ");
@@ -2608,6 +2849,7 @@
       renderPinList();
       renderIgnoredList();
       renderMergeList();
+      renderHoleList();
     }
 
     function deleteWallAt(idx) {
@@ -2709,15 +2951,116 @@
       });
     }
 
+    function updateRemoveInfo() {
+      const info = $("removeInfo");
+      if (!info) return;
+      if (removeSubMode === "box") {
+        info.textContent = wipeBoxStart
+          ? "Click the opposite corner to wipe all interior holes & trapped specks inside that rectangle."
+          : "Click two opposite corners around a word/logo to wipe all interior holes inside that box.";
+      } else {
+        info.innerHTML = "Click an interior letter hole to fill it, click a store/marker to <strong>Ignore / Restore</strong> it, or click a custom wall/store/pin to delete it.";
+      }
+    }
+
+    function setRemoveSubMode(mode) {
+      removeSubMode = mode;
+      wipeBoxStart = null;
+      wallCursorPx = null;
+      $("removeClickModeBtn").classList.toggle("active", mode === "click");
+      $("removeBoxModeBtn").classList.toggle("active", mode === "box");
+      updateRemoveInfo();
+      updateEditViewportClassAndBanner();
+      renderOverlay();
+    }
+
+    function handleWipeBoxClick(ev) {
+      if (suppressNextClick || !editMapMode || editSubTool !== "remove" || removeSubMode !== "box") return;
+      const pt = clientToImagePx(ev.clientX, ev.clientY);
+      if (!wipeBoxStart) {
+        wipeBoxStart = pt;
+        wallCursorPx = pt;
+        updateRemoveInfo();
+        renderOverlay();
+        return;
+      }
+      const minX = Math.min(wipeBoxStart[0], pt[0]);
+      const maxX = Math.max(wipeBoxStart[0], pt[0]);
+      const minY = Math.min(wipeBoxStart[1], pt[1]);
+      const maxY = Math.max(wipeBoxStart[1], pt[1]);
+      wipeBoxStart = null;
+      wallCursorPx = null;
+      updateRemoveInfo();
+
+      const inBox = ([x, y]) => x >= minX && x <= maxX && y >= minY && y <= maxY;
+      const holesToAdd = [];
+      const matchedRings = [];
+      for (const u of state?.units || []) {
+        const eff = effectiveUnit(u);
+        if (eff.ignored) continue;
+        for (const poly of u.polygons_px || []) {
+          for (let h = 1; h < poly.length; h++) {
+            const ring = poly[h];
+            if (ring.length < 3 || isHoleFilled(ring)) continue;
+            const c = polylineCenterPx(ring);
+            if (inBox(c)) {
+              holesToAdd.push([Math.round(c[0] * 10) / 10, Math.round(c[1] * 10) / 10]);
+              matchedRings.push(ring);
+            }
+          }
+        }
+      }
+      const nestedToIgnore = [];
+      for (const u of state?.units || []) {
+        const eff = effectiveUnit(u);
+        if (eff.ignored) continue;
+        const c = unitCenterPx(u);
+        if (!inBox(c)) continue;
+        const insideMatchedHole = matchedRings.some((ring) => pointInRingPx(c, ring));
+        if (u.parent_instance_id !== null || insideMatchedHole) {
+          nestedToIgnore.push(u);
+        }
+      }
+      if (!holesToAdd.length && !nestedToIgnore.length) {
+        renderOverlay();
+        showToast("No interior holes found in that box");
+        return;
+      }
+      pushUndoSnapshot();
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
+      let addedHoles = 0;
+      for (const anchor of holesToAdd) {
+        if (!draftOverrides.fill_holes.some((h) => sameAnchor(h.anchor_px, anchor, 4))) {
+          draftOverrides.fill_holes.push({ anchor_px: anchor });
+          addedHoles += 1;
+        }
+      }
+      for (const u of nestedToIgnore) {
+        pendingFieldEdits.delete(u.instance_id);
+        upsertUnitOverride(u, { ignore: true, merge_into: null });
+      }
+      markDirty();
+      renderMetrics();
+      renderStagedChanges();
+      renderOverlay();
+      const parts = [];
+      if (addedHoles) parts.push(`filled ${addedHoles} hole${addedHoles === 1 ? "" : "s"}`);
+      if (nestedToIgnore.length) parts.push(`ignored ${nestedToIgnore.length} trapped unit${nestedToIgnore.length === 1 ? "" : "s"}`);
+      showToast(`Box wipe: ${parts.join(" & ")}`);
+    }
+
     function updateEditViewportClassAndBanner() {
       const vp = $("viewport");
-      vp.classList.remove("edit-wall", "edit-store", "edit-pin", "edit-remove", "edit-merge");
+      vp.classList.remove("edit-wall", "edit-store", "edit-pin", "edit-remove", "edit-merge", "remove-box");
       if (!editMapMode) {
         $("angleBadge").style.display = "none";
         setModeBanner(rulerMode ? "Ruler Mode: click Point 1 on the floorplan" : "");
         return;
       }
       vp.classList.add(`edit-${editSubTool}`);
+      if (editSubTool === "remove" && removeSubMode === "box") {
+        vp.classList.add("remove-box");
+      }
       if (editSubTool === "wall") {
         setModeBanner("Edit Map — Split Store: draw a dividing wall across a merged store · Double-click or Enter to finish · Hold Alt to bypass snap");
       } else if (editSubTool === "store") {
@@ -2731,7 +3074,11 @@
         setModeBanner("Edit Map — Add Pin: enter name & category, then click anywhere on the map");
       } else if (editSubTool === "remove") {
         $("angleBadge").style.display = "none";
-        setModeBanner("Edit Map — Remove / Ignore: click any store/marker to ignore, or custom wall/store/pin to delete");
+        setModeBanner(
+          removeSubMode === "box"
+            ? "Edit Map — Box Wipe Holes: click two opposite corners over a logo/word to wipe holes inside"
+            : "Edit Map — Remove / Ignore: click a hole to fill it, store/marker to ignore, or custom wall/store/pin to delete"
+        );
       } else {
         $("angleBadge").style.display = "none";
         setModeBanner("Edit Map — Merge Stores: click source fragment, then click target neighbor");
@@ -2743,6 +3090,7 @@
       wallPts = [];
       storePts = [];
       storeBoxStart = null;
+      wipeBoxStart = null;
       alignGuideLine = null;
       wallCursorPx = null;
       snapTargetPx = null;
@@ -2762,6 +3110,7 @@
       $("subMergePanel").style.display = tool === "merge" ? "block" : "none";
       updateWallInfo();
       updateStoreDrawInfo();
+      updateRemoveInfo();
       updateMergeInfo();
       updateEditViewportClassAndBanner();
       renderOverlay();
@@ -2779,6 +3128,7 @@
       wallPts = [];
       storePts = [];
       storeBoxStart = null;
+      wipeBoxStart = null;
       alignGuideLine = null;
       wallCursorPx = null;
       snapTargetPx = null;
@@ -3171,6 +3521,7 @@
         draftOverrides = state.overrides;
         draftOverrides.split_lines = draftOverrides.split_lines || [];
         draftOverrides.added_units = draftOverrides.added_units || [];
+        draftOverrides.fill_holes = draftOverrides.fill_holes || [];
         clearDirty();
         renderMetrics();
         renderStagedChanges();
@@ -3234,6 +3585,19 @@
       });
 
       vp.addEventListener("pointermove", (ev) => {
+        if (editMapMode && editSubTool === "remove" && removeSubMode === "box" && wipeBoxStart && !isDragging) {
+          const rawPt = clientToImagePx(ev.clientX, ev.clientY);
+          wallCursorPx = rawPt;
+          const wipePrev = $("wipeBoxPreview");
+          if (wipePrev) {
+            wipePrev.setAttribute("x", String(Math.min(wipeBoxStart[0], rawPt[0])));
+            wipePrev.setAttribute("y", String(Math.min(wipeBoxStart[1], rawPt[1])));
+            wipePrev.setAttribute("width", String(Math.abs(rawPt[0] - wipeBoxStart[0])));
+            wipePrev.setAttribute("height", String(Math.abs(rawPt[1] - wipeBoxStart[1])));
+            wipePrev.setAttribute("visibility", "visible");
+          }
+          return;
+        }
         if (editMapMode && (editSubTool === "wall" || editSubTool === "store") && !isDragging) {
           const isStore = editSubTool === "store";
           const isBox = isStore && storeShapeMode === "box";
@@ -3404,6 +3768,8 @@
       $("toolStoreBtn").addEventListener("click", () => setEditSubTool("store"));
       $("toolPinBtn").addEventListener("click", () => setEditSubTool("pin"));
       $("toolRemoveBtn").addEventListener("click", () => setEditSubTool("remove"));
+      $("removeClickModeBtn").addEventListener("click", () => setRemoveSubMode("click"));
+      $("removeBoxModeBtn").addEventListener("click", () => setRemoveSubMode("box"));
       $("toolMergeBtn").addEventListener("click", () => setEditSubTool("merge"));
       $("mergeResetBtn").addEventListener("click", () => {
         mergeSourceId = null;
@@ -3445,6 +3811,7 @@
         handleRulerClick(ev);
         handleWallClick(ev);
         handleStoreClick(ev);
+        handleWipeBoxClick(ev);
         placeNewPin(ev);
       });
       $("overlay").addEventListener("dblclick", handleWallDblClick);
@@ -3532,6 +3899,13 @@
             renderOverlay();
             return;
           }
+          if (editMapMode && editSubTool === "remove" && removeSubMode === "box" && wipeBoxStart !== null) {
+            wipeBoxStart = null;
+            wallCursorPx = null;
+            updateRemoveInfo();
+            renderOverlay();
+            return;
+          }
           if (editMapMode && editSubTool === "merge" && mergeSourceId !== null) {
             mergeSourceId = null;
             updateMergeInfo();
@@ -3587,6 +3961,7 @@
       draftOverrides = state.overrides;
       draftOverrides.split_lines = draftOverrides.split_lines || [];
       draftOverrides.added_units = draftOverrides.added_units || [];
+      draftOverrides.fill_holes = draftOverrides.fill_holes || [];
       $("floorplan").src = "/api/image";
       $("floorplan").addEventListener("load", () => fitZoom(false), { once: true });
       renderMetrics();

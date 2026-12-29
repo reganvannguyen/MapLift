@@ -620,3 +620,71 @@ levels:
     pg2 = next(u for u in re_result.units if u.instance_id == pg.instance_id)
     assert pg2.name == "Phantom Guard Kiosk"
     assert pg2.review_status == "verified"
+
+
+def test_fill_holes_validation_roundtrip_and_targeted_removal(tmp_path: Path) -> None:
+    from shapely.geometry import Polygon
+
+    from maplift.config import FillHoleOverride
+
+    with pytest.raises(ValueError, match="non-negative"):
+        FillHoleOverride(anchor_px=(-1.0, 5.0))
+
+    # Build a unit polygon (0..100, 0..100) in meters with two interior holes:
+    # Hole A: (10..30, 10..30) -> center (20, 20) m -> px (40, 160) at 0.5 m/px, H=200
+    # Hole B: (60..80, 10..30) -> center (70, 20) m -> px (140, 160)
+    poly_with_two_holes = Polygon(
+        [(0, 0), (100, 0), (100, 100), (0, 100)],
+        holes=[
+            [(10, 10), (10, 30), (30, 30), (30, 10)],
+            [(60, 10), (60, 30), (80, 30), (80, 10)],
+        ],
+    )
+    unit = LabeledUnit(
+        instance_id=1,
+        kind="anchor",
+        category="anchor",
+        parent_instance_id=None,
+        area_m2=9200.0,
+        geometry_m=poly_with_two_holes,
+        label_point_m=(50.0, 70.0),
+        label_point_px=(100.0, 60.0),
+        name="Leon's",
+        aliases=[],
+        confidence=0.95,
+        source="ocr",
+        review_status="confident",
+        ocr_rotation_deg=0,
+        raw_ocr_candidates=[],
+    )
+    s3 = Stage3Output(
+        venue_id="syn-hole",
+        level_id="syn-hole-l1",
+        source_image_shape=(200, 240),
+        meters_per_pixel=0.5,
+        bounds_m=(0.0, 0.0, 120.0, 100.0),
+        units=[unit],
+        corridor_geometry_m=box(0.0, 0.0, 120.0, 100.0),
+        entrances=[],
+        pois=[],
+    )
+    overrides = VenueOverrides(
+        venue_id="syn-hole",
+        fill_holes=[
+            FillHoleOverride(anchor_px=(40.0, 160.0)),   # Hole A (matched)
+            FillHoleOverride(anchor_px=(220.0, 10.0)),   # Unmatched (outside unit)
+        ],
+    )
+    save_venue_overrides(overrides, data_dir=tmp_path)
+    reloaded = load_venue_overrides("syn-hole", data_dir=tmp_path)
+    assert reloaded == overrides
+
+    result, report = apply_overrides(s3, overrides)
+    assert report.filled_hole_count == 1
+    assert len(report.warnings) == 1
+    assert "Unmatched fill_holes" in report.warnings[0]
+    updated_geom = result.units[0].geometry_m
+    assert isinstance(updated_geom, Polygon)
+    # Hole A removed, Hole B preserved.
+    assert len(updated_geom.interiors) == 1
+    assert result.units[0].area_m2 == pytest.approx(9600.0)

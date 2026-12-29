@@ -269,6 +269,18 @@ class AddedUnitOverride(BaseModel):
         return value
 
 
+class FillHoleOverride(BaseModel):
+    """Spatial-keyed override that fills/removes an unwanted interior hole ring."""
+
+    anchor_px: PointPx
+    level_id: str | None = None
+
+    @field_validator("anchor_px")
+    @classmethod
+    def _check_anchor_px(cls, value: PointPx) -> PointPx:
+        return _validate_non_negative_point(value, "anchor_px")
+
+
 class VenueOverrides(BaseModel):
     """Top-level model loaded from ``data/configs/<venue>/overrides.yaml``."""
 
@@ -279,6 +291,7 @@ class VenueOverrides(BaseModel):
     entrances: list[MarkerOverride] = Field(default_factory=list)
     split_lines: list[SplitLineOverride] = Field(default_factory=list)
     added_units: list[AddedUnitOverride] = Field(default_factory=list)
+    fill_holes: list[FillHoleOverride] = Field(default_factory=list)
 
 
 def get_venue_overrides_path(venue: str, data_dir: Path = DEFAULT_DATA_DIR) -> Path:
@@ -337,6 +350,8 @@ def save_venue_overrides(
         for entry in payload["added_units"]:
             if not entry.get("aliases"):
                 entry.pop("aliases", None)
+    if not payload.get("fill_holes"):
+        payload.pop("fill_holes", None)
 
     out_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
     return out_path

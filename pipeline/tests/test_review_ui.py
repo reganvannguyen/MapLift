@@ -134,6 +134,10 @@ def test_review_server_endpoints_and_scale_ruler(tmp_path: Path) -> None:
             assert "stagedChangesSection" in html
             assert "ignoredList" in html
             assert "mergeList" in html
+            assert "holeList" in html
+            assert "removeClickModeBtn" in html
+            assert "removeBoxModeBtn" in html
+            assert "fill_holes" in html
             assert "renderStagedChanges" in html
             assert "focusPointPx" in html
             assert "Fix Boundaries" in html
@@ -296,6 +300,27 @@ def test_review_server_endpoints_and_scale_ruler(tmp_path: Path) -> None:
         add_ovr = load_venue_overrides(venue, data_dir=tmp_path)
         assert add_ovr is not None and len(add_ovr.added_units) == 1
         assert add_ovr.added_units[0].name == "Phantom Guard"
+
+        # Fill a hole override persists cleanly via POST /api/overrides
+        status, hole_res = _post_json(
+            f"{base_url}/api/overrides",
+            {
+                "venue_id": venue,
+                "units": [],
+                "amenities": [],
+                "entrances": [],
+                "split_lines": [],
+                "added_units": [],
+                "fill_holes": [{"anchor_px": [55.0, 75.0]}],
+            },
+        )
+        assert status == 200
+        hole_ovr = load_venue_overrides(venue, data_dir=tmp_path)
+        assert hole_ovr is not None and len(hole_ovr.fill_holes) == 1
+        assert hole_ovr.fill_holes[0].anchor_px == (55.0, 75.0)
+        assert hole_res["state"]["overrides"]["fill_holes"] == [
+            {"anchor_px": [55.0, 75.0], "level_id": None}
+        ]
     finally:
         server.shutdown()
         server.server_close()

@@ -13,12 +13,13 @@ from dataclasses import dataclass, field, replace
 from typing import get_args
 
 import numpy as np
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import nearest_points, polygonize, unary_union
 
 from maplift.config import (
     AddedUnitOverride,
+    FillHoleOverride,
     MarkerOverride,
     PointPx,
     SplitLineOverride,
@@ -46,6 +47,7 @@ class OverrideMergeReport:
     merged_count: int = 0
     split_count: int = 0
     added_count: int = 0
+    filled_hole_count: int = 0
     warnings: list[str] = field(default_factory=list)
 
 
@@ -78,6 +80,85 @@ def resolve_unit_anchor(
             best_dist = dist
             best_unit = unit
     return best_unit
+
+
+def _apply_hole_fills(
+    units: list[LabeledUnit],
+    fill_hole_entries: list[FillHoleOverride],
+    tf: PixelMetricTransform,
+    report: OverrideMergeReport,
+) -> None:
+    """Remove unwanted interior holes matching ``fill_holes`` pixel anchors."""
+    if not fill_hole_entries:
+        return
+
+    max_fallback_m = max(1.0, 5.0 * tf.meters_per_pixel)
+    for entry in fill_hole_entries:
+        x_m, y_m = tf.px_to_m(entry.anchor_px[0], entry.anchor_px[1])
+        pt = Point(x_m, y_m)
+
+        # Pass 1: exact containment inside an interior hole ring (prefer smallest hole).
+        best_match: tuple[LabeledUnit, int, int] | None = None
+        best_area = float("inf")
+        for unit in units:
+            if unit.ignored or unit.geometry_m.is_empty:
+                continue
+            polys = (
+                list(unit.geometry_m.geoms)
+                if isinstance(unit.geometry_m, MultiPolygon)
+                else [unit.geometry_m]
+            )
+            for poly_idx, poly in enumerate(polys):
+                for hole_idx, inter in enumerate(poly.interiors):
+                    hole_poly = Polygon(inter)
+                    if hole_poly.covers(pt) and hole_poly.area < best_area:
+                        best_area = float(hole_poly.area)
+                        best_match = (unit, poly_idx, hole_idx)
+
+        # Pass 2: bounded nearest-hole fallback for slight shifts across CV re-runs.
+        if best_match is None:
+            best_dist = max_fallback_m + 1e-9
+            for unit in units:
+                if unit.ignored or unit.geometry_m.is_empty:
+                    continue
+                polys = (
+                    list(unit.geometry_m.geoms)
+                    if isinstance(unit.geometry_m, MultiPolygon)
+                    else [unit.geometry_m]
+                )
+                for poly_idx, poly in enumerate(polys):
+                    for hole_idx, inter in enumerate(poly.interiors):
+                        dist = float(Polygon(inter).distance(pt))
+                        if dist < best_dist:
+                            best_dist = dist
+                            best_match = (unit, poly_idx, hole_idx)
+
+        if best_match is None:
+            msg = f"Unmatched fill_holes override anchor={entry.anchor_px}"
+            logger.warning(msg)
+            report.warnings.append(msg)
+            continue
+
+        target_unit, target_poly_idx, target_hole_idx = best_match
+        polys = (
+            list(target_unit.geometry_m.geoms)
+            if isinstance(target_unit.geometry_m, MultiPolygon)
+            else [target_unit.geometry_m]
+        )
+        old_poly = polys[target_poly_idx]
+        kept_holes = [
+            list(inter.coords)
+            for h_idx, inter in enumerate(old_poly.interiors)
+            if h_idx != target_hole_idx
+        ]
+        polys[target_poly_idx] = Polygon(list(old_poly.exterior.coords), kept_holes)
+        rebuilt: BaseGeometry = polys[0] if len(polys) == 1 else MultiPolygon(polys)
+        cleaned = _clean_polygonal(rebuilt)
+        if not cleaned.is_empty:
+            target_unit.geometry_m = cleaned
+            target_unit.area_m2 = round(float(cleaned.area), 2)
+            report.filled_hole_count += 1
+            report.hitl_override_count += 1
 
 
 def _resolve_root_merge_target(
@@ -565,6 +646,12 @@ def apply_overrides(
 
     # Phase A: merge fragmented polygons first.
     _apply_unit_merges(units, merge_entries, tf, fallback_radius_m, report)
+
+    # Phase A.5: fill/remove unwanted interior logo/artifact holes before splits.
+    fill_hole_entries = [
+        e for e in overrides.fill_holes if e.level_id is None or e.level_id == level_id
+    ]
+    _apply_hole_fills(units, fill_hole_entries, tf, report)
 
     # Phase B: split merged polygons using drawn wall polylines (+ selective re-OCR).
     split_entries = [
