@@ -72,6 +72,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** `viewer/src/types/schema.ts` requires non-null `graph_node_id` on every exported opening/amenity, and `docs/schema.md` §4 requires all indoor graph nodes to sit in one connected component. Filtering out stray detached corridor pockets and unsnapped markers during Stage 5 export (with warnings) guarantees the web viewer receives a clean, 100% reachable bundle, while `maplift validate` still treats any disconnected `opening`, `entrance`, or `amenity` node in serialized JSON as a hard error.
 - **Trade-off:** Rare isolated pockets are dropped from the exported graph instead of breaking validation; exterior-only units remain in `unit.geojson` with a warning so they are still searchable/visible in 3D without fake indoor routes.
 
+### D-18: Vite `publicDir: "../data/processed"`, `Rx(-π/2)` projection & visual wall height scale
+- **Why:** Pointing Vite's `publicDir` directly at `../data/processed` serves exported bundles during `npm run dev` and copies them into `viewer/dist/` on build with zero duplicate files in git and no `@types/node` dependency. Rotating `ExtrudeGeometry` by `[-π/2, 0, 0]` maps local-meter GeoJSON `(x east, y north, z height)` directly to Three.js `(x east, y up, -z north)` without mirroring or winding flips. Applying `VISUAL_HEIGHT_SCALE = 2.8` strictly at render time gives a 445 m mall crisp architectural 3D depth in overview while keeping `height_m` true 1:1 metric scale in exported GeoJSON.
+- **Trade-off:** All static venue folders in `data/processed/` are copied into `viewer/dist/` on build (acceptable while venue bundles stay ~0.5 MB each), and wall heights in 3D are visually exaggerated relative to floor width.
+
 ---
 
 ## Template for New Entries
