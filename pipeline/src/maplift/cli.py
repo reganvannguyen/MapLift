@@ -117,7 +117,28 @@ def stage4(
     venue: str = typer.Argument(..., help="Venue slug (e.g., orchard-park)."),
 ) -> None:
     """Run Stage 4 (corridor skeletonization, doorway snapping, routing graph)."""
-    _not_implemented("stage4", venue, "Issue #10")
+    from maplift.config import DEFAULT_DATA_DIR
+    from maplift.debug import debug_filename
+    from maplift.stages.stage4_graph import compute_stage4_metrics, run_stage4
+
+    results = run_stage4(venue)
+    multi = len(results) > 1
+    for level_id, (output, out_path) in results.items():
+        m = compute_stage4_metrics(output)
+        debug_dir = DEFAULT_DATA_DIR / "debug" / venue
+        typer.echo(
+            f"[stage4] {venue} / {level_id}: "
+            f"skeleton={m['skeleton_nodes']} nodes, {m['skeleton_edges']} edges | "
+            f"spurs_pruned={m['spurs_pruned']} | "
+            f"coverage={m['connected_unit_coverage_pct']}% | "
+            f"openings={len(output.openings)} | "
+            f"exterior_only={len(output.exterior_only_unit_ids)} | "
+            f"warnings={len(output.warnings)}"
+        )
+        typer.echo(f"  saved graph:  {out_path}")
+        typer.echo(
+            f"  saved debug:  {debug_dir / debug_filename(level_id, '04_skeleton_and_doors.png', multi_level=multi)}"
+        )
 
 
 @app.command()

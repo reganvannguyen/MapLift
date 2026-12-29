@@ -19,6 +19,7 @@ from maplift.models import MarkerCandidate, Stage1Output
 if TYPE_CHECKING:
     from maplift.stages.stage2_vectorize import PixelMetricTransform, Stage2Output
     from maplift.stages.stage3_labels import Stage3Output
+    from maplift.stages.stage4_graph import Stage4Output
 
 HEADER_HEIGHT = 76
 CORRIDOR_TINT_BGR = (235, 215, 180)
@@ -419,6 +420,144 @@ def render_stage3_debug(
     out_path = out_dir / debug_filename(
         stage3_output.level_id,
         "03_ocr_review_overlay.png",
+        multi_level=multi_level,
+    )
+    cv2.imwrite(str(out_path), out_img)
+    return out_path
+
+
+def render_stage4_debug(
+    stage4_output: Stage4Output,
+    stage3_output: Stage3Output,
+    source_image_bgr: np.ndarray,
+    *,
+    data_dir: Path = DEFAULT_DATA_DIR,
+    multi_level: bool = False,
+) -> Path:
+    """Render Stage 4 skeleton, doorways, snap connectors, and exterior-only flags."""
+    from maplift.stages.stage2_vectorize import PixelMetricTransform
+    from maplift.stages.stage4_graph import compute_stage4_metrics
+
+    out_dir = data_dir / "debug" / stage4_output.venue_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    height, width = stage4_output.source_image_shape
+    tf = PixelMetricTransform(
+        image_height=height,
+        image_width=width,
+        meters_per_pixel=stage4_output.meters_per_pixel,
+    )
+    canvas = np.clip(
+        source_image_bgr.astype(np.float32) * 0.25 + 255.0 * 0.75,
+        0,
+        255,
+    ).astype(np.uint8)
+
+    exterior_ids = set(stage4_output.exterior_only_unit_ids)
+    for unit in stage3_output.units:
+        if unit.ignored:
+            continue
+        if unit.instance_id in exterior_ids:
+            draw_polygonal_px(
+                canvas,
+                unit.geometry_m,
+                tf,
+                stroke_bgr=(50, 45, 205),
+                fill_bgr=(115, 105, 235),
+                fill_alpha=0.28,
+                thickness=2,
+            )
+        else:
+            draw_polygonal_px(
+                canvas,
+                unit.geometry_m,
+                tf,
+                stroke_bgr=(155, 162, 170),
+                fill_bgr=(215, 220, 226),
+                fill_alpha=0.14,
+                thickness=1,
+            )
+
+    nodes_by_id = {n.id: n for n in stage4_output.routing_graph.nodes}
+    node_px: dict[str, tuple[int, int]] = {}
+    for nid, node in nodes_by_id.items():
+        px, py = tf.m_to_px(node.x, node.y)
+        node_px[nid] = (round(px), round(py))
+
+    # Draw corridor skeleton edges first, then door connector snap lines on top.
+    corridor_color = (185, 130, 20)
+    connector_color = (20, 145, 240)
+    door_color = (45, 165, 55)
+    entrance_color = (215, 75, 20)
+    amenity_color = (185, 60, 155)
+    disconnected_color = (30, 30, 220)
+
+    for edge in stage4_output.routing_graph.edges:
+        if edge.kind != "corridor":
+            continue
+        p1 = node_px.get(edge.source)
+        p2 = node_px.get(edge.target)
+        if p1 is not None and p2 is not None:
+            cv2.line(canvas, p1, p2, corridor_color, 2, cv2.LINE_AA)
+
+    for edge in stage4_output.routing_graph.edges:
+        if edge.kind == "corridor":
+            continue
+        p1 = node_px.get(edge.source)
+        p2 = node_px.get(edge.target)
+        if p1 is not None and p2 is not None:
+            cv2.line(canvas, p1, p2, connector_color, 2, cv2.LINE_AA)
+
+    max_dim = max(height, width)
+    marker_r = max(4, min(7, round(0.004 * max_dim)))
+    disconnected = set(stage4_output.disconnected_node_ids)
+
+    for nid, node in nodes_by_id.items():
+        cx, cy = node_px[nid]
+        if node.kind == "corridor":
+            cv2.circle(canvas, (cx, cy), 2, corridor_color, thickness=-1, lineType=cv2.LINE_AA)
+        elif node.kind == "opening":
+            cv2.circle(canvas, (cx, cy), marker_r - 1, door_color, thickness=-1, lineType=cv2.LINE_AA)
+            cv2.circle(canvas, (cx, cy), marker_r - 1, (255, 255, 255), thickness=1, lineType=cv2.LINE_AA)
+        elif node.kind == "entrance":
+            pts = np.array(
+                [[cx, cy - marker_r], [cx + marker_r, cy], [cx, cy + marker_r], [cx - marker_r, cy]],
+                dtype=np.int32,
+            )
+            cv2.fillPoly(canvas, [pts], entrance_color, lineType=cv2.LINE_AA)
+            cv2.polylines(canvas, [pts], isClosed=True, color=(255, 255, 255), thickness=1, lineType=cv2.LINE_AA)
+        elif node.kind == "amenity":
+            r = marker_r - 1
+            cv2.rectangle(canvas, (cx - r, cy - r), (cx + r, cy + r), amenity_color, thickness=-1)
+            cv2.rectangle(canvas, (cx - r, cy - r), (cx + r, cy + r), (255, 255, 255), thickness=1)
+
+        if nid in disconnected:
+            cv2.circle(canvas, (cx, cy), marker_r + 3, disconnected_color, thickness=2, lineType=cv2.LINE_AA)
+
+    metrics = compute_stage4_metrics(stage4_output)
+    subtitle = (
+        f"skeleton: {metrics['skeleton_nodes']} nodes, {metrics['skeleton_edges']} edges | "
+        f"spurs pruned: {metrics['spurs_pruned']} | "
+        f"coverage: {metrics['connected_unit_coverage_pct']}% | "
+        f"exterior-only: {len(stage4_output.exterior_only_unit_ids)}"
+    )
+    legend = [
+        ("Skeleton", corridor_color),
+        ("Snap", connector_color),
+        ("Door", door_color),
+        ("Entrance", entrance_color),
+        ("Amenity", amenity_color),
+        ("Exterior-only", (50, 45, 205)),
+    ]
+    out_img = add_header_banner(
+        canvas,
+        title=f"Stage 4: Skeleton & Doorways - {stage4_output.venue_id} ({stage4_output.level_id})",
+        subtitle=subtitle,
+        legend_items=legend,
+    )
+    out_path = out_dir / debug_filename(
+        stage4_output.level_id,
+        "04_skeleton_and_doors.png",
         multi_level=multi_level,
     )
     cv2.imwrite(str(out_path), out_img)

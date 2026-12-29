@@ -64,6 +64,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** In Stage 1, building `all_pure` before filtering `min_unit_area_px` let sub-threshold logo letter specks block `_fill_component_holes()`, punching ~35 tiny donut holes into anchors (e.g., Leon's, Best Buy, Indigo, Sport Chek), while large hollow letters (Sport Chek's `O`) became fake nested units of the same color cluster. Restricting `all_pure` to surviving units, absorbing tiny same-color enclosed islands (`<= 800 px`, `<= 10%` of parent area, `>= 75%` surrounded), and adding `fill_holes` pixel-anchor overrides (with click-to-erase, Box Wipe Holes, and auto-healing enclosed units in the review UI) handles both automatic cleanup and future arbitrary floorplans.
 - **Trade-off:** Real inset kiosks inside an anchor are preserved as long as they differ in color cluster or exceed the tiny-island ratio/area cap; any rare ambiguous hole can still be filled or restored cleanly via `overrides.yaml`.
 
+### D-16: Topological spur pruning on `sknw(multi=True)` before polyline simplification
+- **Why:** `sknw` represents bent/45° corridors as single edges with pixel polylines and kiosk islands as parallel multi-edges, whereas `routing_graph.json` stores straight-line node-to-node edges without waypoints. Pruning dead-end twigs on the topological `MultiGraph` first (with protection for real doorway/entrance/amenity stubs) measures full twig lengths accurately and preserves both sides of kiosk loops; Douglas-Peucker simplifying surviving polylines into intermediate `corridor` nodes keeps routes inside angled hallways without cutting across stores.
+- **Trade-off:** Introduces extra intermediate `corridor` nodes along curves/bends while keeping client-side A* fast, exact in Euclidean meters, and geometrically faithful.
+
 ---
 
 ## Template for New Entries
