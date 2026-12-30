@@ -84,6 +84,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Anchor stores have multiple doorway nodes, so running a single multi-source/multi-target A* pass finds the optimal door pair in under 1 ms at Orchard Park scale while respecting `accessible` edge flags. Stage 3 `added_units` kiosks sit on top of Stage 1's `corridor_mask`, so carving kiosks out of the corridor mask in Stage 4 (guarded against increasing connected components or pinching narrow aisles) makes the skeleton and A* routes walk around every kiosk cleanly. Naive `CatmullRomCurve3` smoothing overshoots 90° hallway corners into store walls, so clamping quadratic bezier corner fillets (`<= 1.4 m`, `<= 35%` of segment length) keeps the glowing `TubeGeometry` route strictly inside corridors.
 - **Trade-off:** Corners stay crisp rather than sweeping arcs, and any kiosk blocking a tight single-file passage falls back to leaving the aisle passable so hallways never disconnect.
 
+### D-21: Index-preserving Douglas-Peucker turn simplification & single-pass multi-target A* shortcuts
+- **Why:** Kiosk carving introduces subtle 2–3 m sidesteps along straight hallways that would spam noisy turn-by-turn steps if classified directly on raw graph nodes. Running index-preserving Douglas-Peucker (`tolerance = 3.2 m`) detects true hallway turns while keeping un-simplified coordinates for exact amber step highlighting and distance sums. Finding the nearest amenity/entrance in one multi-target `findShortestPath` pass picks the true shortest **walkable** hallway route (never straight-line through walls) in under 1 ms.
+- **Trade-off:** Very shallow hallway kinks under `3.2 m` collapse into the parent leg, favoring calm, scannable instructions over micro-maneuvers.
+
 ---
 
 ## Template for New Entries

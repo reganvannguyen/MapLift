@@ -9,9 +9,11 @@ interface RouteRibbonProps {
   pointsM: Position2D[];
   elevationM: number;
   transform: VenueTransform;
+  highlightedPointsM?: Position2D[] | null;
 }
 
 const ROUTE_LIFT_Y = 0.72;
+const HIGHLIGHT_LIFT_Y = 0.22;
 const BEAD_COUNT = 10;
 const CORNER_FILLET_M = 1.4;
 
@@ -67,9 +69,15 @@ function buildFilletedRouteCurve(pointsWorld: THREE.Vector3[]): THREE.CurvePath<
   return path;
 }
 
-export function RouteRibbon({ pointsM, elevationM, transform }: RouteRibbonProps) {
+export function RouteRibbon({
+  pointsM,
+  elevationM,
+  transform,
+  highlightedPointsM,
+}: RouteRibbonProps) {
   const beadRefs = useRef<Array<THREE.Mesh | null>>([]);
   const endPinRef = useRef<THREE.Group | null>(null);
+  const pulseRingRef = useRef<THREE.Mesh | null>(null);
   const animOffsetRef = useRef(0);
 
   const { curve, coreGeom, glowGeom, startPos, endPos, totalLen } = useMemo(() => {
@@ -119,6 +127,47 @@ export function RouteRibbon({ pointsM, elevationM, transform }: RouteRibbonProps
     };
   }, [coreGeom, glowGeom]);
 
+  const { hlCoreGeom, hlGlowGeom, hlSinglePos } = useMemo(() => {
+    if (!highlightedPointsM || highlightedPointsM.length === 0) {
+      return { hlCoreGeom: null, hlGlowGeom: null, hlSinglePos: null };
+    }
+    const hlY = elevationM + CORRIDOR_SLAB_HEIGHT + ROUTE_LIFT_Y + HIGHLIGHT_LIFT_Y;
+    const rawPts = highlightedPointsM.map(([x, y]) => {
+      const [wx, wy, wz] = geoPointToWorld(x, y, hlY, transform);
+      return new THREE.Vector3(wx, wy, wz);
+    });
+    const pts: THREE.Vector3[] = [];
+    for (const pt of rawPts) {
+      if (pts.length === 0 || pt.distanceTo(pts[pts.length - 1]) > 0.05) {
+        pts.push(pt);
+      }
+    }
+    if (pts.length === 1) {
+      return { hlCoreGeom: null, hlGlowGeom: null, hlSinglePos: pts[0] };
+    }
+    if (pts.length < 2) {
+      return { hlCoreGeom: null, hlGlowGeom: null, hlSinglePos: null };
+    }
+    const hlCurve = buildFilletedRouteCurve(pts);
+    const hlLength = hlCurve.getLength();
+    if (hlLength < 0.05) {
+      return { hlCoreGeom: null, hlGlowGeom: null, hlSinglePos: pts[0] };
+    }
+    const segs = Math.max(16, Math.min(260, Math.round(hlLength * 0.95)));
+    return {
+      hlCoreGeom: new THREE.TubeGeometry(hlCurve, segs, 0.84, 8, false),
+      hlGlowGeom: new THREE.TubeGeometry(hlCurve, segs, 1.75, 8, false),
+      hlSinglePos: null,
+    };
+  }, [highlightedPointsM, elevationM, transform]);
+
+  useEffect(() => {
+    return () => {
+      hlCoreGeom?.dispose();
+      hlGlowGeom?.dispose();
+    };
+  }, [hlCoreGeom, hlGlowGeom]);
+
   const tmpPt = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state, delta) => {
@@ -137,6 +186,11 @@ export function RouteRibbon({ pointsM, elevationM, transform }: RouteRibbonProps
     if (endPinRef.current) {
       const bob = Math.sin(state.clock.elapsedTime * 3.2) * 0.65;
       endPinRef.current.position.set(endPos.x, endPos.y + bob, endPos.z);
+    }
+
+    if (pulseRingRef.current) {
+      const pulse = 1 + Math.sin(state.clock.elapsedTime * 4.5) * 0.22;
+      pulseRingRef.current.scale.set(pulse, pulse, 1);
     }
   });
 
@@ -160,6 +214,60 @@ export function RouteRibbon({ pointsM, elevationM, transform }: RouteRibbonProps
           roughness={0.32}
         />
       </mesh>
+
+      {/* Subtle peek-through pass so tall walls never completely hide the path */}
+      <mesh geometry={coreGeom} renderOrder={5}>
+        <meshBasicMaterial
+          color="#60a5fa"
+          transparent
+          opacity={0.28}
+          depthTest={false}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* Highlighted active direction step */}
+      {hlGlowGeom && hlCoreGeom && (
+        <group name="maplift-highlighted-step">
+          <mesh geometry={hlGlowGeom}>
+            <meshBasicMaterial color="#fde68a" transparent opacity={0.38} depthWrite={false} />
+          </mesh>
+          <mesh geometry={hlCoreGeom}>
+            <meshStandardMaterial
+              color="#f59e0b"
+              emissive="#d97706"
+              emissiveIntensity={0.6}
+              roughness={0.28}
+            />
+          </mesh>
+          <mesh geometry={hlCoreGeom} renderOrder={6}>
+            <meshBasicMaterial
+              color="#fbbf24"
+              transparent
+              opacity={0.32}
+              depthTest={false}
+              depthWrite={false}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {hlSinglePos && (
+        <mesh
+          ref={pulseRingRef}
+          position={[hlSinglePos.x, hlSinglePos.y + 0.1, hlSinglePos.z]}
+          rotation={[-Math.PI / 2, 0, 0]}
+        >
+          <ringGeometry args={[2.6, 4.4, 32]} />
+          <meshBasicMaterial
+            color="#f59e0b"
+            transparent
+            opacity={0.9}
+            side={THREE.DoubleSide}
+            depthWrite={false}
+          />
+        </mesh>
+      )}
 
       {/* Animated directional pulse beads */}
       {Array.from({ length: BEAD_COUNT }).map((_, idx) => (

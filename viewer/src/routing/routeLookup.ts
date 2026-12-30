@@ -84,7 +84,7 @@ function findNearestEntranceId(
   return bestId;
 }
 
-function extractWaypoints(pointsM: Position2D[]): RouteWaypoint[] {
+export function extractWaypoints(pointsM: Position2D[]): RouteWaypoint[] {
   if (pointsM.length === 0) return [];
   if (pointsM.length === 1) {
     return [{ index: 0, pointM: pointsM[0], distanceFromStartM: 0 }];

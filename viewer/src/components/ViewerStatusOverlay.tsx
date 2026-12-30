@@ -1,7 +1,12 @@
-import type { RouteResult } from "../routing";
+import type { DirectionStep, RouteResult, ShortcutKind } from "../routing";
 import type { CameraViewMode, MapFeatureInfo } from "../scene";
 import type { VenueBundle } from "../types";
-import { RouteBar } from "./RouteBar";
+import {
+  NavigationPanel,
+  type NavPanelMode,
+  type ShortcutButtonDef,
+} from "./NavigationPanel";
+import { ViewControlsPanel } from "./ViewControlsPanel";
 
 interface ViewerStatusOverlayProps {
   bundle: VenueBundle | null;
@@ -11,21 +16,38 @@ interface ViewerStatusOverlayProps {
   viewMode: CameraViewMode;
   wallOpacity: number;
   embed: boolean;
+  panelMode: NavPanelMode;
+  selectedFeature: MapFeatureInfo | null;
   startId: string | null;
   destinationId: string | null;
   activeField: "start" | "end" | null;
+  autoFocusField: "start" | "end" | null;
   routeResult: RouteResult | null;
+  directionSteps: DirectionStep[];
+  activeStepIndex: number | null;
+  placeShortcuts: ShortcutButtonDef[];
+  directionsShortcuts: ShortcutButtonDef[];
+  shortcutFeedback: string | null;
   walkViewActive: boolean;
   onChangeViewMode: (mode: CameraViewMode) => void;
   onWallOpacityChange: (value: number) => void;
   onResetCamera: () => void;
+  onSearchPick: (id: string) => void;
+  onEntranceQuickStart: (entranceId: string) => void;
+  onBackFromPlace: () => void;
+  onFocusPlace: () => void;
+  onStartDirectionsFromPlace: () => void;
+  onPlaceShortcut: (kind: ShortcutKind) => void;
+  onBackFromDirections: () => void;
   onActiveFieldChange: (field: "start" | "end" | null) => void;
   onSelectStart: (id: string | null) => void;
   onSelectDestination: (id: string | null) => void;
   onSwap: () => void;
-  onClearAll: () => void;
+  onClearDirections: () => void;
   onFrameRoute: () => void;
   onToggleWalkView: () => void;
+  onSelectDirectionStep: (step: DirectionStep) => void;
+  onDirectionsShortcut: (kind: ShortcutKind) => void;
   onRouteNearestEntrance: (exteriorEnd: "start" | "end", entranceId: string) => void;
   onRetry: () => void;
 }
@@ -46,21 +68,38 @@ export function ViewerStatusOverlay({
   viewMode,
   wallOpacity,
   embed,
+  panelMode,
+  selectedFeature,
   startId,
   destinationId,
   activeField,
+  autoFocusField,
   routeResult,
+  directionSteps,
+  activeStepIndex,
+  placeShortcuts,
+  directionsShortcuts,
+  shortcutFeedback,
   walkViewActive,
   onChangeViewMode,
   onWallOpacityChange,
   onResetCamera,
+  onSearchPick,
+  onEntranceQuickStart,
+  onBackFromPlace,
+  onFocusPlace,
+  onStartDirectionsFromPlace,
+  onPlaceShortcut,
+  onBackFromDirections,
   onActiveFieldChange,
   onSelectStart,
   onSelectDestination,
   onSwap,
-  onClearAll,
+  onClearDirections,
   onFrameRoute,
   onToggleWalkView,
+  onSelectDirectionStep,
+  onDirectionsShortcut,
   onRouteNearestEntrance,
   onRetry,
 }: ViewerStatusOverlayProps) {
@@ -86,107 +125,51 @@ export function ViewerStatusOverlay({
     return null;
   }
 
-  const entranceCount =
-    bundle?.opening.features.filter((f) => f.properties.category === "entrance").length ?? 0;
-  const bounds = bundle?.manifest.bounds_m;
-  const widthM = bounds ? Math.round(bounds[2] - bounds[0]) : 0;
-  const depthM = bounds ? Math.round(bounds[3] - bounds[1]) : 0;
-  const primaryLevel = bundle?.manifest.levels[0];
-
   return (
     <>
-      <header className="pointer-events-auto absolute top-4 left-4 z-10 w-[300px] rounded-xl border border-slate-300/80 bg-white/85 px-4 py-3 shadow-sm backdrop-blur-md">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
-              MapLift 3D
-            </p>
-            <h1 className="text-sm font-semibold tracking-tight text-slate-900">
-              {bundle ? bundle.manifest.name : "Loading venue…"}
-            </h1>
-          </div>
-          {primaryLevel && (
-            <span className="shrink-0 rounded-md border border-slate-300/80 bg-slate-100/90 px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
-              {primaryLevel.short_name}
-            </span>
-          )}
-        </div>
+      <NavigationPanel
+        bundle={bundle}
+        catalog={catalog}
+        panelMode={panelMode}
+        selectedFeature={selectedFeature}
+        startId={startId}
+        destinationId={destinationId}
+        activeField={activeField}
+        autoFocusField={autoFocusField}
+        routeResult={routeResult}
+        directionSteps={directionSteps}
+        activeStepIndex={activeStepIndex}
+        placeShortcuts={placeShortcuts}
+        directionsShortcuts={directionsShortcuts}
+        shortcutFeedback={shortcutFeedback}
+        walkViewActive={walkViewActive}
+        onSearchPick={onSearchPick}
+        onEntranceQuickStart={onEntranceQuickStart}
+        onBackFromPlace={onBackFromPlace}
+        onFocusPlace={onFocusPlace}
+        onStartDirectionsFromPlace={onStartDirectionsFromPlace}
+        onPlaceShortcut={onPlaceShortcut}
+        onBackFromDirections={onBackFromDirections}
+        onActiveFieldChange={onActiveFieldChange}
+        onSelectStart={onSelectStart}
+        onSelectDestination={onSelectDestination}
+        onSwap={onSwap}
+        onClearDirections={onClearDirections}
+        onFrameRoute={onFrameRoute}
+        onToggleWalkView={onToggleWalkView}
+        onSelectDirectionStep={onSelectDirectionStep}
+        onDirectionsShortcut={onDirectionsShortcut}
+        onRouteNearestEntrance={onRouteNearestEntrance}
+      />
 
-        {bundle && (
-          <p className="mt-1 text-[11px] text-slate-600">
-            {bundle.unit.features.length} units · {entranceCount} entrances ·{" "}
-            {bundle.amenity.features.length} amenities · {widthM}×{depthM} m
-          </p>
-        )}
-
-        <div className="mt-2.5 flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => onChangeViewMode("angled")}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
-              viewMode === "angled" && !walkViewActive
-                ? "bg-slate-900 text-white shadow-xs"
-                : "border border-slate-300/80 bg-white/80 text-slate-700 hover:bg-slate-100"
-            }`}
-          >
-            Angled
-          </button>
-          <button
-            type="button"
-            onClick={() => onChangeViewMode("top")}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
-              viewMode === "top" && !walkViewActive
-                ? "bg-slate-900 text-white shadow-xs"
-                : "border border-slate-300/80 bg-white/80 text-slate-700 hover:bg-slate-100"
-            }`}
-          >
-            Top-Down
-          </button>
-          <button
-            type="button"
-            onClick={onResetCamera}
-            className="ml-auto rounded-lg border border-slate-300/80 bg-white/80 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
-          >
-            Reset
-          </button>
-        </div>
-
-        <label className="mt-2.5 flex items-center gap-2 text-[10px] font-medium text-slate-600">
-          <span className="shrink-0">Wall opacity</span>
-          <input
-            type="range"
-            min={0.2}
-            max={1}
-            step={0.02}
-            value={wallOpacity}
-            onChange={(e) => onWallOpacityChange(Number(e.target.value))}
-            aria-label="Wall opacity"
-            className="h-1.5 min-w-0 flex-1 accent-slate-800"
-          />
-          <span className="w-8 shrink-0 text-right font-mono text-[10px] text-slate-700">
-            {Math.round(wallOpacity * 100)}%
-          </span>
-        </label>
-
-        {bundle && (
-          <RouteBar
-            catalog={catalog}
-            startId={startId}
-            destinationId={destinationId}
-            activeField={activeField}
-            routeResult={routeResult}
-            walkViewActive={walkViewActive}
-            onActiveFieldChange={onActiveFieldChange}
-            onSelectStart={onSelectStart}
-            onSelectDestination={onSelectDestination}
-            onSwap={onSwap}
-            onClearAll={onClearAll}
-            onFrameRoute={onFrameRoute}
-            onToggleWalkView={onToggleWalkView}
-            onRouteNearestEntrance={onRouteNearestEntrance}
-          />
-        )}
-      </header>
+      <ViewControlsPanel
+        viewMode={viewMode}
+        wallOpacity={wallOpacity}
+        walkViewActive={walkViewActive}
+        onChangeViewMode={onChangeViewMode}
+        onWallOpacityChange={onWallOpacityChange}
+        onResetCamera={onResetCamera}
+      />
 
       <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-slate-300/75 bg-white/75 px-3 py-2 shadow-sm backdrop-blur-md sm:flex">
         {LEGEND_ITEMS.map((item) => (
@@ -199,6 +182,12 @@ export function ViewerStatusOverlay({
           </span>
         ))}
       </div>
+
+      {!walkViewActive && (
+        <div className="pointer-events-none absolute right-4 bottom-4 z-10 hidden items-center rounded-xl border border-slate-300/75 bg-white/75 px-3 py-2 text-[10px] text-slate-600 shadow-sm backdrop-blur-md lg:flex">
+          Drag to pan · Right-drag or Shift+drag to rotate · Scroll to zoom
+        </div>
+      )}
 
       {status === "loading" && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
