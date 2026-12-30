@@ -102,6 +102,7 @@ function getEntranceColor(state: HighlightState): string {
 interface FloorplanModelProps {
   bundle: VenueBundle;
   transform: VenueTransform;
+  wallOpacity?: number;
   hoveredId: string | null;
   selectedId: string | null;
   startId: string | null;
@@ -113,6 +114,7 @@ interface FloorplanModelProps {
 export function FloorplanModel({
   bundle,
   transform,
+  wallOpacity = 0.88,
   hoveredId,
   selectedId,
   startId,
@@ -328,6 +330,13 @@ export function FloorplanModel({
         );
         const style = getUnitStyle(item.category, state);
         const isEmphasized = state !== null;
+        const effectiveOpacity = isEmphasized
+          ? Math.min(0.96, Math.max(0.55, wallOpacity + 0.08))
+          : item.category === "unoccupied"
+            ? Math.max(0.15, wallOpacity * 0.8)
+            : item.category === "kiosk"
+              ? Math.min(1, wallOpacity + 0.04)
+              : wallOpacity;
         return (
           <group
             key={item.key}
@@ -345,11 +354,11 @@ export function FloorplanModel({
             >
               <meshStandardMaterial
                 color={style.color}
-                transparent
-                opacity={style.opacity}
+                transparent={effectiveOpacity < 0.995}
+                opacity={effectiveOpacity}
                 roughness={isEmphasized ? 0.42 : 0.5}
                 metalness={isEmphasized ? 0.08 : 0.04}
-                depthWrite
+                depthWrite={effectiveOpacity >= 0.72}
                 polygonOffset
                 polygonOffsetFactor={1}
                 polygonOffsetUnits={1}

@@ -4,6 +4,7 @@ interface SelectionCardProps {
   feature: MapFeatureInfo;
   isStart: boolean;
   isDestination: boolean;
+  onDirections: () => void;
   onFocus: () => void;
   onToggleStart: () => void;
   onToggleDestination: () => void;
@@ -14,6 +15,7 @@ export function SelectionCard({
   feature,
   isStart,
   isDestination,
+  onDirections,
   onFocus,
   onToggleStart,
   onToggleDestination,
@@ -61,30 +63,37 @@ export function SelectionCard({
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <button
           type="button"
+          onClick={onDirections}
+          className="rounded-lg bg-blue-600 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-xs transition hover:bg-blue-700"
+        >
+          Directions
+        </button>
+        <button
+          type="button"
           onClick={onToggleStart}
-          className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition ${
+          className={`flex-1 rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
             isStart
               ? "bg-emerald-600 text-white shadow-xs hover:bg-emerald-700"
               : "border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
           }`}
         >
-          {isStart ? "Start ✓" : "Set Start"}
+          {isStart ? "Start ✓" : "Start"}
         </button>
         <button
           type="button"
           onClick={onToggleDestination}
-          className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition ${
+          className={`flex-1 rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
             isDestination
               ? "bg-rose-600 text-white shadow-xs hover:bg-rose-700"
               : "border border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100"
           }`}
         >
-          {isDestination ? "End ✓" : "Set End"}
+          {isDestination ? "End ✓" : "End"}
         </button>
         <button
           type="button"
           onClick={onFocus}
-          className="rounded-lg border border-slate-300/90 bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
+          className="rounded-lg border border-slate-300/90 bg-white px-2 py-1.5 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
         >
           Focus
         </button>

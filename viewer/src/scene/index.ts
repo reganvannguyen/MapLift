@@ -21,3 +21,4 @@ export {
   polygonCoordsToShape,
 } from "./geometry";
 export type { VenueTransform } from "./geometry";
+export { RouteRibbon } from "./RouteRibbon";

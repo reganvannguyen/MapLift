@@ -24,12 +24,12 @@
     "merged_count": 0
   },
   "stage4": {
-    "skeleton_nodes": 148,
-    "skeleton_edges": 154,
+    "skeleton_nodes": 215,
+    "skeleton_edges": 234,
     "spurs_pruned": 0,
     "connected_unit_coverage_pct": 98.3
   },
   "stage5": {
-    "bundle_size_kb": 551.1
+    "bundle_size_kb": 573.2
   }
 }

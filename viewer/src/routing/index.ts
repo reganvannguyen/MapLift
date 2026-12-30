@@ -1,2 +1,9 @@
-// Client-side A* pathfinding and geometric landmark turn-by-turn engine will live here (Issues #14–#15).
-export {};
+export { buildRoutingIndex, findShortestPath } from "./astar";
+export type {
+  AdjacencyEdge,
+  PathSearchOptions,
+  RawPathResult,
+  RoutingIndex,
+} from "./astar";
+export { computeRoute, formatWalkDuration } from "./routeLookup";
+export type { RouteResult, RouteWaypoint } from "./routeLookup";

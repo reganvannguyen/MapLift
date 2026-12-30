@@ -1,19 +1,32 @@
+import type { RouteResult } from "../routing";
 import type { CameraViewMode, MapFeatureInfo } from "../scene";
 import type { VenueBundle } from "../types";
+import { RouteBar } from "./RouteBar";
 
 interface ViewerStatusOverlayProps {
   bundle: VenueBundle | null;
+  catalog: Map<string, MapFeatureInfo>;
   status: "loading" | "ready" | "error";
   error: string | null;
   viewMode: CameraViewMode;
+  wallOpacity: number;
   embed: boolean;
-  startFeature: MapFeatureInfo | null;
-  destinationFeature: MapFeatureInfo | null;
+  startId: string | null;
+  destinationId: string | null;
+  activeField: "start" | "end" | null;
+  routeResult: RouteResult | null;
+  walkViewActive: boolean;
   onChangeViewMode: (mode: CameraViewMode) => void;
+  onWallOpacityChange: (value: number) => void;
   onResetCamera: () => void;
-  onFocusFeature: (id: string) => void;
-  onClearStart: () => void;
-  onClearDestination: () => void;
+  onActiveFieldChange: (field: "start" | "end" | null) => void;
+  onSelectStart: (id: string | null) => void;
+  onSelectDestination: (id: string | null) => void;
+  onSwap: () => void;
+  onClearAll: () => void;
+  onFrameRoute: () => void;
+  onToggleWalkView: () => void;
+  onRouteNearestEntrance: (exteriorEnd: "start" | "end", entranceId: string) => void;
   onRetry: () => void;
 }
 
@@ -27,17 +40,28 @@ const LEGEND_ITEMS = [
 
 export function ViewerStatusOverlay({
   bundle,
+  catalog,
   status,
   error,
   viewMode,
+  wallOpacity,
   embed,
-  startFeature,
-  destinationFeature,
+  startId,
+  destinationId,
+  activeField,
+  routeResult,
+  walkViewActive,
   onChangeViewMode,
+  onWallOpacityChange,
   onResetCamera,
-  onFocusFeature,
-  onClearStart,
-  onClearDestination,
+  onActiveFieldChange,
+  onSelectStart,
+  onSelectDestination,
+  onSwap,
+  onClearAll,
+  onFrameRoute,
+  onToggleWalkView,
+  onRouteNearestEntrance,
   onRetry,
 }: ViewerStatusOverlayProps) {
   if (status === "error") {
@@ -71,7 +95,7 @@ export function ViewerStatusOverlay({
 
   return (
     <>
-      <header className="pointer-events-auto absolute top-4 left-4 z-10 w-[280px] rounded-xl border border-slate-300/80 bg-white/82 px-4 py-3 shadow-sm backdrop-blur-md">
+      <header className="pointer-events-auto absolute top-4 left-4 z-10 w-[300px] rounded-xl border border-slate-300/80 bg-white/85 px-4 py-3 shadow-sm backdrop-blur-md">
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
@@ -95,12 +119,12 @@ export function ViewerStatusOverlay({
           </p>
         )}
 
-        <div className="mt-3 flex items-center gap-1.5">
+        <div className="mt-2.5 flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => onChangeViewMode("angled")}
             className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
-              viewMode === "angled"
+              viewMode === "angled" && !walkViewActive
                 ? "bg-slate-900 text-white shadow-xs"
                 : "border border-slate-300/80 bg-white/80 text-slate-700 hover:bg-slate-100"
             }`}
@@ -111,7 +135,7 @@ export function ViewerStatusOverlay({
             type="button"
             onClick={() => onChangeViewMode("top")}
             className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
-              viewMode === "top"
+              viewMode === "top" && !walkViewActive
                 ? "bg-slate-900 text-white shadow-xs"
                 : "border border-slate-300/80 bg-white/80 text-slate-700 hover:bg-slate-100"
             }`}
@@ -127,54 +151,41 @@ export function ViewerStatusOverlay({
           </button>
         </div>
 
-        {(startFeature || destinationFeature) && (
-          <div className="mt-2.5 space-y-1 border-t border-slate-200/90 pt-2">
-            {startFeature && (
-              <div className="flex items-center justify-between gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/90 px-2 py-1 text-[10px]">
-                <button
-                  type="button"
-                  onClick={() => onFocusFeature(startFeature.id)}
-                  className="min-w-0 truncate text-left font-medium text-emerald-900 hover:underline"
-                >
-                  <span className="font-semibold text-emerald-700">Start:</span>{" "}
-                  {startFeature.name}
-                </button>
-                <button
-                  type="button"
-                  onClick={onClearStart}
-                  aria-label="Clear start"
-                  className="shrink-0 text-emerald-700 hover:text-emerald-950"
-                >
-                  ×
-                </button>
-              </div>
-            )}
-            {destinationFeature && (
-              <div className="flex items-center justify-between gap-1.5 rounded-lg border border-rose-200 bg-rose-50/90 px-2 py-1 text-[10px]">
-                <button
-                  type="button"
-                  onClick={() => onFocusFeature(destinationFeature.id)}
-                  className="min-w-0 truncate text-left font-medium text-rose-900 hover:underline"
-                >
-                  <span className="font-semibold text-rose-700">End:</span>{" "}
-                  {destinationFeature.name}
-                </button>
-                <button
-                  type="button"
-                  onClick={onClearDestination}
-                  aria-label="Clear destination"
-                  className="shrink-0 text-rose-700 hover:text-rose-950"
-                >
-                  ×
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+        <label className="mt-2.5 flex items-center gap-2 text-[10px] font-medium text-slate-600">
+          <span className="shrink-0">Wall opacity</span>
+          <input
+            type="range"
+            min={0.2}
+            max={1}
+            step={0.02}
+            value={wallOpacity}
+            onChange={(e) => onWallOpacityChange(Number(e.target.value))}
+            aria-label="Wall opacity"
+            className="h-1.5 min-w-0 flex-1 accent-slate-800"
+          />
+          <span className="w-8 shrink-0 text-right font-mono text-[10px] text-slate-700">
+            {Math.round(wallOpacity * 100)}%
+          </span>
+        </label>
 
-        <p className="mt-2.5 text-[10px] leading-snug text-slate-500">
-          Click a store to focus · Drag to orbit · Scroll/pinch to zoom
-        </p>
+        {bundle && (
+          <RouteBar
+            catalog={catalog}
+            startId={startId}
+            destinationId={destinationId}
+            activeField={activeField}
+            routeResult={routeResult}
+            walkViewActive={walkViewActive}
+            onActiveFieldChange={onActiveFieldChange}
+            onSelectStart={onSelectStart}
+            onSelectDestination={onSelectDestination}
+            onSwap={onSwap}
+            onClearAll={onClearAll}
+            onFrameRoute={onFrameRoute}
+            onToggleWalkView={onToggleWalkView}
+            onRouteNearestEntrance={onRouteNearestEntrance}
+          />
+        )}
       </header>
 
       <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-slate-300/75 bg-white/75 px-3 py-2 shadow-sm backdrop-blur-md sm:flex">

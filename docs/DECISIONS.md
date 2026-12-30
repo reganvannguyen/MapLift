@@ -80,6 +80,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Mounting 180+ store labels simultaneously creates unreadable text soup and DOM overhead, and aggressive camera animations feel broken if they resist mouse/touch drags. Throttling 2D screen-space bounding-box decluttering in `useFrame` (strictly prioritized: Start/End/Selected/Hovered → Anchors → Entrances/Amenities → Inline/Kiosks, capped at 34 DOM pills) keeps labels sharp on phone and desktop, while `OrbitControls` `onStart` immediately clears any active fly-in goal and a 5 px pointer-down threshold prevents accidental clicks during drags.
 - **Trade-off:** Inline shop labels appear dynamically as you zoom closer instead of all at once from 300 m up, keeping overview views clean and frame rates smooth.
 
+### D-20: Multi-source A*, non-pinching kiosk carving & centerline-locked Walk View
+- **Why:** Anchor stores have multiple doorway nodes, so running a single multi-source/multi-target A* pass finds the optimal door pair in under 1 ms at Orchard Park scale while respecting `accessible` edge flags. Stage 3 `added_units` kiosks sit on top of Stage 1's `corridor_mask`, so carving kiosks out of the corridor mask in Stage 4 (guarded against increasing connected components or pinching narrow aisles) makes the skeleton and A* routes walk around every kiosk cleanly. Naive `CatmullRomCurve3` smoothing overshoots 90° hallway corners into store walls, so clamping quadratic bezier corner fillets (`<= 1.4 m`, `<= 35%` of segment length) keeps the glowing `TubeGeometry` route strictly inside corridors.
+- **Trade-off:** Corners stay crisp rather than sweeping arcs, and any kiosk blocking a tight single-file passage falls back to leaving the aisle passable so hallways never disconnect.
+
 ---
 
 ## Template for New Entries
