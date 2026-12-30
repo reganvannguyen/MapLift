@@ -224,6 +224,55 @@ def clean_corridor_mask(
         if np.any(keep_mask):
             mask = keep_mask
 
+    # 4. Non-pinching kiosk carving: carve active kiosks (including Stage 3 added_units)
+    # out of the walkable mask so skeleton routes walk around them instead of straight through.
+    kiosks = sorted(
+        (
+            u
+            for u in active_units
+            if not u.ignored
+            and not u.geometry_m.is_empty
+            and (u.kind == "kiosk" or u.category == "kiosk")
+        ),
+        key=lambda u: u.area_m2,
+    )
+    if kiosks and np.any(mask):
+        base_cc, _ = cv2.connectedComponents((mask > 0).astype(np.uint8), connectivity=8)
+        for kiosk in kiosks:
+            kiosk_mask = _rasterize_units_mask([kiosk], tf, h, w)
+            if not np.any((kiosk_mask > 0) & (mask > 0)):
+                continue
+
+            candidate = mask.copy()
+            candidate[kiosk_mask > 0] = 0
+            cand_ok = False
+            if np.any(candidate):
+                cand_cc, _ = cv2.connectedComponents(
+                    (candidate > 0).astype(np.uint8), connectivity=8
+                )
+                eroded = cv2.erode(candidate, k3)
+                eroded_cc = (
+                    cv2.connectedComponents((eroded > 0).astype(np.uint8), connectivity=8)[0]
+                    if np.any(eroded)
+                    else 0
+                )
+                if cand_cc <= base_cc and np.any(eroded) and eroded_cc <= base_cc:
+                    mask = candidate
+                    cand_ok = True
+
+            if not cand_ok:
+                # Fallback: try carving a slightly inset core so narrow side aisles stay open.
+                kiosk_core = cv2.erode(kiosk_mask, k3)
+                if np.any(kiosk_core):
+                    core_candidate = mask.copy()
+                    core_candidate[kiosk_core > 0] = 0
+                    if np.any(core_candidate):
+                        core_cc, _ = cv2.connectedComponents(
+                            (core_candidate > 0).astype(np.uint8), connectivity=8
+                        )
+                        if core_cc <= base_cc:
+                            mask = core_candidate
+
     return mask
 
 

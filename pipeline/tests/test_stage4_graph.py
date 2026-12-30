@@ -413,3 +413,53 @@ def test_stage4_interim_roundtrip_metrics_and_debug_overlay(tmp_path: Path) -> N
     img = cv2.imread(str(dbg_path))
     assert img is not None
     assert img.shape == (h + HEADER_HEIGHT, w, 3)
+
+
+def test_clean_corridor_mask_carves_added_kiosk_without_pinching() -> None:
+    h, w = 120, 180
+    mpp = 0.5
+    tf = PixelMetricTransform(image_height=h, image_width=w, meters_per_pixel=mpp)
+
+    # Wide corridor with an added center-aisle kiosk sitting directly on top of the mask.
+    wide_mask = np.zeros((h, w), dtype=np.uint8)
+    wide_mask[25:95, 20:160] = 255
+    wide_kiosk = _unit_from_px_box(1, 80, 52, 100, 68, tf, kind="kiosk", name="Center Kiosk")
+
+    cleaned_wide = clean_corridor_mask(wide_mask, [wide_kiosk], tf)
+    # Kiosk interior must be carved out so the skeleton routes around it.
+    assert np.all(cleaned_wide[55:65, 83:97] == 0)
+    cc_wide, _ = cv2.connectedComponents((cleaned_wide > 0).astype(np.uint8), connectivity=8)
+    assert cc_wide == 2
+
+    # Verify generated skeleton corridor edges avoid the carved kiosk interior.
+    s3 = Stage3Output(
+        venue_id="test-venue",
+        level_id="test-l1",
+        source_image_shape=(h, w),
+        meters_per_pixel=mpp,
+        bounds_m=(0.0, 0.0, w * mpp, h * mpp),
+        units=[wide_kiosk],
+        corridor_geometry_m=_mask_to_corridor_poly(wide_mask, tf),
+        entrances=[],
+        pois=[],
+    )
+    out = build_stage4_graph(wide_mask, s3, _make_config(meters_per_pixel=mpp, min_spur_length_m=1.0))
+    from shapely.geometry import LineString
+
+    nodes = {n.id: n for n in out.routing_graph.nodes}
+    shrunk = wide_kiosk.geometry_m.buffer(-0.2)
+    for edge in out.routing_graph.edges:
+        if edge.kind != "corridor":
+            continue
+        seg = LineString(
+            [(nodes[edge.source].x, nodes[edge.source].y), (nodes[edge.target].x, nodes[edge.target].y)]
+        )
+        assert not seg.intersects(shrunk)
+
+    # Narrow corridor completely blocked by a kiosk must remain connected (skip carving).
+    narrow_mask = np.zeros((h, w), dtype=np.uint8)
+    narrow_mask[52:68, 20:160] = 255
+    blocking_kiosk = _unit_from_px_box(2, 82, 50, 98, 70, tf, kind="kiosk", name="Blocking Kiosk")
+    cleaned_narrow = clean_corridor_mask(narrow_mask, [blocking_kiosk], tf)
+    cc_narrow, _ = cv2.connectedComponents((cleaned_narrow > 0).astype(np.uint8), connectivity=8)
+    assert cc_narrow == 2

@@ -18,6 +18,7 @@ export interface MapFeatureInfo {
   id: string;
   kind: SelectableKind;
   name: string;
+  aliases: string[];
   hasDisplayName: boolean;
   category: string;
   levelId: string;
@@ -29,6 +30,8 @@ export interface MapFeatureInfo {
   spanM: number;
   topHeightM: number;
   hasIndoorOpening: boolean;
+  /** Outward-facing unit vectors in Three.js XZ world space (door -> hallway). */
+  facingDirsWorld: Array<[number, number]>;
 }
 
 function ringAreaAbs(ring: Position2D[]): number {
@@ -118,11 +121,41 @@ export function buildFeatureCatalog(
   }
 
   const unitsWithOpenings = new Set<string>();
+  const openingsByUnit = new Map<string, Array<{ x: number; y: number; nodeId: string }>>();
   for (const feat of bundle.opening.features) {
-    if (feat.properties.unit_id) {
-      unitsWithOpenings.add(feat.properties.unit_id);
+    const uid = feat.properties.unit_id;
+    if (uid) {
+      unitsWithOpenings.add(uid);
+      const list = openingsByUnit.get(uid) ?? [];
+      list.push({
+        x: feat.geometry.coordinates[0],
+        y: feat.geometry.coordinates[1],
+        nodeId: feat.properties.graph_node_id,
+      });
+      openingsByUnit.set(uid, list);
     }
   }
+
+  // Map each opening/entrance graph node to its connected hallway centerline node.
+  const graphNodesById = new Map(bundle.routingGraph.nodes.map((n) => [n.id, n]));
+  const doorToCorridorNode = new Map<string, { x: number; y: number }>();
+  for (const edge of bundle.routingGraph.edges) {
+    if (edge.kind !== "door_connector") continue;
+    const src = graphNodesById.get(edge.source);
+    const dst = graphNodesById.get(edge.target);
+    if (!src || !dst) continue;
+    if (src.kind !== "corridor" && dst.kind === "corridor") {
+      doorToCorridorNode.set(src.id, { x: dst.x, y: dst.y });
+    } else if (dst.kind !== "corridor" && src.kind === "corridor") {
+      doorToCorridorNode.set(dst.id, { x: src.x, y: src.y });
+    }
+  }
+
+  const normalizeXZ = (dx: number, dz: number): [number, number] | null => {
+    const len = Math.hypot(dx, dz);
+    if (len < 1e-3) return null;
+    return [dx / len, dz / len];
+  };
 
   for (const feat of bundle.unit.features) {
     const p = feat.properties;
@@ -132,23 +165,50 @@ export function buildFeatureCatalog(
     const topHeightM = elev + CORRIDOR_SLAB_HEIGHT + visualHeight;
     const { areaM2, spanM } = polygonStats(feat.geometry);
     const [lx, ly] = p.label_point;
+    const worldPos = geoPointToWorld(lx, ly, topHeightM, transform);
     const trimmedName = (p.name ?? "").replace(/\s+/g, " ").trim();
+
+    const facingDirsWorld: Array<[number, number]> = [];
+    const unitOpenings = openingsByUnit.get(p.id) ?? [];
+    for (const op of unitOpenings) {
+      const corr = doorToCorridorNode.get(op.nodeId);
+      const doorNode = graphNodesById.get(op.nodeId);
+      let dir: [number, number] | null = null;
+      if (corr && doorNode) {
+        dir = normalizeXZ(corr.x - doorNode.x, -(corr.y - doorNode.y));
+      }
+      if (!dir) {
+        dir = normalizeXZ(op.x - lx, -(op.y - ly));
+      }
+      if (dir) {
+        facingDirsWorld.push(dir);
+      }
+    }
+    // Exterior-only units face outward from the mall center.
+    if (facingDirsWorld.length === 0) {
+      const outward = normalizeXZ(worldPos[0], worldPos[2]);
+      if (outward) {
+        facingDirsWorld.push(outward);
+      }
+    }
 
     catalog.set(p.id, {
       id: p.id,
       kind: "unit",
       name: trimmedName || `Unnamed ${formatCategoryLabel(p.category)}`,
+      aliases: p.aliases ?? [],
       hasDisplayName: trimmedName.length > 0,
       category: p.category,
       levelId: p.level_id,
       shortLevelName: shortNameMap.get(p.level_id) ?? "L1",
       ordinal: p.ordinal,
       pointM: [lx, ly],
-      worldPos: geoPointToWorld(lx, ly, topHeightM, transform),
+      worldPos,
       areaM2,
       spanM,
       topHeightM,
       hasIndoorOpening: unitsWithOpenings.has(p.id),
+      facingDirsWorld,
     });
   }
 
@@ -159,24 +219,35 @@ export function buildFeatureCatalog(
     }
     const elev = elevationMap.get(p.level_id) ?? 0;
     const [x, y] = feat.geometry.coordinates;
+    const worldPos = geoPointToWorld(x, y, elev + CORRIDOR_SLAB_HEIGHT, transform);
     const topHeightM = elev + CORRIDOR_SLAB_HEIGHT + ENTRANCE_MARKER_TOP_Y;
     const trimmedName = (p.name ?? "").replace(/\s+/g, " ").trim();
+    const corr = doorToCorridorNode.get(p.graph_node_id);
+    const facingDirsWorld: Array<[number, number]> = [];
+    const entDir = corr
+      ? normalizeXZ(x - corr.x, -(y - corr.y))
+      : normalizeXZ(worldPos[0], worldPos[2]);
+    if (entDir) {
+      facingDirsWorld.push(entDir);
+    }
 
     catalog.set(p.id, {
       id: p.id,
       kind: "entrance",
       name: trimmedName || "Entrance",
+      aliases: p.aliases ?? [],
       hasDisplayName: trimmedName.length > 0,
       category: "entrance",
       levelId: p.level_id,
       shortLevelName: shortNameMap.get(p.level_id) ?? "L1",
       ordinal: p.ordinal,
       pointM: [x, y],
-      worldPos: geoPointToWorld(x, y, elev + CORRIDOR_SLAB_HEIGHT, transform),
+      worldPos,
       areaM2: 0,
       spanM: 16,
       topHeightM,
       hasIndoorOpening: true,
+      facingDirsWorld,
     });
   }
 
@@ -191,6 +262,7 @@ export function buildFeatureCatalog(
       id: p.id,
       kind: "amenity",
       name: trimmedName || formatCategoryLabel(p.category),
+      aliases: p.aliases ?? [],
       hasDisplayName: trimmedName.length > 0 || (p.category !== "" && p.category !== "unknown"),
       category: p.category,
       levelId: p.level_id,
@@ -202,6 +274,7 @@ export function buildFeatureCatalog(
       spanM: 12,
       topHeightM,
       hasIndoorOpening: true,
+      facingDirsWorld: [],
     });
   }
 
