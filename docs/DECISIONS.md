@@ -76,6 +76,10 @@ A quick, interview-ready record of the key engineering trade-offs made while bui
 - **Why:** Pointing Vite's `publicDir` directly at `../data/processed` serves exported bundles during `npm run dev` and copies them into `viewer/dist/` on build with zero duplicate files in git and no `@types/node` dependency. Rotating `ExtrudeGeometry` by `[-π/2, 0, 0]` maps local-meter GeoJSON `(x east, y north, z height)` directly to Three.js `(x east, y up, -z north)` without mirroring or winding flips. Applying `VISUAL_HEIGHT_SCALE = 2.8` strictly at render time gives a 445 m mall crisp architectural 3D depth in overview while keeping `height_m` true 1:1 metric scale in exported GeoJSON.
 - **Trade-off:** All static venue folders in `data/processed/` are copied into `viewer/dist/` on build (acceptable while venue bundles stay ~0.5 MB each), and wall heights in 3D are visually exaggerated relative to floor width.
 
+### D-19: Zoom-tiered, collision-decluttered `<Html>` labels & instant-cancel camera fly-in
+- **Why:** Mounting 180+ store labels simultaneously creates unreadable text soup and DOM overhead, and aggressive camera animations feel broken if they resist mouse/touch drags. Throttling 2D screen-space bounding-box decluttering in `useFrame` (strictly prioritized: Start/End/Selected/Hovered → Anchors → Entrances/Amenities → Inline/Kiosks, capped at 34 DOM pills) keeps labels sharp on phone and desktop, while `OrbitControls` `onStart` immediately clears any active fly-in goal and a 5 px pointer-down threshold prevents accidental clicks during drags.
+- **Trade-off:** Inline shop labels appear dynamically as you zoom closer instead of all at once from 300 m up, keeping overview views clean and frame rates smooth.
+
 ---
 
 ## Template for New Entries

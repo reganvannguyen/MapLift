@@ -1,4 +1,4 @@
-import type { CameraViewMode } from "../scene";
+import type { CameraViewMode, MapFeatureInfo } from "../scene";
 import type { VenueBundle } from "../types";
 
 interface ViewerStatusOverlayProps {
@@ -7,15 +7,20 @@ interface ViewerStatusOverlayProps {
   error: string | null;
   viewMode: CameraViewMode;
   embed: boolean;
+  startFeature: MapFeatureInfo | null;
+  destinationFeature: MapFeatureInfo | null;
   onChangeViewMode: (mode: CameraViewMode) => void;
   onResetCamera: () => void;
+  onFocusFeature: (id: string) => void;
+  onClearStart: () => void;
+  onClearDestination: () => void;
   onRetry: () => void;
 }
 
 const LEGEND_ITEMS = [
-  { label: "Anchor", color: "#b6c7d9", border: "#25364a" },
-  { label: "Inline", color: "#d7e1ec", border: "#3e5166" },
-  { label: "Kiosk", color: "#e8d6b7", border: "#785932" },
+  { label: "Anchor", color: "#b6c8dc", border: "#1e2f42" },
+  { label: "Inline", color: "#dbe4ee", border: "#33465c" },
+  { label: "Kiosk", color: "#ead7b5", border: "#6e502a" },
   { label: "Entrance", color: "#0284c7", border: "#0369a1" },
   { label: "Amenity", color: "#d97706", border: "#b45309" },
 ];
@@ -26,8 +31,13 @@ export function ViewerStatusOverlay({
   error,
   viewMode,
   embed,
+  startFeature,
+  destinationFeature,
   onChangeViewMode,
   onResetCamera,
+  onFocusFeature,
+  onClearStart,
+  onClearDestination,
   onRetry,
 }: ViewerStatusOverlayProps) {
   if (status === "error") {
@@ -61,7 +71,7 @@ export function ViewerStatusOverlay({
 
   return (
     <>
-      <header className="pointer-events-auto absolute top-4 left-4 z-10 w-[272px] rounded-xl border border-slate-300/80 bg-white/80 px-4 py-3 shadow-sm backdrop-blur-md">
+      <header className="pointer-events-auto absolute top-4 left-4 z-10 w-[280px] rounded-xl border border-slate-300/80 bg-white/82 px-4 py-3 shadow-sm backdrop-blur-md">
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
@@ -117,8 +127,53 @@ export function ViewerStatusOverlay({
           </button>
         </div>
 
+        {(startFeature || destinationFeature) && (
+          <div className="mt-2.5 space-y-1 border-t border-slate-200/90 pt-2">
+            {startFeature && (
+              <div className="flex items-center justify-between gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/90 px-2 py-1 text-[10px]">
+                <button
+                  type="button"
+                  onClick={() => onFocusFeature(startFeature.id)}
+                  className="min-w-0 truncate text-left font-medium text-emerald-900 hover:underline"
+                >
+                  <span className="font-semibold text-emerald-700">Start:</span>{" "}
+                  {startFeature.name}
+                </button>
+                <button
+                  type="button"
+                  onClick={onClearStart}
+                  aria-label="Clear start"
+                  className="shrink-0 text-emerald-700 hover:text-emerald-950"
+                >
+                  ×
+                </button>
+              </div>
+            )}
+            {destinationFeature && (
+              <div className="flex items-center justify-between gap-1.5 rounded-lg border border-rose-200 bg-rose-50/90 px-2 py-1 text-[10px]">
+                <button
+                  type="button"
+                  onClick={() => onFocusFeature(destinationFeature.id)}
+                  className="min-w-0 truncate text-left font-medium text-rose-900 hover:underline"
+                >
+                  <span className="font-semibold text-rose-700">End:</span>{" "}
+                  {destinationFeature.name}
+                </button>
+                <button
+                  type="button"
+                  onClick={onClearDestination}
+                  aria-label="Clear destination"
+                  className="shrink-0 text-rose-700 hover:text-rose-950"
+                >
+                  ×
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
         <p className="mt-2.5 text-[10px] leading-snug text-slate-500">
-          Drag to orbit · Scroll/pinch to zoom · Right-drag to pan
+          Click a store to focus · Drag to orbit · Scroll/pinch to zoom
         </p>
       </header>
 
