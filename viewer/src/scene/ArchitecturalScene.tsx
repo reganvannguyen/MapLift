@@ -1,8 +1,8 @@
-import { Grid, OrbitControls } from "@react-three/drei";
+import { Grid, MapControls } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import type { MapControls as MapControlsImpl } from "three-stdlib";
 import type { Position2D, VenueBundle } from "../types";
 import type { MapFeatureInfo } from "./features";
 import { FloorplanLabels } from "./FloorplanLabels";
@@ -25,6 +25,8 @@ export type CameraGoalRequest =
   | {
       kind: "route";
       pointsWorld: [number, number, number][];
+      forwardDirWorld?: [number, number];
+      mode?: CameraViewMode;
       nonce: number;
     };
 
@@ -47,10 +49,35 @@ interface AnimGoal {
   target: THREE.Vector3;
 }
 
+interface CameraTransition {
+  startTarget: THREE.Vector3;
+  endTarget: THREE.Vector3;
+  startRadius: number;
+  endRadius: number;
+  startPhi: number;
+  endPhi: number;
+  startTheta: number;
+  deltaTheta: number;
+  elapsed: number;
+  duration: number;
+}
+
+const MIN_PHI = 0.025;
+const MAX_PHI = Math.PI / 2 - 0.03;
+
+function shortestAngleDelta(fromRad: number, toRad: number): number {
+  return ((((toRad - fromRad) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+}
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
 function presetPose(mode: CameraViewMode, span: number): AnimGoal {
   if (mode === "top") {
     return {
-      position: new THREE.Vector3(0, span * 1.15, 0.01),
+      // Small south offset (~1.7° off vertical) avoids zenith singularity & pole whip.
+      position: new THREE.Vector3(0, span * 1.15, span * 0.035),
       target: new THREE.Vector3(0, 0, 0),
     };
   }
@@ -105,11 +132,22 @@ function CameraRig({
   onExitWalkView,
 }: CameraRigProps) {
   const { camera, size } = useThree();
-  const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const animGoalRef = useRef<AnimGoal | null>(null);
+  const controlsRef = useRef<MapControlsImpl | null>(null);
+  const transitionRef = useRef<CameraTransition | null>(null);
   const initializedVenueRef = useRef<string | null>(null);
   const lastNonceRef = useRef<number>(-1);
   const lastUiSyncMsRef = useRef(0);
+  const walkViewActiveRef = useRef(walkViewActive);
+  walkViewActiveRef.current = walkViewActive;
+  const onExitWalkViewRef = useRef(onExitWalkView);
+  onExitWalkViewRef.current = onExitWalkView;
+
+  const handleControlsStart = useCallback(() => {
+    transitionRef.current = null;
+    if (walkViewActiveRef.current) {
+      onExitWalkViewRef.current();
+    }
+  }, []);
 
   const sampler = useMemo(
     () => (walkPointsWorld ? buildPolylineSampler(walkPointsWorld) : null),
@@ -136,7 +174,7 @@ function CameraRig({
         controlsRef.current.target.copy(pose.target);
         controlsRef.current.update();
       }
-      animGoalRef.current = null;
+      transitionRef.current = null;
       return;
     }
 
@@ -145,8 +183,43 @@ function CameraRig({
     }
     lastNonceRef.current = cameraRequest.nonce;
 
+    const startTransition = (goal: AnimGoal) => {
+      const startTarget = controlsRef.current
+        ? controlsRef.current.target.clone()
+        : new THREE.Vector3();
+      const startOffset = camera.position.clone().sub(startTarget);
+      const endOffset = goal.position.clone().sub(goal.target);
+
+      const startSph = new THREE.Spherical().setFromVector3(startOffset);
+      const endSph = new THREE.Spherical().setFromVector3(endOffset);
+
+      const startPhi = Math.max(MIN_PHI, Math.min(MAX_PHI, startSph.phi));
+      const endPhi = Math.max(MIN_PHI, Math.min(MAX_PHI, endSph.phi));
+      const deltaTheta = shortestAngleDelta(startSph.theta, endSph.theta);
+
+      const targetDist = startTarget.distanceTo(goal.target);
+      const radiusRatio = Math.abs(startSph.radius - endSph.radius) / Math.max(1, span);
+      const targetRatio = targetDist / Math.max(1, span);
+      const angleRatio = (Math.abs(deltaTheta) + Math.abs(endPhi - startPhi)) / Math.PI;
+      const moveScale = Math.max(radiusRatio, targetRatio, angleRatio * 0.8);
+      const duration = Math.max(0.55, Math.min(0.85, 0.5 + moveScale * 0.45));
+
+      transitionRef.current = {
+        startTarget,
+        endTarget: goal.target.clone(),
+        startRadius: Math.max(1, startSph.radius),
+        endRadius: Math.max(1, endSph.radius),
+        startPhi,
+        endPhi,
+        startTheta: startSph.theta,
+        deltaTheta,
+        elapsed: 0,
+        duration,
+      };
+    };
+
     if (cameraRequest.kind === "preset") {
-      animGoalRef.current = presetPose(cameraRequest.mode, span);
+      startTransition(presetPose(cameraRequest.mode, span));
       return;
     }
 
@@ -156,21 +229,38 @@ function CameraRig({
 
       const start = pts[0];
       const end = pts[pts.length - 1];
-      const fwd = new THREE.Vector3(end[0] - start[0], 0, end[2] - start[2]);
-      if (fwd.lengthSq() < 4) {
+      const fwd = new THREE.Vector3();
+      if (cameraRequest.forwardDirWorld) {
+        const [fx, fz] = cameraRequest.forwardDirWorld;
+        if (Math.hypot(fx, fz) > 1e-4) {
+          fwd.set(fx, 0, fz).normalize();
+        }
+      }
+      if (fwd.lengthSq() < 1e-4 && pts.length >= 2) {
+        const dx1 = pts[1][0] - start[0];
+        const dz1 = pts[1][2] - start[2];
+        if (Math.hypot(dx1, dz1) >= 0.5) {
+          fwd.set(dx1, 0, dz1).normalize();
+        }
+      }
+      if (fwd.lengthSq() < 1e-4) {
         for (let i = 1; i < pts.length; i += 1) {
           const dx = pts[i][0] - start[0];
           const dz = pts[i][2] - start[2];
           if (dx * dx + dz * dz >= 4) {
-            fwd.set(dx, 0, dz);
+            fwd.set(dx, 0, dz).normalize();
             break;
           }
         }
       }
       if (fwd.lengthSq() < 1e-4) {
-        fwd.set(0, 0, -1);
-      } else {
-        fwd.normalize();
+        const dx = end[0] - start[0];
+        const dz = end[2] - start[2];
+        if (dx * dx + dz * dz > 1e-4) {
+          fwd.set(dx, 0, dz).normalize();
+        } else {
+          fwd.set(0, 0, -1);
+        }
       }
 
       // Project route points onto the Start -> Destination frame so the whole path
@@ -200,8 +290,10 @@ function CameraRig({
       const alongHalf = Math.max(26, alongSpan * 0.5);
       const sideHalf = Math.max(26, sideSpan * 0.5);
 
-      // Bias slightly toward Start so Start's marker and label never clip the bottom edge.
-      const uCenter = uMin + alongSpan * 0.46;
+      const isTop = cameraRequest.mode === "top";
+
+      // Bias slightly toward Start in angled mode so Start's marker and label never clip the bottom edge.
+      const uCenter = uMin + alongSpan * (isTop ? 0.5 : 0.48);
       const midV = (vMin + vMax) * 0.5;
 
       const fovDeg = (camera as THREE.PerspectiveCamera).fov || 36;
@@ -209,7 +301,9 @@ function CameraRig({
       const aspect = Math.max(0.6, size.width / Math.max(1, size.height));
       const tanHalfH = tanHalfV * aspect;
 
-      const pitchRad = 0.62; // ~35.5° above horizontal
+      // Steeper ~58° drone angle keeps walls from covering hallways while preserving 3D depth.
+      // Near-vertical ~88.2° in Top-Down avoids OrbitControls gimbal lock so +fwd stays screen-up.
+      const pitchRad = isTop ? 1.54 : 1.01;
       const cosP = Math.cos(pitchRad);
       const sinP = Math.sin(pitchRad);
       const vFill = 0.72;
@@ -217,7 +311,7 @@ function CameraRig({
 
       const distVert = alongHalf * (cosP + sinP / (vFill * tanHalfV));
       const distHoriz = alongHalf * cosP + sideHalf / (hFill * tanHalfH);
-      const dist = Math.max(115, Math.min(span * 1.75, Math.max(distVert, distHoriz)));
+      const dist = Math.max(115, Math.min(span * 2.15, Math.max(distVert, distHoriz)));
 
       // On desktop viewports, nudge target slightly left so the route sits cleanly
       // in the open canvas to the right of the floating top-left route card.
@@ -230,18 +324,18 @@ function CameraRig({
       const horiz = dist * cosP;
       const elev = dist * sinP;
 
-      animGoalRef.current = {
+      startTransition({
         target,
         position: new THREE.Vector3(target.x - fwd.x * horiz, elev, target.z - fwd.z * horiz),
-      };
+      });
       return;
     }
 
-    // Elevated front-facing 3/4 view (~40-64 m away, ~28° above floor) aligned with
-    // the store's hallway entrance so it feels like approaching from the corridor.
+    // Elevated front-facing 3/4 view (~85-145 m away, ~33° above floor) aligned with
+    // the store's hallway entrance so you see the storefront and surrounding hallway context.
     const [wx, , wz] = cameraRequest.worldPos;
     const target = new THREE.Vector3(wx, Math.max(2, cameraRequest.topHeightM * 0.35), wz);
-    const focusDist = Math.max(40, Math.min(64, cameraRequest.spanM * 1.35 + 32));
+    const focusDist = Math.max(85, Math.min(145, cameraRequest.spanM * 1.85 + 68));
 
     const currentDir = new THREE.Vector3().subVectors(camera.position, target);
     currentDir.y = 0;
@@ -272,23 +366,24 @@ function CameraRig({
       viewDir = new THREE.Vector3(fx * cosA - fz * sinA, 0, fx * sinA + fz * cosA).normalize();
     }
 
-    const pitchRad = 0.49; // ~28° above horizontal so camera clears opposite-side walls
+    const pitchRad = 0.58; // ~33° above horizontal so camera clears opposite-side walls
     const horizDist = focusDist * Math.cos(pitchRad);
-    const elevY = Math.max(19, focusDist * Math.sin(pitchRad));
-    animGoalRef.current = {
+    const elevY = Math.max(36, focusDist * Math.sin(pitchRad));
+    startTransition({
       position: new THREE.Vector3(
         target.x + viewDir.x * horizDist,
         elevY,
         target.z + viewDir.z * horizDist,
       ),
       target,
-    };
+    });
   }, [camera, cameraRequest, size.height, size.width, transform.maxSpanM, venueId]);
 
   const tmpBack = useMemo(() => new THREE.Vector3(), []);
   const tmpAhead = useMemo(() => new THREE.Vector3(), []);
   const tmpCamGoal = useMemo(() => new THREE.Vector3(), []);
   const tmpTargetGoal = useMemo(() => new THREE.Vector3(), []);
+  const tmpOffset = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((_, delta) => {
     const controls = controlsRef.current;
@@ -296,7 +391,7 @@ function CameraRig({
     const dt = Math.min(delta, 0.05);
 
     if (walkViewActive && sampler) {
-      animGoalRef.current = null;
+      transitionRef.current = null;
       let dist = walkProgressRef.current * sampler.totalLen;
 
       if (walkPlaying) {
@@ -329,40 +424,63 @@ function CameraRig({
       return;
     }
 
-    const goal = animGoalRef.current;
-    if (!goal) return;
+    const tr = transitionRef.current;
+    if (!tr) {
+      // Softly clamp free-roam panning to the mall footprint + margin so users don't drift off into empty space.
+      const maxX = transform.widthM * 0.65 + 40;
+      const maxZ = transform.depthM * 0.65 + 40;
+      const tx = controls.target.x;
+      const ty = controls.target.y;
+      const tz = controls.target.z;
+      const nx = THREE.MathUtils.clamp(tx, -maxX, maxX);
+      const ny = THREE.MathUtils.clamp(ty, 0, 30);
+      const nz = THREE.MathUtils.clamp(tz, -maxZ, maxZ);
+      if (nx !== tx || ny !== ty || nz !== tz) {
+        camera.position.x += nx - tx;
+        camera.position.y += ny - ty;
+        camera.position.z += nz - tz;
+        controls.target.set(nx, ny, nz);
+      }
+      return;
+    }
 
-    const t = 1 - Math.exp(-6.5 * dt);
-    camera.position.lerp(goal.position, t);
-    controls.target.lerp(goal.target, t);
+    tr.elapsed += dt;
+    const rawT = Math.min(1, tr.elapsed / tr.duration);
+    const u = easeInOutCubic(rawT);
+
+    controls.target.lerpVectors(tr.startTarget, tr.endTarget, u);
+    const radius = THREE.MathUtils.lerp(tr.startRadius, tr.endRadius, u);
+    const phi = THREE.MathUtils.lerp(tr.startPhi, tr.endPhi, u);
+    const theta = tr.startTheta + tr.deltaTheta * u;
+    tmpOffset.setFromSphericalCoords(radius, phi, theta);
+    camera.position.copy(controls.target).add(tmpOffset);
+
+    // Disable damping briefly so OrbitControls doesn't fight the scripted easing or carry stale inertia.
+    const prevDamping = controls.enableDamping;
+    controls.enableDamping = false;
     controls.update();
+    controls.enableDamping = prevDamping;
 
-    if (
-      camera.position.distanceTo(goal.position) < 0.25 &&
-      controls.target.distanceTo(goal.target) < 0.25
-    ) {
-      camera.position.copy(goal.position);
-      controls.target.copy(goal.target);
-      controls.update();
-      animGoalRef.current = null;
+    if (rawT >= 1) {
+      transitionRef.current = null;
     }
   });
 
   return (
-    <OrbitControls
+    <MapControls
       ref={controlsRef}
       makeDefault
       enableDamping
       dampingFactor={0.08}
+      screenSpacePanning={false}
+      zoomToCursor
+      panSpeed={1.0}
+      rotateSpeed={0.75}
       minDistance={10}
       maxDistance={Math.max(300, transform.maxSpanM * 2.6)}
-      maxPolarAngle={Math.PI / 2 - 0.03}
-      onStart={() => {
-        animGoalRef.current = null;
-        if (walkViewActive) {
-          onExitWalkView();
-        }
-      }}
+      minPolarAngle={MIN_PHI}
+      maxPolarAngle={MAX_PHI}
+      onStart={handleControlsStart}
     />
   );
 }
@@ -379,6 +497,7 @@ interface ArchitecturalSceneProps {
   activeRoutePointsM: Position2D[] | null;
   activeRoutePointsWorld: [number, number, number][] | null;
   activeRouteElevationM: number;
+  highlightedStepPointsM: Position2D[] | null;
   walkViewActive: boolean;
   walkPlaying: boolean;
   walkProgress: number;
@@ -404,6 +523,7 @@ export function ArchitecturalScene({
   activeRoutePointsM,
   activeRoutePointsWorld,
   activeRouteElevationM,
+  highlightedStepPointsM,
   walkViewActive,
   walkPlaying,
   walkProgress,
@@ -479,6 +599,7 @@ export function ArchitecturalScene({
               pointsM={activeRoutePointsM}
               elevationM={activeRouteElevationM}
               transform={transform}
+              highlightedPointsM={highlightedStepPointsM}
             />
           )}
           <FloorplanLabels
